@@ -1,99 +1,212 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import type { MediaSlug } from "@/content/media";
+import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { SectionHeader } from "./SectionHeader";
 
-/** `image` = 4:5 crop (≥ 640px), `mobileImage` = landscape source for the 16:10 mobile card. */
-const services: Array<{ title: string; text: string; href: string; image: MediaSlug; mobileImage: MediaSlug }> = [
+type ServiceEntry = {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+  image: MediaSlug;
+  imagePosition?: string;
+};
+
+const services: ReadonlyArray<ServiceEntry> = [
   {
-    title: "Direktimport",
-    text: "Top-Fahrzeuge zu Top-Preisen aus der EU und den USA – von den Dokumenten bis zur schlüsselfertigen Übergabe.",
+    id: "import",
+    title: "Direktimport EU & USA",
+    description:
+      "Transparenter Preisvergleich vorab sowie komplette Abwicklung von Einkauf, Transport, Verzollung und MFK bis zur Übergabe.",
     href: "/import/",
-    image: "porsche-gt3-rear-portrait",
-    mobileImage: "porsche-gt3-rear",
+    linkLabel: "Zum Direktimport",
+    image: "porsche-gt3-rear",
+    imagePosition: "50% 56%",
   },
   {
+    id: "kommission",
     title: "Kommissionsverkauf",
-    text: "Wir verkaufen Ihr Fahrzeug – mit Leasing, Garantie und Eintausch, die Sie privat nicht anbieten können.",
+    description:
+      "Professioneller Verkauf in Ihrem Auftrag inklusive Aufbereitung, Inserat sowie Leasing, Garantie und Eintausch für Käufer.",
     href: "/kommission/",
-    image: "amg-gt-portrait",
-    mobileImage: "amg-gt-wide",
+    linkLabel: "Zum Kommissionsverkauf",
+    image: "porsche-lake",
+    imagePosition: "50% 58%",
   },
   {
+    id: "showroom",
     title: "Showroom Thalwil",
-    text: "Rund 200 Fahrzeuge vor Ort: im Showroom und in der Lagerhalle mit über 100 aufbereiteten Fahrzeugen.",
+    description:
+      `Rund ${site.stock.onSite} aufbereitete Premium- und Sportfahrzeuge vor Ort am Zürichsee – im Showroom und in unserer Lagerhalle.`,
     href: "/showroom/",
-    image: "showroom-maserati-portrait",
-    mobileImage: "showroom-maserati",
+    linkLabel: "Showroom ansehen",
+    image: "showroom-mclaren",
+    imagePosition: "50% 55%",
   },
   {
+    id: "finanzierung",
     title: "Finanzierung & Leasing",
-    text: "Leasing und Finanzierung über unseren Partner Alphera Financial Services (BMW Group).",
+    description:
+      "Individuelle Leasing- und Finanzierungslösungen über Alphera Financial Services (BMW Group), gerne mit Eintausch Ihres Fahrzeugs.",
     href: "/partner/",
-    image: "porsche-cockpit-portrait",
-    mobileImage: "porsche-cockpit-wide",
+    linkLabel: "Finanzierung & Partner",
+    image: "porsche-cockpit-wide",
+    imagePosition: "50% 50%",
   },
 ];
 
+const guarantees = [
+  {
+    title: "Garantiert unfallfrei",
+    text: "Geprüfte Historie und Substanz bei jedem Fahrzeug.",
+  },
+  {
+    title: "12 Monate Garantie",
+    text: "Laufende Werksgarantie oder 12-Monats-Garantiepaket inklusive.",
+  },
+  {
+    title: "Frisch ab MFK",
+    text: "Vorgeführt und sofort einlösbar für die Schweizer Strasse.",
+  },
+  {
+    title: "Lückenlos servicegepflegt",
+    text: "Dokumentierte Wartung und sorgfältige Aufbereitung im Haus.",
+  },
+] as const;
+
 /**
- * Four editorial service cards linking to the detail pages, set in a staggered rhythm
- * (every second card lower on desktop). Hover: slow zoom, a diagonal light sweep, arrow nudge.
+ * AKT 2 — LEISTUNGEN & QUALITÄTSVERSPRECHEN (data-surface="dark", #121110)
+ * - 12-column split (`py-24 lg:py-32`):
+ *   - Left (5 cols): Upright Ivory headline `Alles aus einer Hand.`, interactive 4-item accordion/hover-index
+ *     with single `6px` `#D9231E` square on the active item, plus ONE light primary CTA button.
+ *   - Right (7 cols): Single large `aspect-[16/11]` editorial photograph with `250ms` crossfade & cohesive dark grading.
+ * - Bottom full-width 4-column horizontal Swiss warranty strip (`mt-16 pt-8 border-t border-line`) without numbers.
  */
 export function Services() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
-    <Section tone="dark" aria-labelledby="services-title" className="border-t border-line">
+    <section
+      data-surface="dark"
+      className="tone-dark py-24 lg:py-32"
+      aria-labelledby="services-title"
+    >
       <Container>
-        <SectionHeader
-          id="services-title"
-          index={3}
-          eyebrow="Leistungen"
-          title={
-            <>
-              Kaufen, importieren, verkaufen. <em>Alles aus einer Hand.</em>
-            </>
-          }
-        />
-        <ul className="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 md:mt-20 lg:grid-cols-4 lg:gap-x-8">
-          {services.map((service, i) => (
-            <Reveal as="li" key={service.href} delay={i * 90} className={cn(i % 2 === 1 && "lg:mt-28")}>
-              <article data-cursor="Entdecken" className="group relative flex h-full flex-col">
-                <div className="fx-glint relative aspect-[16/10] overflow-hidden bg-surface sm:aspect-[4/5]">
-                  <Photo
-                    media={service.image}
-                    mobileMedia={service.mobileImage}
-                    alt=""
-                    sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                    className="size-full object-cover saturate-[0.8] transition-[transform,filter] duration-[1400ms] ease-out-quart group-hover:scale-[1.06] group-hover:saturate-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-transparent to-ink/30" />
-                  <span className="absolute left-5 top-5 flex items-center gap-3 font-display text-lg text-paper/90 tabular" aria-hidden="true">
-                    <span className="size-[6px] bg-brand transition-transform duration-700 ease-out-expo group-hover:rotate-90" />
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 font-display text-display-sm text-fg">
-                  <Link href={service.href} className="after:absolute after:inset-0 focus-visible:outline-none after:focus-visible:outline-2 after:focus-visible:outline-offset-4 after:focus-visible:outline-fg">
-                    {service.title}
-                  </Link>
-                </h3>
-                <p className="mt-3 flex-1 text-[0.9375rem] text-muted">{service.text}</p>
-                <span
-                  aria-hidden="true"
-                  className="mt-6 inline-flex items-center gap-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-fg"
-                >
-                  Mehr erfahren
-                  <ArrowRight className="size-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-1" />
-                </span>
-              </article>
-            </Reveal>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
+          {/* Left 5 columns: Upright Ivory Headline + Interactive Index + Single Primary CTA */}
+          <div className="lg:col-span-5">
+            <h2 id="services-title" className="font-display text-display-lg text-[#F3EFE6]">
+              Alles aus einer Hand.
+            </h2>
+
+            <ul className="mt-8 divide-y divide-line border-y border-line">
+              {services.map((service, index) => {
+                const active = index === activeIndex;
+                return (
+                  <li
+                    key={service.id}
+                    onMouseEnter={() => setActiveIndex(index)}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={active}
+                      onClick={() => setActiveIndex(index)}
+                      onFocus={() => setActiveIndex(index)}
+                      className="flex w-full items-center gap-3.5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3EFE6]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-[6px] shrink-0 transition-colors duration-200",
+                          active ? "bg-[#D9231E]" : "bg-transparent",
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "font-display text-[1.5rem] leading-tight transition-colors duration-200",
+                          active ? "text-[#F3EFE6]" : "text-[#A39D94] hover:text-[#F3EFE6]",
+                        )}
+                      >
+                        {service.title}
+                      </span>
+                    </button>
+
+                    {active && (
+                      <div className="pb-5 pl-[20px]">
+                        <p className="max-w-md text-[0.9375rem] leading-relaxed text-[#A39D94]">
+                          {service.description}
+                        </p>
+                        <Link
+                          href={service.href}
+                          className="group mt-3 inline-flex items-center gap-2 text-[0.75rem] font-medium tracking-[0.12em] uppercase text-[#F3EFE6] transition-opacity hover:opacity-80"
+                        >
+                          <span>{service.linkLabel}</span>
+                          <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </Link>
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-8">
+              <ButtonLink href="/kontakt/?anliegen=import" icon="arrow">
+                Wunschfahrzeug anfragen
+              </ButtonLink>
+            </div>
+          </div>
+
+          {/* Right 7 columns: Single large aspect-[16/11] editorial frame with 250ms crossfade */}
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[16/11] w-full overflow-hidden border border-line bg-[#1C1A18]">
+              {services.map((service, index) => {
+                const active = index === activeIndex;
+                return (
+                  <div
+                    key={service.id}
+                    aria-hidden={!active}
+                    className={cn(
+                      "absolute inset-0 transition-opacity duration-[250ms] ease-out",
+                      active ? "z-10 opacity-100" : "z-0 opacity-0 pointer-events-none",
+                    )}
+                  >
+                    <Photo
+                      media={service.image}
+                      alt=""
+                      position={service.imagePosition}
+                      sizes="(min-width: 1024px) 56vw, 100vw"
+                      className="size-full object-cover brightness-[0.86] contrast-[1.04] saturate-[0.82]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121110]/45 via-transparent to-[#121110]/15"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Full-Width 4-Column Horizontal Swiss Warranty Bar (no decorative numbers) */}
+        <dl className="mt-16 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {guarantees.map((item) => (
+            <div key={item.title}>
+              <dt className="font-display text-[1.3125rem] leading-snug text-[#F3EFE6]">{item.title}</dt>
+              <dd className="mt-1.5 text-[0.875rem] leading-relaxed text-[#A39D94]">{item.text}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </Container>
-    </Section>
+    </section>
   );
 }

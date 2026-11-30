@@ -16,7 +16,7 @@ function Block({ title, children, className }: { title: string; children: ReactN
 /** Dark contact card: phone, e-mail, address, opening hours, languages and routes. */
 export function ContactDetails({ className }: { className?: string }) {
   return (
-    <div className={cn("tone-dark bg-ink px-7 py-9 sm:px-10 sm:py-11", className)}>
+    <div className={cn("tone-light bg-surface border border-line px-7 py-9 sm:px-10 sm:py-11", className)}>
       <Eyebrow>Direkt erreichbar</Eyebrow>
 
       <div className="mt-7 space-y-1">

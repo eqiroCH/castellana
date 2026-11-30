@@ -129,8 +129,8 @@ export function AutoScoutWidget({ className }: { className?: string }) {
     <div
       className={cn(
         "relative",
-        // White panel = the widget's own page colour, framed by a hairline (only when JS runs).
-        status !== "fallback" && "in-[.js]:border in-[.js]:border-line in-[.js]:bg-white",
+        // Refined Alabaster mat frame (1px solid rgba(20,20,19,0.12) + subtle padding, never a raw white sticker box)
+        status !== "fallback" && "in-[.js]:border in-[.js]:border-line in-[.js]:bg-surface/65 in-[.js]:p-4 sm:in-[.js]:p-6 lg:in-[.js]:p-8",
         status === "loading" && "in-[.js]:min-h-[52rem] md:in-[.js]:min-h-[60rem]",
         className,
       )}
@@ -142,7 +142,7 @@ export function AutoScoutWidget({ className }: { className?: string }) {
         inert={status !== "ready"}
         className={cn(
           "transition-opacity duration-700 ease-out-quart [&>iframe]:block",
-          status === "ready" ? "opacity-100" : "opacity-0",
+          status === "ready" ? "border border-line bg-white opacity-100" : "opacity-0",
           status === "fallback" && "pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden",
         )}
       />
@@ -155,9 +155,9 @@ export function AutoScoutWidget({ className }: { className?: string }) {
   );
 }
 
-/** Calm placeholder in the shape of the AutoScout24 search (filters + result rows). */
+/** Warm #E8E2D6 placeholder in the shape of the AutoScout24 search (filters + result rows). */
 function WidgetSkeleton() {
-  const block = "bg-ink/[0.07] motion-safe:animate-pulse";
+  const block = "bg-[#E8E2D6] motion-safe:animate-pulse";
   return (
     <div className="absolute inset-x-0 top-0 hidden px-5 pt-8 sm:px-8 md:pt-11 in-[.js]:block">
       <p role="status" className="sr-only">
@@ -172,17 +172,17 @@ function WidgetSkeleton() {
             <div className={cn(block, "h-5 w-40")} />
           </div>
         </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-2 gap-y-5 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i} className={cn(i > 3 && "max-md:hidden")}>
               <div className={cn(block, "h-3.5 w-20")} />
-              <div className="mt-2 h-12 border border-ink/10 bg-white/50" />
+              <div className="mt-2 h-12 border border-line bg-[#F3EFE6]" />
             </div>
           ))}
         </div>
-        <div className="mt-8 border-t border-ink/10">
+        <div className="mt-8 border-t border-line">
           {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="flex flex-col gap-5 border-b border-ink/10 py-8 sm:flex-row">
+            <div key={i} className="flex flex-col gap-5 border-b border-line py-8 sm:flex-row">
               <div className={cn(block, "aspect-[4/3] w-full sm:w-60 sm:shrink-0")} />
               <div className="flex-1 space-y-3">
                 <div className={cn(block, "h-5 w-3/4")} />
@@ -206,11 +206,11 @@ function WidgetSkeleton() {
 /** Shown when the widget cannot load (blocked/slow/offline) or JavaScript is disabled. */
 function WidgetFallback({ reason }: { reason: "blocked" | "noscript" }) {
   return (
-    <div className="grid gap-12 border border-line-strong bg-white/70 px-6 py-12 sm:px-10 md:px-16 md:py-20 lg:grid-cols-12 lg:gap-8">
+    <div className="grid gap-12 border border-line bg-surface px-6 py-12 sm:px-10 md:px-14 md:py-16 lg:grid-cols-12 lg:gap-8">
       <div className="lg:col-span-7">
         <Eyebrow as="div">AutoScout24</Eyebrow>
         <h3 className="mt-5 font-display text-display-md text-fg">
-          Alle {site.stock.cars} Fahrzeuge – <em className="italic text-fg/70">direkt auf AutoScout24.</em>
+          Alle {site.stock.cars} Fahrzeuge direkt auf AutoScout24.
         </h3>
         <p className="mt-5 text-lead text-muted">
           {reason === "noscript"

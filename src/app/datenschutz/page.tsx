@@ -349,7 +349,7 @@ export default function DatenschutzPage() {
         lead={
           <>
             Wie wir mit Ihren Personendaten umgehen – verständlich erklärt und nach Schweizer Datenschutzgesetz (DSG).
-            <span className="mt-3 block text-[0.875rem] text-paper/60">Stand: {updated}</span>
+            <span className="mt-3 block text-[0.875rem] text-muted">Stand: {updated}</span>
           </>
         }
       />

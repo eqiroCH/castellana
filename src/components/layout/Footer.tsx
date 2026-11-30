@@ -16,7 +16,7 @@ function ColumnTitle({ children }: { children: ReactNode }) {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="tone-dark border-t border-line bg-ink-900" aria-labelledby="footer-title">
+    <footer data-surface="dark" className="tone-dark border-t border-line" aria-labelledby="footer-title">
       <h2 id="footer-title" className="sr-only">
         Fusszeile
       </h2>
@@ -27,7 +27,7 @@ export function Footer() {
             <Logo className="h-5 w-auto" />
           </Link>
           <p className="mt-8 max-w-xs font-display text-[1.75rem] leading-[1.15] tracking-tight text-fg">
-            Premium- und Sportwagen am Zürichsee. <em className="text-fg/65">Persönlich seit {site.history.since}.</em>
+            Premium- und Sportwagen am Zürichsee. Persönlich seit {site.history.since}.
           </p>
           <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">
             Wir beraten Sie auf {site.languages.slice(0, -1).join(", ")} und {site.languages.at(-1)}.

@@ -9,7 +9,7 @@ type Pool = { observer: IntersectionObserver; callbacks: Map<Element, () => void
 
 const pools = new Map<string, Pool>();
 
-function getPool({ rootMargin = "0px 0px -8% 0px", threshold = 0.08 }: Options): Pool {
+function getPool({ rootMargin = "0px 0px 32px 0px", threshold = 0.01 }: Options): Pool {
   const key = `${rootMargin}|${threshold}`;
   let pool = pools.get(key);
   if (!pool) {

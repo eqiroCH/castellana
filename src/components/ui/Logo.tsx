@@ -15,7 +15,7 @@ export function Logo({ className, variant = "full" }: LogoProps) {
   if (variant === "mark") {
     return (
       <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
-        <rect x="2" y="2" width="20" height="20" fill="#E30613" />
+        <rect x="2" y="2" width="20" height="20" fill="#D9231E" />
       </svg>
     );
   }
@@ -33,7 +33,7 @@ export function Logo({ className, variant = "full" }: LogoProps) {
         y="2"
         width="24"
         height="24"
-        fill="#E30613"
+        fill="#D9231E"
         className="origin-center transition-transform duration-700 ease-out-expo [transform-box:fill-box] group-hover/logo:rotate-90"
       />
       <text

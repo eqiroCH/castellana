@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
+import { introGate } from "@/components/intro/gate";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd, autoDealerJsonLd } from "@/components/layout/JsonLd";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { PageTransition } from "@/components/motion/PageTransition";
 import "@/styles/globals.css";
 
 const display = Instrument_Serif({
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0d",
-  colorScheme: "dark",
+  themeColor: "#f3efe6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -52,6 +52,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Enables reveal animations only when JS runs (see globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Decides before first paint whether the home's 3D car intro plays (see components/intro). */}
+        <script dangerouslySetInnerHTML={{ __html: introGate }} />
       </head>
       <body className="min-h-dvh">
         <a
@@ -61,12 +63,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Zum Inhalt springen
         </a>
         <Header />
-        <PageTransition>{children}</PageTransition>
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
         <Footer />
-        {/* Smooth scroll, custom cursor, magnetic buttons. */}
         <MotionProvider />
-        {/* Red hairline captured by the page view transition (globals.css → .vt-wipe). */}
-        <div aria-hidden="true" className="vt-wipe" />
         <JsonLd data={autoDealerJsonLd()} />
       </body>
     </html>

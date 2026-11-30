@@ -7,12 +7,12 @@ type ContainerProps<T extends ElementType> = {
   size?: "wide" | "narrow";
 } & ComponentPropsWithoutRef<T>;
 
-/** Horizontal page frame: max 1376px with fluid gutters (20px → 48px). */
+/** Horizontal page frame: uniform max-w-[1360px] with clean Swiss editorial gutters. */
 export function Container<T extends ElementType = "div">({ as, size = "wide", className, ...props }: ContainerProps<T>) {
   const Tag = as ?? "div";
   return (
     <Tag
-      className={cn("mx-auto w-full px-gutter", size === "wide" ? "max-w-site" : "max-w-3xl", className)}
+      className={cn("mx-auto w-full px-6 lg:px-12", size === "wide" ? "max-w-[1360px]" : "max-w-3xl", className)}
       {...props}
     />
   );

@@ -133,6 +133,16 @@ Diese Datei wird von \`scripts/optimize-images.mjs\` aus \`scripts/image-manifes
 Alle Fotos unter \`assets/photos/\`, \`public/images/team/\` und \`public/images/partners/\` stammen von der
 Castellana Automobile AG (bisherige Website castellana.ch) bzw. den jeweiligen Partnern.
 
+## 3D-Modelle
+
+Das Intro der Startseite zeigt ein 3D-Modell des Porsche 911 GT3 RS (\`public/models/porsche-911-gt3-rs.glb\`):
+
+- Titel: «Porsche 911 GT3 RS 2016», Urheber: [hokiikawaii](https://sketchfab.com/hokiikawaii)
+- Lizenz: [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/), kommerzielle Nutzung erlaubt, Namensnennung erforderlich
+- Quelle: [sketchfab.com/3d-models/porsche-911-gt3-rs-2016-cace16e81cac4b0ea99e6757003a2dbf](https://sketchfab.com/3d-models/porsche-911-gt3-rs-2016-cace16e81cac4b0ea99e6757003a2dbf)
+- Änderungen: Maßstab und Ausrichtung angepasst, Lack, Glas und Carbon-Teile neu eingefärbt, Räder, 4-Punkt-LED-Scheinwerfer und Lichter für die Animation getrennt, CASTELLANA-Dekor auf dem Seitenschweller sowie Showroom-Kennzeichen ergänzt. Die Form der Karosserie ist unverändert.
+- Marke: Porsche ist eine Marke der Dr. Ing. h.c. F. Porsche AG. Das Modell ist nicht von Porsche autorisiert.
+
 ## Unsplash
 
 Die folgenden Fotos werden unter der [Unsplash-Lizenz](https://unsplash.com/license) verwendet

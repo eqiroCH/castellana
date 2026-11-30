@@ -8,15 +8,16 @@ type SectionProps = ComponentPropsWithoutRef<"section"> & {
   spacing?: "default" | "compact" | "none";
 };
 
-/** Page section with tone (dark/light) and consistent vertical rhythm. */
-export function Section({ tone = "dark", spacing = "default", className, ...props }: SectionProps) {
+/** Page section with explicit surface scope (data-surface="dark|light") and uniform vertical rhythm. */
+export function Section({ tone = "light", spacing = "default", className, ...props }: SectionProps) {
   return (
     <section
+      data-surface={tone}
       className={cn(
         tone === "dark" ? "tone-dark" : "tone-light",
         "relative",
-        spacing === "default" && "py-section",
-        spacing === "compact" && "py-16 md:py-24",
+        spacing === "default" && "py-24 lg:py-32",
+        spacing === "compact" && "py-16 lg:py-24",
         className,
       )}
       {...props}

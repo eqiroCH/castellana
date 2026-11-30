@@ -12,7 +12,6 @@ TypeScript, Tailwind CSS 4. Inhalte und Fakten: siehe `BRIEF.md`.
 | `npm run lint` | ESLint (muss ohne Warnungen durchlaufen) |
 | `npm run images` | Fotos aus `scripts/image-manifest.mjs` → WebP in `public/images/opt`, `src/content/media.ts`, `CREDITS.md` |
 | `npm run icons` | Favicons + OG-Bild in `src/app` (nach `npm run build`, nutzt die echten Schriften) |
-| `npm run screenshots` | Ganzseiten-Screenshots aller Routen (390 / 1440 px) aus `out/`; `BASE_URL`, `ROUTES`, `SHOTS_DIR` optional |
 
 ## Struktur
 
@@ -33,7 +32,7 @@ src/
                        RatingBand, VisitBand
     vehicles/          VehicleCard, ExampleVehicleCard
 assets/photos/         Kundenfotos (Quellen für die Bildpipeline)
-scripts/               image-manifest, optimize-images, generate-icons, screenshot
+scripts/               image-manifest, optimize-images, generate-icons
 ```
 
 ## Designsystem in Kürze
@@ -84,7 +83,7 @@ scripts/               image-manifest, optimize-images, generate-icons, screensh
 
 ## Motion-Ebene (Phase 3)
 
-- **Intro** (`src/components/intro/`): Scheinwerfer-Sequenz beim ersten Besuch pro Sitzung (`sessionStorage` «castellana:intro»), Timing in `timeline.ts`, Lampenpositionen in `intro.css`. Setzt `html[data-intro="running|done"]`. Nach Bildwechsel `node scripts/hero-variants.mjs` ausführen.
+- **Intro** (`src/components/intro/`): 3D-Bühne mit Porsche 911 GT3 RS (three.js, `CarStage.tsx`), Modell unter `public/models/`.
 - **Motion-System** (`src/components/motion/`): `MotionProvider` (Lenis Smooth Scroll, Anker-Links), `Cursor` (eigener Cursor; `data-cursor="Label"`, `data-native-cursor`, `data-magnetic`), `SplitReveal`, `CountUp`, `Tilt`, `SpotlightGrid`, `DrawLine`, `SectionIndex` (`SectionHeader index={n}`), `BrandMarquee`, `FooterWordmark`, `PageTransition` (rendert `<main>`; View Transitions).
 - **Scroll-Helfer** (`src/components/scroll/`): `CountUp`, `ClipReveal`, `Drift`, `ArgumentStack`, gemeinsamer `scroll-loop.ts`; CSS mit Präfix `sc-`.
 - **3D-Globus** (`src/components/three/Globe.tsx`, `cobe`): `<Globe focus="thalwil" showRoutes legend />`, Routen auf 2D-Overlay mit cobe-Projektion, pausiert ausserhalb des Viewports.

@@ -18,15 +18,14 @@ type HeadingProps = {
 };
 
 /**
- * Display heading in Instrument Serif. Wrap words in <em> for the italic accent,
- * which renders slightly muted: <Heading>Leidenschaft <em>seit 1983.</em></Heading>
+ * Upright Swiss Editorial display heading in Instrument Serif (#141413 on Light, #F3EFE6 on Dark).
  */
 export function Heading({ as: Tag = "h2", size = "lg", children, className, id }: HeadingProps) {
   return (
     <Tag
       id={id}
       className={cn(
-        "font-display font-normal text-fg [&_em]:italic [&_em]:text-fg/70",
+        "font-display font-normal not-italic text-fg [&_em]:not-italic",
         sizes[size],
         className,
       )}

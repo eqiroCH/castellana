@@ -1,107 +1,128 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { site } from "@/content/site";
-import { curatedVehicles, exampleVehicles } from "@/content/vehicles";
+import { brandTabs, curatedVehicles, vehicles, type BrandFilterSlug } from "@/content/vehicles";
 import { cn } from "@/lib/cn";
-import { CountUp } from "@/components/motion/CountUp";
-import { DrawLine } from "@/components/motion/DrawLine";
-import { ArrowRight } from "@/components/ui/Icons";
-import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { ExampleVehicleCard, VehicleCard } from "@/components/vehicles/VehicleCard";
-import { SectionHeader } from "./SectionHeader";
+import { ArrowRight } from "@/components/ui/Icons";
+import { VehicleCard } from "@/components/vehicles/VehicleCard";
 
 /**
- * Curated listings as an editorial spread: one featured car (7 columns) next to the others as
- * compact cards (5 columns, set lower) and an oversized «175» link to the full stock, then
- * typical models «regularly in stock».
+ * AKT 1 — KURATIERTER BESTAND (data-surface="light", #F3EFE6)
+ * - Top bar (`border-y border-line`): Minimalist brand filter tabs (`ALLE (175)`, `PORSCHE`, `FERRARI`,
+ *   `LAMBORGHINI`, `ASTON MARTIN`, `MERCEDES-AMG`) with `1.5px` active underline in `#141413`.
+ * - Asymmetric header: Upright serif `Aktueller Bestand.` left, `Alle 175 Fahrzeuge ansehen →` right.
+ * - Symmetrical 3-column gallery (`grid-cols-1 md:grid-cols-3 gap-8`) on an exact common baseline.
+ * - Single-line discrete UWG legal leasing notice below.
  */
 export function VehicleHighlights() {
-  const [lead, ...rest] = curatedVehicles;
+  const [activeBrand, setActiveBrand] = useState<BrandFilterSlug>("alle");
+
+  const visibleVehicles =
+    activeBrand === "alle"
+      ? curatedVehicles
+      : vehicles.filter((v) => v.brandSlug === activeBrand).slice(0, 3);
+
+  const activeTabObj = brandTabs.find((t) => t.slug === activeBrand);
+  const allHref = activeBrand === "alle" ? "/fahrzeuge/" : `/fahrzeuge/?brand=${activeBrand}`;
+
   return (
-    <Section tone="dark" aria-labelledby="highlights-title">
-      <Container>
-        <SectionHeader
-          id="highlights-title"
-          index={1}
-          eyebrow="Aktuelle Highlights"
-          title={
-            <>
-              Ausgewählt aus unserem Bestand. <em>Bereit für Sie.</em>
-            </>
-          }
-        />
-
-        <ul className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-20 lg:grid-cols-12 lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-12">
-          {lead && (
-            <Reveal as="li" key={lead.id} className="sm:col-span-2 lg:col-span-7 lg:row-span-3">
-              <VehicleCard vehicle={lead} variant="featured" sizes="(min-width: 1376px) 760px, (min-width: 1024px) 56vw, 100vw" />
-            </Reveal>
-          )}
-          {rest.map((vehicle, i) => (
-            <Reveal
-              as="li"
-              key={vehicle.id}
-              delay={(i + 1) * 110}
-              className={cn("lg:col-span-5 lg:col-start-8 lg:self-start", i === 0 && "lg:mt-24")}
-            >
-              <VehicleCard vehicle={vehicle} variant="compact" sizes="(min-width: 1024px) 230px, (min-width: 640px) 50vw, 100vw" />
-            </Reveal>
-          ))}
-          {/* The section's call to action, set as an oversized figure under the compact cards. */}
-          <Reveal as="li" delay={330} className="sm:col-span-2 lg:col-span-5 lg:col-start-8 lg:self-end">
-            <Link
-              href="/fahrzeuge/"
-              className="group flex items-end justify-between gap-6 border-t border-line-strong pt-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg"
-            >
-              <span>
-                <span className="block font-display text-[clamp(4.5rem,7.5vw,7rem)] leading-[0.78] tracking-[-0.035em] text-fg">
-                  <CountUp value={String(site.stock.cars)} />
-                </span>
-                <span className="mt-4 block text-eyebrow font-semibold uppercase text-muted">Fahrzeuge im Bestand</span>
-              </span>
-              <span className="inline-flex items-center gap-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-fg">
-                Alle ansehen
-                <span
-                  aria-hidden="true"
-                  className="inline-flex size-12 items-center justify-center border border-line-strong transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white"
+    <section data-surface="light" className="tone-light pb-20 md:pb-28" aria-labelledby="stock-title">
+      {/* 1. Functional Brand Filter Tab Bar */}
+      <div className="border-y border-line bg-bg">
+        <Container>
+          <div
+            role="tablist"
+            aria-label="Fahrzeugbestand nach Marke filtern"
+            className="-mb-px flex items-center gap-6 overflow-x-auto [scrollbar-width:none] sm:gap-9 [&::-webkit-scrollbar]:hidden"
+          >
+            {brandTabs.map((tab) => {
+              const active = tab.slug === activeBrand;
+              return (
+                <button
+                  key={tab.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveBrand(tab.slug)}
+                  className={cn(
+                    "shrink-0 border-b-[1.5px] py-4 font-sans text-[0.75rem] font-medium tracking-[0.14em] uppercase transition-colors duration-200",
+                    active
+                      ? "border-[#141413] text-[#141413]"
+                      : "border-transparent text-muted hover:text-fg",
+                  )}
                 >
-                  <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
-          </Reveal>
-        </ul>
-        <p className="mt-10 max-w-3xl text-[0.8125rem] leading-relaxed text-muted lg:mt-14">
-          Leasingraten sind Beispiele aus den aktuellen Inseraten und abhängig von Laufzeit, Anzahlung und Bonität.
-          Die Kreditvergabe ist verboten, falls sie zur Überschuldung der Konsumentin oder des Konsumenten führt
-          (Art.&nbsp;3 UWG).
-        </p>
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </Container>
+      </div>
 
-        <DrawLine className="mt-20 lg:mt-28" accent={false} />
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <h3 className="font-display text-display-md text-fg">
-              Regelmässig <em className="italic text-fg/70">bei uns.</em>
-            </h3>
-            <p className="mt-5 max-w-sm text-muted">
-              Ihr Wunschmodell ist gerade nicht im Bestand? Wir finden es für Sie – auch per Direktimport aus der EU oder
-              den USA.
-            </p>
-            <ButtonLink href="/import/" variant="link" className="mt-4">
-              So funktioniert der Import
-            </ButtonLink>
-          </Reveal>
-          <ul className="lg:col-span-7 lg:col-start-6 lg:grid lg:grid-cols-1 [&>li:last-child>article]:border-b">
-            {exampleVehicles.map((vehicle, i) => (
-              <Reveal as="li" key={vehicle.id} delay={i * 70}>
-                <ExampleVehicleCard vehicle={vehicle} />
-              </Reveal>
-            ))}
-          </ul>
+      {/* 2. Asymmetric Section Header */}
+      <Container className="pt-14 md:pt-20">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="stock-title" className="font-display text-display-lg text-[#141413]">
+            Aktueller Bestand.
+          </h2>
+          <Link
+            href={allHref}
+            className="group inline-flex min-h-10 items-center gap-2.5 self-start text-[0.8125rem] font-medium tracking-[0.06em] text-[#141413] transition-opacity hover:opacity-75 sm:self-auto"
+          >
+            <span>
+              {activeBrand === "alle"
+                ? `Alle ${site.stock.cars} Fahrzeuge ansehen`
+                : `Alle ${activeTabObj?.label}-Modelle im Live-Bestand`}
+            </span>
+            <ArrowRight className="size-4 transition-transform duration-300 ease-out-quart group-hover:translate-x-1" />
+          </Link>
         </div>
+
+        {/* 3. 3-Column Gallery Grid on Exact Common Baseline */}
+        <ul className="mt-10 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-3">
+          {visibleVehicles.map((vehicle) => (
+            <li key={vehicle.id} className="flex">
+              <div className="w-full">
+                <VehicleCard vehicle={vehicle} sizes="(min-width: 768px) 31vw, 100vw" />
+              </div>
+            </li>
+          ))}
+
+          {/* When a brand filter has fewer than 3 highlight entries, fill cleanly with a direct stock link card */}
+          {activeBrand !== "alle" && visibleVehicles.length < 3 && (
+            <li className="flex">
+              <Link
+                href={allHref}
+                className="group flex w-full flex-col justify-between border border-line bg-surface p-7 transition-colors duration-200 hover:border-line-strong"
+              >
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-muted">
+                    {activeTabObj?.label} · THALWIL
+                  </p>
+                  <p className="mt-3 font-display text-[1.625rem] leading-tight text-fg">
+                    Weitere {activeTabObj?.label}-Fahrzeuge im Live-Bestand entdecken.
+                  </p>
+                  <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">
+                    Tagesaktuelles Angebot direkt ab MFK – oder auf Wunsch per Direktimport aus der EU und den USA.
+                  </p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 border-t border-line pt-4 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-fg">
+                  Zum Live-Bestand
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </li>
+          )}
+        </ul>
+
+        {/* Discrete 1-line UWG legal leasing notice */}
+        <p className="mt-7 text-[11px] leading-relaxed text-muted">
+          Leasingraten sind unverbindliche Berechnungsbeispiele abhängig von Laufzeit, Anzahlung und Bonität; die Kreditvergabe ist verboten, falls sie zur Überschuldung führt (Art.&nbsp;3 UWG).
+        </p>
       </Container>
-    </Section>
+    </section>
   );
 }

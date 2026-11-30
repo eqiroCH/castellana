@@ -135,8 +135,8 @@ export function TeamGrid({ groups, companion }: TeamGridProps) {
         const isLast = g === groups.length - 1;
         return (
           <div key={group.title}>
-            <h3 className="flex items-center gap-3 text-eyebrow font-semibold uppercase text-muted">
-              <span aria-hidden="true" className="size-[7px] shrink-0 bg-brand" />
+            <h3 className="flex items-center gap-2.5 text-eyebrow font-semibold uppercase text-muted">
+              <span aria-hidden="true" className="size-[5px] shrink-0 bg-brand" />
               {group.title}
             </h3>
             <ul className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-14">

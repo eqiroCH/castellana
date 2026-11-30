@@ -75,7 +75,7 @@ export function MobileNav() {
         <MenuIcon className="size-6" />
       </button>
 
-      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" className="menu-dialog tone-dark xl:hidden" data-lenis-prevent="">
+      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" className="menu-dialog tone-light xl:hidden">
         <div className="flex min-h-full flex-col">
           <Container className="flex h-header shrink-0 items-center justify-between border-b border-line">
             <Link href="/" onClick={close} className="-m-2 inline-flex min-h-11 items-center p-2 text-fg" aria-label="Castellana Automobile AG – zur Startseite">

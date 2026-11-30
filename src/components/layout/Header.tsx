@@ -21,8 +21,8 @@ const REVEAL_ZONE = 120;
 /** Scroll distance in one direction before the header hides / reappears. */
 const HYSTERESIS = 10;
 /** How long the home page waits for an intro to announce itself via html[data-intro]. */
-const INTRO_GRACE = 300;
-const INTRO_MAX = 9000;
+const INTRO_GRACE = 250;
+const INTRO_MAX = 4500;
 
 function isActive(pathname: string, href: string) {
   return pathname === href.replace(/\/$/, "") || pathname.startsWith(href);
@@ -69,7 +69,7 @@ function useIntroGate(initiallyReady: boolean) {
 export function Header() {
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
-  const ready = useIntroGate(pathname !== "/");
+  const ready = useIntroGate(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -154,7 +154,7 @@ export function Header() {
               <PhoneIcon className="size-4 transition-transform duration-500 ease-out-expo group-hover:-rotate-12" />
               <span>{site.phone.display}</span>
             </a>
-            <ButtonLink href="/fahrzeuge/" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href="/fahrzeuge/" size="sm" variant="outline" className="hidden sm:inline-flex">
               Fahrzeuge
             </ButtonLink>
             <MobileNav />

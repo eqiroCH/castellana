@@ -37,16 +37,12 @@ function LocationMap() {
 
   return (
     <figure className="m-0">
-      <div className="relative aspect-[4/3] overflow-hidden border border-line bg-ink-800">
+      <div className="relative aspect-[4/3] overflow-hidden border border-line bg-surface">
         <svg viewBox="0 0 800 600" className="absolute inset-0 size-full" aria-hidden="true" focusable="false">
           <defs>
             <pattern id="loc-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f4f2ee" strokeOpacity="0.035" strokeWidth="1" />
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#141413" strokeOpacity="0.045" strokeWidth="1" />
             </pattern>
-            <radialGradient id="loc-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform={`translate(${marker.x} ${marker.y}) scale(260)`}>
-              <stop offset="0" stopColor="#e30613" stopOpacity="0.16" />
-              <stop offset="1" stopColor="#e30613" stopOpacity="0" />
-            </radialGradient>
           </defs>
 
           <rect width="800" height="600" fill="url(#loc-grid)" />
@@ -58,22 +54,22 @@ function LocationMap() {
               d={shore}
               transform={`translate(${-(i + 1) * 62} ${(i + 1) * 30})`}
               fill="none"
-              stroke="#f4f2ee"
-              strokeOpacity={0.05 + (i % 3 === 2 ? 0.03 : 0)}
+              stroke="#141413"
+              strokeOpacity={0.055 + (i % 3 === 2 ? 0.03 : 0)}
               strokeWidth="1"
             />
           ))}
 
           {/* Lake */}
-          <path d={`${shore} L 820 -20 Z`} fill="#f4f2ee" fillOpacity="0.045" />
-          <path d={shore} fill="none" stroke="#f4f2ee" strokeOpacity="0.28" strokeWidth="1.25" />
+          <path d={`${shore} L 820 -20 Z`} fill="#141413" fillOpacity="0.045" />
+          <path d={shore} fill="none" stroke="#141413" strokeOpacity="0.28" strokeWidth="1.25" />
           {Array.from({ length: 5 }, (_, i) => (
             <path
               key={i}
               d={shore}
               transform={`translate(${(i + 1) * 26} ${-(i + 1) * 16})`}
               fill="none"
-              stroke="#f4f2ee"
+              stroke="#141413"
               strokeOpacity={0.06 - i * 0.008}
               strokeWidth="1"
               strokeDasharray="1 9"
@@ -85,48 +81,38 @@ function LocationMap() {
             y="120"
             transform="rotate(40 655 120)"
             textAnchor="middle"
-            fill="#f4f2ee"
+            fill="#141413"
             fillOpacity="0.42"
             style={{ fontFamily: "var(--font-instrument-serif), serif", fontStyle: "italic", fontSize: 34 }}
           >
             Zürichsee
           </text>
 
-          {/* Glow + walking route */}
-          <rect width="800" height="600" fill="url(#loc-glow)" />
+          {/* Walking route (no blurry red glow blob) */}
           <path
             d={`M ${station.x} ${station.y} C ${station.x - 10} 250, ${marker.x + 70} 330, ${marker.x} ${marker.y}`}
             fill="none"
-            stroke="#f4f2ee"
-            strokeOpacity="0.6"
-            strokeWidth="2"
-            strokeDasharray="0.5 9"
+            stroke="#141413"
+            strokeOpacity="0.55"
+            strokeWidth="1.5"
+            strokeDasharray="2 7"
             strokeLinecap="round"
           />
 
           {/* Station */}
-          <circle cx={station.x} cy={station.y} r="9" fill="#141418" stroke="#f4f2ee" strokeWidth="1.5" />
-          <circle cx={station.x} cy={station.y} r="3" fill="#f4f2ee" />
+          <circle cx={station.x} cy={station.y} r="8" fill="#F3EFE6" stroke="#141413" strokeWidth="1.25" />
+          <circle cx={station.x} cy={station.y} r="2.5" fill="#141413" />
 
-          {/* Castellana marker — the red square */}
-          <rect x={marker.x - 30} y={marker.y - 30} width="60" height="60" fill="none" stroke="#f4f2ee" strokeOpacity="0.14" />
-          <rect
-            x={marker.x - 12}
-            y={marker.y - 12}
-            width="24"
-            height="24"
-            fill="none"
-            stroke="#e30613"
-            strokeWidth="1.5"
-            className="origin-center [transform-box:fill-box] motion-safe:animate-[ping_2.8s_cubic-bezier(0,0,0.2,1)_infinite]"
-          />
-          <rect x={marker.x - 11} y={marker.y - 11} width="22" height="22" fill="#e30613" />
+          {/* Sharp architectural Castellana marker: small #D9231E square + fine concentric 1px ring */}
+          <circle cx={marker.x} cy={marker.y} r="32" fill="none" stroke="#141413" strokeOpacity="0.12" strokeWidth="1" />
+          <circle cx={marker.x} cy={marker.y} r="17" fill="#F3EFE6" fillOpacity="0.7" stroke="#141413" strokeOpacity="0.34" strokeWidth="1" />
+          <rect x={marker.x - 5} y={marker.y - 5} width="10" height="10" fill="#D9231E" />
 
           {/* North arrow */}
-          <g transform="translate(56 64)" stroke="#f4f2ee" strokeOpacity="0.5" fill="none" strokeWidth="1.25">
+          <g transform="translate(56 64)" stroke="#141413" strokeOpacity="0.5" fill="none" strokeWidth="1.25">
             <path d="M 0 26 L 0 -6 M -6 2 L 0 -6 L 6 2" strokeLinecap="square" />
           </g>
-          <text x="56" y="112" textAnchor="middle" fill="#f4f2ee" fillOpacity="0.5" style={{ fontSize: 13, letterSpacing: "0.2em", fontWeight: 600 }}>
+          <text x="56" y="112" textAnchor="middle" fill="#141413" fillOpacity="0.5" style={{ fontSize: 13, letterSpacing: "0.2em", fontWeight: 600 }}>
             N
           </text>
         </svg>
@@ -134,7 +120,7 @@ function LocationMap() {
         {/* HTML labels (aria-hidden: the caption below carries the information) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {/* Left of the station on small screens (keeps clear of the lake), right of it from sm. */}
-          <div className="absolute -translate-x-full -translate-y-1/2 pr-4 sm:translate-x-0 sm:pl-6 sm:pr-0" style={pct(station.x, station.y)}>
+          <div className="absolute -translate-x-full -translate-y-1/2 pr-4 sm:translate-x-0 sm:pl-5 sm:pr-0" style={pct(station.x, station.y)}>
             <p className="whitespace-nowrap text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-fg sm:text-[0.8125rem]">Bahnhof Thalwil</p>
           </div>
           <div className="absolute hidden -translate-y-1/2 pl-3 sm:block" style={pct(392, 290)}>
@@ -143,9 +129,10 @@ function LocationMap() {
               <span className="block text-subtle tabular">{walk.distance}</span>
             </p>
           </div>
-          <div className="absolute -translate-y-1/2 pl-7 sm:pl-10" style={pct(marker.x, marker.y)}>
-            <p className="whitespace-nowrap text-[0.875rem] font-semibold text-fg sm:text-base">{site.name}</p>
-            <p className="text-[0.8125rem] text-muted sm:text-[0.875rem]">{site.address.street}</p>
+          <div className="absolute -translate-y-1/2 pl-6 sm:pl-7" style={pct(marker.x, marker.y)}>
+            <p className="whitespace-nowrap border border-line bg-[#F3EFE6]/92 px-3 py-1.5 text-[0.8125rem] font-medium text-fg backdrop-blur-xs sm:text-[0.875rem]">
+              {site.name} <span className="text-muted">· {site.address.street}</span>
+            </p>
           </div>
         </div>
       </div>
@@ -164,18 +151,14 @@ function LocationMap() {
 /** «So finden Sie zu uns» — schematic map, directions and route buttons. */
 export function LocationSection() {
   return (
-    <Section tone="dark" aria-labelledby="anfahrt-title" id="anfahrt" className="border-t border-line">
+    <Section tone="light" aria-labelledby="anfahrt-title" id="anfahrt" className="border-t border-line">
       {/* DOM order = mobile order (heading → map → details); on desktop the map spans both rows. */}
       <Container className="grid gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-0">
-        <Reveal className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-end" delay={100}>
+        <Reveal className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:self-end" delay={60}>
           <Eyebrow>Anfahrt</Eyebrow>
-          <Heading id="anfahrt-title" className="mt-5">
+          <Heading id="anfahrt-title" size="md" className="mt-4">
             So finden Sie <em>zu uns.</em>
           </Heading>
-          <address className="mt-8 not-italic">
-            <p className="text-lead text-fg">{site.name}</p>
-            <p className="text-lead text-muted">{addressLine}</p>
-          </address>
         </Reveal>
 
         <Reveal className="lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center">

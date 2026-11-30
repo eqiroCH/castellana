@@ -72,7 +72,6 @@ Auf anderen Seiten kann das Formular mit `<ContactForm defaultReason="kommission
 | Texte einzelner Seiten | `src/content/*.ts` bzw. die jeweilige `src/app/<seite>/page.tsx` |
 | Fotos | `scripts/image-manifest.mjs` erfassen → `npm run images` (WebP nach `public/images/opt`, `CREDITS.md`, Bildnachweis im Impressum aktualisiert sich automatisch) |
 | Favicons & Social-Share-Bild | `npm run icons` (nach `npm run build`) |
-| Screenshots aller Seiten | `npm run screenshots` (aus `out/`) oder `BASE_URL=http://localhost:3000 npm run screenshots` |
 | Sitemap-Datum | `CONTENT_UPDATED` in `src/app/sitemap.ts` bei grösseren Textänderungen anpassen |
 
 ## 6. Domain & DNS (castellana.ch)

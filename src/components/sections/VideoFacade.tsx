@@ -92,7 +92,7 @@ export function VideoFacade({ id, title, posterScale, className }: VideoFacadePr
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-ink/20" />
           <span
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_8px_30px_rgb(0_0_0/0.35)] transition-[background-color,color,scale] duration-300 ease-out-quart group-hover/video:scale-105 group-hover/video:bg-brand group-hover/video:text-white"
+            className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/95 text-ink shadow-[0_8px_30px_rgb(0_0_0/0.35)] transition-[background-color,color,scale] duration-300 ease-out-quart group-hover/video:scale-105 group-hover/video:bg-ink group-hover/video:text-paper"
           >
             <PlayIcon />
           </span>

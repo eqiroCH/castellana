@@ -32,7 +32,7 @@ export function Faq({ items, name, defaultOpen = 0, className }: FaqProps) {
             </span>
             <span
               aria-hidden="true"
-              className="sc-faq-icon relative mt-0.5 inline-flex size-9 shrink-0 items-center justify-center border border-line-strong text-fg group-hover:border-fg group-open:border-brand group-open:bg-brand group-open:text-white"
+              className="sc-faq-icon relative mt-0.5 inline-flex size-9 shrink-0 items-center justify-center border border-line-strong text-fg group-hover:border-fg group-open:border-fg group-open:bg-fg group-open:text-bg"
             >
               <span className="sc-faq-cross relative flex size-3.5 items-center justify-center">
                 <span className="absolute h-px w-3.5 bg-current" />
