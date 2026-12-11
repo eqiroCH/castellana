@@ -12,8 +12,9 @@ import { Heading } from "@/components/ui/Heading";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import { getStock } from "@/content/vehicles";
 
-const description = `Showroom in Thalwil am Zürichsee: rund ${site.stock.onSite} Fahrzeuge vor Ort, Lagerhalle mit über ${site.stock.warehouse} aufbereiteten Fahrzeugen, persönliche Beratung und Probefahrt.`;
+const description = `Showroom in Thalwil am Zürichsee: ${getStock().total} Fahrzeuge im Bestand, Lagerhalle mit über ${site.stock.warehouse} aufbereiteten Fahrzeugen, persönliche Beratung und Probefahrt.`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Showroom in Thalwil",
@@ -33,7 +34,7 @@ export default function ShowroomPage() {
             Klein, aber fein. <em>Mit heimischer Atmosphäre.</em>
           </>
         }
-        lead={`In unserem Showroom in Thalwil und der angrenzenden Lagerhalle stehen rund ${site.stock.onSite} aufbereitete Fahrzeuge für Sie bereit – zum Entdecken und Probefahren in Ruhe.`}
+        lead={`In unserem Showroom in Thalwil und der angrenzenden Lagerhalle stehen ${getStock().total} aufbereitete Fahrzeuge für Sie bereit – zum Entdecken und Probefahren in Ruhe.`}
         image="showroom-mclaren"
         imagePosition="50% 55%"
       >

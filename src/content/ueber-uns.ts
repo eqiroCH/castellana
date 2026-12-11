@@ -3,6 +3,7 @@
  * arranges them (timeline, values, video details, Leo's milestones).
  */
 import { site } from "./site";
+import { getStock } from "@/content/vehicles";
 
 export type Milestone = { label: string; text: string };
 
@@ -10,7 +11,7 @@ export type Milestone = { label: string; text: string };
 export const aboutMilestones: Milestone[] = [
   { label: String(site.history.since), text: `${site.owner.name} startet in der Autobranche.` },
   { label: String(site.history.incorporated), text: `Aus der Einzelfirma wird die ${site.legal.company}.` },
-  { label: "Heute", text: `Rund ${site.stock.onSite} Fahrzeuge vor Ort – im Showroom und in der Lagerhalle in Thalwil.` },
+  { label: "Heute", text: `${getStock().total} Fahrzeuge im Bestand, im Showroom und in der Lagerhalle in Thalwil.` },
 ];
 
 export type Value = { title: string; kicker: string; text: string };
@@ -24,7 +25,7 @@ export const aboutValues: Value[] = [
   },
   {
     title: "Auswahl",
-    kicker: `Rund ${site.stock.onSite} Fahrzeuge vor Ort`,
+    kicker: `${getStock().total} Fahrzeuge im Bestand`,
     text: `Im Showroom und in unserer Lagerhalle mit über ${site.stock.warehouse} weiteren aufbereiteten Fahrzeugen – von Porsche und Ferrari bis Mercedes-AMG und Lamborghini.`,
   },
   {

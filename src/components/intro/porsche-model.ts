@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { CAR, createCarMaterials, type CarRig } from "./car-model";
 import { logoTexture, showroomPlateTexture } from "./showroom-textures";
@@ -29,6 +30,21 @@ const ROCKER_DECAL = { x: 0.01, y: 0.305, z: 0.85, width: 1.66, height: 0.21, de
 const isWheelPart = (name: string): name is WheelPart => (WHEEL_PARTS as readonly string[]).includes(name);
 
 type TriBucket = (x: number, y: number, z: number) => number;
+
+/** Meshopt quantises attributes to normalised ints; bake them back to float32 before applying matrices. */
+function toFloatGeometry(source: THREE.BufferGeometry): THREE.BufferGeometry {
+  const out = source.clone();
+  for (const name of Object.keys(out.attributes)) {
+    const attr = out.getAttribute(name);
+    if (attr.array instanceof Float32Array && !attr.normalized) continue;
+    const data = new Float32Array(attr.count * attr.itemSize);
+    for (let i = 0; i < attr.count; i++) {
+      for (let k = 0; k < attr.itemSize; k++) data[i * attr.itemSize + k] = attr.getComponent(i, k);
+    }
+    out.setAttribute(name, new THREE.BufferAttribute(data, attr.itemSize));
+  }
+  return out;
+}
 
 function boundsOf(geometry: THREE.BufferGeometry): THREE.Box3 {
   geometry.computeBoundingBox();
@@ -147,7 +163,7 @@ function buildFrontShowroomPlate(plateMat: THREE.Material, plinthMat: THREE.Mate
 }
 
 export async function loadPorscheRig(glowMap: THREE.Texture, flareMap?: THREE.Texture): Promise<CarRig> {
-  const gltf = await new GLTFLoader().loadAsync(PORSCHE_URL);
+  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(PORSCHE_URL);
   const source = gltf.scene;
 
   // 1) Orient (+x = nose, +y = up, +z = right flank), scale to 4.50 m length, ground tyres at y = 0.
@@ -168,7 +184,7 @@ export async function loadPorscheRig(glowMap: THREE.Texture, flareMap?: THREE.Te
   root.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return;
     const material = Array.isArray(node.material) ? node.material[0] : node.material;
-    parts.set(material.name, node.geometry.clone().applyMatrix4(node.matrixWorld));
+    parts.set(material.name, toFloatGeometry(node.geometry).applyMatrix4(node.matrixWorld));
     node.geometry.dispose();
   });
   const need = (name: string): THREE.BufferGeometry => {
@@ -306,21 +322,27 @@ export async function loadPorscheRig(glowMap: THREE.Texture, flareMap?: THREE.Te
   body.name = "porsche-sprung-body";
   car.add(body);
 
-  // 4) Primary Branding: OEM Porsche GT3 RS-style CASTELLANA rocker decal with luminous #D9231E square.
-  const decalTextures = logoTexture();
-  const decalMat = new THREE.MeshStandardMaterial({
-    map: decalTextures.map,
-    emissive: new THREE.Color("#D9231E"),
-    emissiveMap: decalTextures.emissiveMap,
-    emissiveIntensity: 0.18,
-    transparent: true,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    metalness: 0.2,
-    roughness: 0.38,
-    envMapIntensity: 0.9,
-  });
+  // 4) Primary branding: CASTELLANA rocker decal in two tones (light / dark wordmark) on the same geometry.
+  const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-archivo").trim() || "Arial, sans-serif";
+  await document.fonts?.load(`700 146px ${fontFamily}`).catch(() => undefined);
+  const decalMaterial = (tone: "light" | "dark") => {
+    const tex = logoTexture(tone, fontFamily);
+    return new THREE.MeshStandardMaterial({
+      map: tex.map,
+      emissive: new THREE.Color("#D9231E"),
+      emissiveMap: tex.emissiveMap,
+      emissiveIntensity: 0.18,
+      transparent: true,
+      opacity: tone === "light" ? 1 : 0,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      metalness: 0.2,
+      roughness: 0.38,
+      envMapIntensity: 0.9,
+    });
+  };
+  const decals = { light: decalMaterial("light"), dark: decalMaterial("dark") };
   const paintSurface = new THREE.Mesh(need("Paint1Mtl"), m.paint);
   for (const side of [1, -1] as const) {
     const decalGeo = new DecalGeometry(
@@ -330,7 +352,11 @@ export async function loadPorscheRig(glowMap: THREE.Texture, flareMap?: THREE.Te
       new THREE.Vector3(ROCKER_DECAL.width, ROCKER_DECAL.height, ROCKER_DECAL.depth),
     );
     if (decalGeo.getAttribute("position").count > 0) {
-      body.add(new THREE.Mesh(decalGeo, decalMat));
+      const light = new THREE.Mesh(decalGeo, decals.light);
+      const dark = new THREE.Mesh(decalGeo, decals.dark);
+      light.renderOrder = 4;
+      dark.renderOrder = 5;
+      body.add(light, dark);
     }
   }
 
@@ -541,5 +567,7 @@ export async function loadPorscheRig(glowMap: THREE.Texture, flareMap?: THREE.Te
     headGlows,
     flares,
     lamps,
+    paint: m.paint,
+    decals,
   };
 }

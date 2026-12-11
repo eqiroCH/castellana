@@ -6,6 +6,7 @@
 
 export const contactReasons = [
   { key: "kaufinteresse", label: "Kaufinteresse" },
+  { key: "termin", label: "Showroom-Termin" },
   { key: "probefahrt", label: "Probefahrt" },
   { key: "rueckruf", label: "Rückruf" },
   { key: "import", label: "Import-Anfrage" },
@@ -35,6 +36,13 @@ export function reasonCopy(reason: ContactReason) {
         vehicleLabel: "Fahrzeug oder Inserat-Link",
         vehiclePlaceholder: "z. B. Porsche 911 GT3",
         messagePlaceholder: "Wann würde es Ihnen passen? Nennen Sie uns gerne zwei, drei Wunschtermine.",
+        phoneRequired: false,
+      };
+    case "termin":
+      return {
+        vehicleLabel: "Fahrzeug oder Inserat-Link",
+        vehiclePlaceholder: "Falls Sie ein bestimmtes Fahrzeug sehen möchten",
+        messagePlaceholder: "Wann möchten Sie vorbeikommen? Nennen Sie uns zwei, drei Wunschtermine.",
         phoneRequired: false,
       };
     case "rueckruf":

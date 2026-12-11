@@ -1,147 +1,153 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Castellana Design System — Swiss Editorial Light / Dark Surface Architecture
-   --------------------------------------------------------------------------
-   Light Surface (Bone-Alabaster #F3EFE6 / Elevated #EBE5D9 / Obsidian #141413).
-   Dark Surface scopes opt in explicitly via [data-surface="dark"] (or .tone-dark)
-   so typography, hairlines, and buttons always invert with full contrast.
-   Surgical 95/5 Accent: Vermilion #D9231E is reserved strictly for micro-marks.
+   Castellana design tokens (see DESIGN.md)
+   Palette from the Thalwil showroom: white wall, concrete, dark tile floor.
+   Brand red #D9231E is taken 1:1 from the logo square and is the only hue in the UI.
+   Neutrals: OKLCH hue 55, chroma 0.0025 to 0.01.
    ========================================================================== */
 
 :root {
-  /* Light Surface (Standard) */
-  --bg-canvas: #f3efe6;
-  --bg-elevated: #ebe5d9;
-  --text-primary: #141413;
-  --text-secondary: #635e57;
-  --border-hairline: rgba(20, 20, 19, 0.12);
+  --c-wall: #f8f6f5;
+  --c-concrete: #edeae8;
+  --c-concrete-2: #dfdbd9;
+  --c-line: #c1bdb9;
+  --c-line-strong: #8a8582;
+  --c-muted: #5f5a56;
+  --c-fg: #26201d;
+  --c-floor: #2e2926;
+  --c-floor-2: #393431;
+  --c-on-floor: #f1eeec;
+  --c-on-floor-muted: #b5b0ad;
+  --c-brand: #d9231e;
+  --c-brand-hover: #be241f;
 
-  /* Dark Surface ([data-surface="dark"]) */
-  --bg-dark: #121110;
-  --bg-dark-elevated: #1c1a18;
-  --text-on-dark: #f3efe6;
-  --text-muted-on-dark: #a39d94;
-  --border-on-dark: rgba(243, 239, 230, 0.16);
-
-  /* Surgical Accent */
-  --accent-vermilion: #d9231e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme {
-  --color-ink: #141413;
-  --color-ink-900: #121110;
-  --color-ink-800: #1c1a18;
-  --color-ink-700: #2a2826;
-  --color-espresso: #121110;
-  --color-paper: #f3efe6;
-  --color-paper-200: #ebe5d9;
-  --color-paper-300: #ded7c8;
-  --color-champagne: #f3efe6;
-  --color-taupe: #a39d94;
-  --color-steel: #635e57;
-  --color-brand: #d9231e;
-  --color-brand-dark: #b81c18;
-  --color-glow: #d9231e;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Roles */
+  --color-wall: var(--c-wall);
+  --color-concrete: var(--c-concrete);
+  --color-concrete-2: var(--c-concrete-2);
+  --color-floor: var(--c-floor);
+  --color-floor-2: var(--c-floor-2);
+  --color-brand: var(--c-brand);
+  --color-brand-hover: var(--c-brand-hover);
+
+  /* Legacy aliases used by sub-pages (kept on the new palette) */
+  --color-ink: var(--c-fg);
+  --color-ink-900: var(--c-floor);
+  --color-ink-800: var(--c-floor-2);
+  --color-ink-700: #48423e;
+  --color-paper: var(--c-wall);
+  --color-paper-200: var(--c-concrete);
+  --color-paper-300: var(--c-concrete-2);
+  --color-brand-dark: var(--c-brand-hover);
 
   /* Layout */
   --container-site: 85rem; /* 1360px */
   --spacing-gutter: clamp(1.5rem, 4vw, 3rem);
-  --spacing-section: clamp(4.75rem, 7vw, 6.75rem);
-  --spacing-header: 5rem;
+  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-header: 4.5rem;
 
-  /* Display type scale (fluid). Use with font-display. */
-  --text-display-2xl: clamp(3.125rem, 6.8vw, 6.25rem);
-  --text-display-2xl--line-height: 0.95;
-  --text-display-2xl--letter-spacing: -0.025em;
-  --text-display-xl: clamp(2.5rem, 5vw, 4.625rem);
-  --text-display-xl--line-height: 0.98;
-  --text-display-xl--letter-spacing: -0.022em;
-  --text-display-lg: clamp(2.0625rem, 3.8vw, 3.5rem);
-  --text-display-lg--line-height: 1.04;
-  --text-display-lg--letter-spacing: -0.02em;
-  --text-display-md: clamp(1.6875rem, 2.6vw, 2.5rem);
-  --text-display-md--line-height: 1.08;
-  --text-display-md--letter-spacing: -0.015em;
-  --text-display-sm: clamp(1.375rem, 1.85vw, 1.8125rem);
-  --text-display-sm--line-height: 1.15;
-  --text-display-sm--letter-spacing: -0.01em;
+  /* Type scale (Archivo; width via font-stretch) */
+  --text-display-2xl: clamp(2.25rem, 4.6vw, 4.25rem);
+  --text-display-2xl--line-height: 1.02;
+  --text-display-2xl--letter-spacing: -0.01em;
+  --text-display-xl: clamp(2.125rem, 4.2vw, 3.75rem);
+  --text-display-xl--line-height: 1.04;
+  --text-display-xl--letter-spacing: -0.01em;
+  --text-display-lg: clamp(1.75rem, 2.9vw, 2.625rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.005em;
+  --text-display-md: clamp(1.5rem, 2.2vw, 2rem);
+  --text-display-md--line-height: 1.12;
+  --text-display-sm: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-display-sm--line-height: 1.2;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  /* Legacy: small label, no longer uppercase */
+  --text-eyebrow: 0.9375rem;
+  --text-eyebrow--line-height: 1.3;
 
-  /* Body / UI */
-  --text-lead: clamp(1.0625rem, 1.2vw, 1.15625rem);
-  --text-lead--line-height: 1.62;
-  --text-eyebrow: 0.6875rem;
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.2em;
-
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Tone-aware tokens + fonts from next/font (variables live on <html>). */
+/* Tone-aware tokens. Sections set data-surface="light|dark" (or .tone-light / .tone-dark). */
 @theme inline {
-  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--tone-bg);
   --color-surface: var(--tone-surface);
   --color-fg: var(--tone-fg);
   --color-muted: var(--tone-muted);
-  --color-subtle: var(--tone-subtle);
+  --color-subtle: var(--tone-muted);
   --color-line: var(--tone-line);
   --color-line-strong: var(--tone-line-strong);
 }
 
-/* Light Surface (Standard) */
 :root,
 [data-surface="light"],
 .tone-light {
-  --tone-bg: var(--bg-canvas);
-  --tone-surface: var(--bg-elevated);
-  --tone-fg: var(--text-primary);
-  --tone-muted: var(--text-secondary);
-  --tone-subtle: #756f67;
-  --tone-line: var(--border-hairline);
-  --tone-line-strong: rgba(20, 20, 19, 0.24);
+  --tone-bg: var(--c-concrete);
+  --tone-surface: var(--c-wall);
+  --tone-fg: var(--c-fg);
+  --tone-muted: var(--c-muted);
+  --tone-line: var(--c-line);
+  --tone-line-strong: var(--c-line-strong);
 
-  --btn-primary-bg: #141413;
-  --btn-primary-fg: #f3efe6;
-  --btn-primary-hover: #2a2826;
-  --btn-secondary-border: rgba(20, 20, 19, 0.28);
-  --btn-secondary-fg: #141413;
-  --btn-secondary-hover-bg: #141413;
-  --btn-secondary-hover-fg: #f3efe6;
+  --btn-primary-bg: var(--c-fg);
+  --btn-primary-fg: var(--c-wall);
+  --btn-primary-hover: #48423e;
+  --btn-secondary-border: var(--c-fg);
+  --btn-secondary-fg: var(--c-fg);
+  --btn-secondary-hover-bg: var(--c-fg);
+  --btn-secondary-hover-fg: var(--c-wall);
   color-scheme: light;
 }
 
-/* Dark Surface */
 [data-surface="dark"],
 .tone-dark {
-  --tone-bg: var(--bg-dark);
-  --tone-surface: var(--bg-dark-elevated);
-  --tone-fg: var(--text-on-dark);
-  --tone-muted: var(--text-muted-on-dark);
-  --tone-subtle: #8e887f;
-  --tone-line: var(--border-on-dark);
-  --tone-line-strong: rgba(243, 239, 230, 0.3);
+  --tone-bg: var(--c-floor);
+  --tone-surface: var(--c-floor-2);
+  --tone-fg: var(--c-on-floor);
+  --tone-muted: var(--c-on-floor-muted);
+  --tone-line: #4d4744;
+  --tone-line-strong: #8f8985;
 
-  --btn-primary-bg: #f3efe6;
-  --btn-primary-fg: #121110;
-  --btn-primary-hover: #e5dfd2;
-  --btn-secondary-border: rgba(243, 239, 230, 0.3);
-  --btn-secondary-fg: #f3efe6;
-  --btn-secondary-hover-bg: #f3efe6;
-  --btn-secondary-hover-fg: #121110;
+  --btn-primary-bg: var(--c-on-floor);
+  --btn-primary-fg: var(--c-floor);
+  --btn-primary-hover: #d9d5d2;
+  --btn-secondary-border: var(--c-on-floor);
+  --btn-secondary-fg: var(--c-on-floor);
+  --btn-secondary-hover-bg: var(--c-on-floor);
+  --btn-secondary-hover-fg: var(--c-floor);
   color-scheme: dark;
 }
 
-[data-surface="dark"],
-[data-surface="light"],
-.tone-dark,
-.tone-light {
-  background-color: var(--tone-bg);
-  color: var(--tone-fg);
+/* In the base layer so bg-* utilities on a section can pick a different surface. */
+@layer base {
+  [data-surface="dark"],
+  [data-surface="light"],
+  .tone-dark,
+  .tone-light {
+    background-color: var(--tone-bg);
+    color: var(--tone-fg);
+  }
 }
 
 /* ==========================================================================
@@ -150,7 +156,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-paper);
+    background-color: var(--c-concrete);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--spacing-header) + 1rem);
   }
@@ -165,21 +171,11 @@
     background-color: var(--tone-bg);
     color: var(--tone-fg);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-stretch: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "kern", "liga", "calt";
-  }
-
-  ::selection {
-    background-color: var(--color-brand);
-    color: #fff;
-  }
-
-  :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
   }
 
   h1,
@@ -193,19 +189,35 @@
     text-wrap: pretty;
   }
 
+  ::selection {
+    background-color: var(--c-fg);
+    color: var(--c-wall);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tone-fg);
+    outline-offset: 3px;
+  }
+
   .tabular {
     font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
+/* Display headings: wide Archivo cut (the façade sign is a wide bold grotesk). */
+.font-display {
+  font-stretch: 112%;
+  font-weight: 720;
+}
+
 /* ==========================================================================
-   Motion — <Reveal> (crisp, responsive 460ms fade-up, zero sluggish lag)
+   Motion. Only transform / opacity / clip-path, 150 to 250 ms.
+   <Reveal> is kept for sub-pages; the home page does not use it.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal]:not([data-revealed]) {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
   }
 
   html.js:not([data-motion="ready"]) [data-reveal]:not([data-revealed]) {
@@ -213,33 +225,14 @@
   }
 
   [data-reveal] {
-    transition:
-      opacity 460ms var(--ease-out-quart),
-      transform 460ms var(--ease-out-quart);
+    transition: opacity 240ms var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .hero-fade {
-    animation: hero-fade 620ms var(--ease-out-quart) both;
-    animation-delay: var(--fade-delay, 0ms);
   }
 }
 
 @keyframes reveal-fallback {
   to {
     opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -254,85 +247,22 @@
 }
 
 /* ==========================================================================
-   Header choreography (src/components/layout/Header.tsx)
+   Header (src/components/layout/Header.tsx)
    ========================================================================== */
 
 .site-header {
+  border-bottom: 1px solid transparent;
   transition:
-    transform 420ms var(--ease-out-expo),
-    opacity 450ms var(--ease-out-quart);
+    transform 220ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+}
+
+.site-header[data-scrolled="true"] {
+  border-bottom-color: var(--c-line);
 }
 
 .site-header[data-hidden="true"]:not(:focus-within) {
   transform: translate3d(0, -100%, 0);
-  transition-duration: 340ms;
-  transition-timing-function: var(--ease-in-out-quart);
-}
-
-.js .site-header[data-ready="false"] {
-  opacity: 0;
-  transform: translate3d(0, -1rem, 0);
-  pointer-events: none;
-}
-
-html.js:not([data-motion="ready"]) .site-header[data-ready="false"] {
-  animation: header-fallback 0s linear 2.5s forwards;
-}
-
-@keyframes header-fallback {
-  to {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-}
-
-.site-header-shade,
-.site-header-solid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 320ms var(--ease-out-quart);
-}
-
-.site-header-shade {
-  background: linear-gradient(to bottom, rgba(243, 239, 230, 0.85), rgba(243, 239, 230, 0));
-}
-
-.site-header-solid {
-  opacity: 0;
-  border-bottom: 1px solid var(--border-hairline);
-  background: rgba(243, 239, 230, 0.96);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.site-header[data-scrolled="true"] .site-header-shade {
-  opacity: 0;
-}
-
-.site-header[data-scrolled="true"] .site-header-solid {
-  opacity: 1;
-}
-
-body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) {
-  --tone-bg: var(--bg-dark);
-  --tone-surface: var(--bg-dark-elevated);
-  --tone-fg: var(--text-on-dark);
-  --tone-muted: var(--text-muted-on-dark);
-  --tone-line: var(--border-on-dark);
-  --tone-line-strong: rgba(243, 239, 230, 0.3);
-  --btn-primary-bg: #f3efe6;
-  --btn-primary-fg: #121110;
-  --btn-primary-hover: #e5dfd2;
-  --btn-secondary-border: rgba(243, 239, 230, 0.3);
-  --btn-secondary-fg: #f3efe6;
-  --btn-secondary-hover-bg: #f3efe6;
-  --btn-secondary-hover-fg: #121110;
-}
-
-body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .site-header-shade {
-  background: linear-gradient(to bottom, rgba(18, 17, 16, 0.78), rgba(18, 17, 16, 0));
 }
 
 /* ==========================================================================
@@ -349,13 +279,13 @@ dialog.menu-dialog {
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bg-canvas);
-  color: var(--text-primary);
+  background: var(--c-concrete);
+  color: var(--c-fg);
   opacity: 0;
   transition:
-    opacity 240ms var(--ease-out-quart),
-    overlay 240ms allow-discrete,
-    display 240ms allow-discrete;
+    opacity 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
 }
 
 dialog.menu-dialog[open] {
@@ -372,53 +302,47 @@ dialog.menu-dialog::backdrop {
   background: transparent;
 }
 
-.menu-line {
-  display: block;
-  clip-path: inset(-0.3em -0.4em -0.3em -0.2em);
+/* ==========================================================================
+   Mobile action bar (src/components/layout/ActionBar.tsx)
+   ========================================================================== */
+
+.action-bar {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  dialog.menu-dialog[open] .menu-rise {
-    animation: menu-rise 550ms var(--ease-out-expo) both;
-    animation-delay: calc(60ms + var(--i, 0) * 40ms);
-  }
-
-  dialog.menu-dialog[open] .menu-fade {
-    animation: hero-fade 500ms var(--ease-out-quart) both;
-    animation-delay: calc(60ms + var(--i, 0) * 40ms);
-  }
-}
-
-@keyframes menu-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 80%, 0);
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
 
 /* ==========================================================================
-   Footer wordmark (src/components/motion/FooterWordmark.tsx)
+   Hero car stage (src/components/intro/CarStage.tsx)
    ========================================================================== */
 
-.footer-wordmark {
-  overflow: clip;
-  user-select: none;
+.car-poster {
+  transition: opacity 200ms var(--ease-out);
 }
 
-.footer-wordmark-word {
-  display: flex;
-  justify-content: space-between;
-  padding: clamp(1.25rem, 2.5vw, 2.5rem) var(--spacing-gutter) clamp(1rem, 2vw, 1.75rem);
-  font-family: var(--font-display);
-  font-size: 20vw;
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  white-space: nowrap;
+.car-stage[data-car-ready] .car-poster,
+html[data-intro="play"] .car-poster,
+html[data-intro="running"] .car-poster {
+  opacity: 0;
 }
 
-.footer-wordmark-word span {
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--tone-fg) 26%, transparent);
+/* Safety net: if the app never hydrates, show the still after 2.5 s. */
+html[data-intro="play"]:not([data-motion="ready"]) .car-poster {
+  animation: poster-fallback 0s linear 2.5s forwards;
+}
+
+@keyframes poster-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hero variants (?hero=a | ?hero=b, set by the head gate) */
+html:not([data-hero="b"]) [data-hero-variant="b"],
+html[data-hero="b"] [data-hero-variant="a"] {
+  display: none;
 }

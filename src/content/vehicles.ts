@@ -1,47 +1,53 @@
-import type { MediaSlug } from "./media";
 import { site } from "./site";
 
 /**
- * Curated vehicle highlights for Act 1 on the home page (and leasing examples on /partner).
+ * Stock data layer for the home page.
  *
- * - `curated: true` → real listings from AutoScout24 (as of 19.11.2026) shown in the default `ALLE (175)` view.
- * - `brandSlug` → matches the brand filter tabs (`porsche`, `ferrari`, `lamborghini`, `aston-martin`, `mercedes-amg`).
- * - Uses full-vehicle photographs only (never cropped badges/emblems, never `SYMBOLBILD` stamps).
+ * There is no live feed yet. Until the AutoScout24 export is connected, this file is the feed:
+ * real listings only (as of `site.stock.asOf`), never example models, never stock photography.
+ * Components read everything through `getStock()` / `getLatestVehicles()` so the feed can be swapped
+ * without touching the UI.
+ *
+ * [PRÜFEN] Feed-Anbindung (AutoScout24-Export oder API): Fotos, Eingangsdatum, Lackfarbe, Zählung pro Marke.
  */
-export type BrandFilterSlug = "alle" | "porsche" | "ferrari" | "lamborghini" | "aston-martin" | "mercedes-amg";
+
+export type BrandSlug = "porsche" | "ferrari" | "lamborghini" | "aston-martin" | "mercedes-amg";
+
+export const brands: ReadonlyArray<{ slug: BrandSlug; label: string }> = [
+  { slug: "porsche", label: "Porsche" },
+  { slug: "ferrari", label: "Ferrari" },
+  { slug: "lamborghini", label: "Lamborghini" },
+  { slug: "aston-martin", label: "Aston Martin" },
+  { slug: "mercedes-amg", label: "Mercedes-AMG" },
+];
 
 export type Vehicle = {
   id: string;
-  brandSlug: Exclude<BrandFilterSlug, "alle">;
+  brand: BrandSlug;
   make: string;
   model: string;
-  /** «07.2017» – first registration */
+  /** «07.2017», first registration */
   firstRegistration: string | null;
   mileageKm: number | null;
   powerPs: number | null;
   priceChf: number | null;
   leasingFromChf: number | null;
-  image: MediaSlug;
-  imagePosition?: string;
+  /** ISO date the car arrived in stock. Sorting key for «neu eingetroffen». */
+  arrivedAt: string | null;
+  /** Original listing photo from the feed (4:3). `null` → placeholder, never a stock photo. */
+  photo: { src: string; width: number; height: number } | null;
   url: string;
-  curated: boolean;
-  /** True when the entry represents a typical model from stock rather than a specific dated listing. */
-  example: boolean;
 };
 
-export const brandTabs: ReadonlyArray<{ slug: BrandFilterSlug; label: string }> = [
-  { slug: "alle", label: `ALLE (${site.stock.cars})` },
-  { slug: "porsche", label: "PORSCHE" },
-  { slug: "ferrari", label: "FERRARI" },
-  { slug: "lamborghini", label: "LAMBORGHINI" },
-  { slug: "aston-martin", label: "ASTON MARTIN" },
-  { slug: "mercedes-amg", label: "MERCEDES-AMG" },
-];
+/** Leasing disclaimer, verbatim (Art. 3 UWG). Shown once below the listing. */
+export const leasingNotice =
+  "Leasingraten sind unverbindliche Berechnungsbeispiele abhängig von Laufzeit, Anzahlung und Bonität; die Kreditvergabe ist verboten, falls sie zur Überschuldung führt (Art. 3 UWG).";
 
-export const vehicles: Vehicle[] = [
+/** Real listings from AutoScout24 (19.11.2026). */
+const listings: Vehicle[] = [
   {
     id: "porsche-cayenne-s-coupe-e-hybrid",
-    brandSlug: "porsche",
+    brand: "porsche",
     make: "Porsche",
     model: "Cayenne S Coupé E-Hybrid",
     firstRegistration: "03.2025",
@@ -49,15 +55,13 @@ export const vehicles: Vehicle[] = [
     powerPs: 519,
     priceChf: 119900,
     leasingFromChf: 1500,
-    image: "vehicle-porsche-cayenne-coupe",
-    imagePosition: "50% 56%",
+    arrivedAt: null,
+    photo: null,
     url: site.links.autoscout,
-    curated: true,
-    example: false,
   },
   {
     id: "ferrari-california-t",
-    brandSlug: "ferrari",
+    brand: "ferrari",
     make: "Ferrari",
     model: "California T 3.9 V8",
     firstRegistration: "07.2016",
@@ -65,15 +69,13 @@ export const vehicles: Vehicle[] = [
     powerPs: 560,
     priceChf: 124900,
     leasingFromChf: 1400,
-    image: "ferrari-front",
-    imagePosition: "50% 62%",
+    arrivedAt: null,
+    photo: null,
     url: site.links.autoscout,
-    curated: true,
-    example: false,
   },
   {
     id: "mercedes-c63-s-amg",
-    brandSlug: "mercedes-amg",
+    brand: "mercedes-amg",
     make: "Mercedes-AMG",
     model: "C 63 S AMG",
     firstRegistration: "07.2017",
@@ -81,76 +83,36 @@ export const vehicles: Vehicle[] = [
     powerPs: 510,
     priceChf: 43900,
     leasingFromChf: 549,
-    image: "amg-gt-wide",
-    imagePosition: "50% 58%",
+    arrivedAt: null,
+    photo: null,
     url: site.links.autoscout,
-    curated: true,
-    example: false,
-  },
-  {
-    id: "example-porsche-911-gt3",
-    brandSlug: "porsche",
-    make: "Porsche",
-    model: "911 GT3",
-    firstRegistration: null,
-    mileageKm: null,
-    powerPs: null,
-    priceChf: null,
-    leasingFromChf: null,
-    image: "vehicle-porsche-911-gt3",
-    imagePosition: "50% 62%",
-    url: "/fahrzeuge/?brand=porsche",
-    curated: false,
-    example: true,
-  },
-  {
-    id: "example-lamborghini-urus",
-    brandSlug: "lamborghini",
-    make: "Lamborghini",
-    model: "Urus V8 Biturbo",
-    firstRegistration: null,
-    mileageKm: null,
-    powerPs: null,
-    priceChf: null,
-    leasingFromChf: null,
-    image: "vehicle-lamborghini-urus",
-    imagePosition: "50% 58%",
-    url: "/fahrzeuge/?brand=lamborghini",
-    curated: false,
-    example: true,
-  },
-  {
-    id: "example-aston-martin-vantage",
-    brandSlug: "aston-martin",
-    make: "Aston Martin",
-    model: "V8 Vantage S",
-    firstRegistration: null,
-    mileageKm: null,
-    powerPs: null,
-    priceChf: null,
-    leasingFromChf: null,
-    image: "showroom-aston-martin",
-    imagePosition: "50% 55%",
-    url: "/fahrzeuge/?brand=aston-martin",
-    curated: false,
-    example: true,
-  },
-  {
-    id: "example-mercedes-amg-g63",
-    brandSlug: "mercedes-amg",
-    make: "Mercedes-AMG",
-    model: "G 63 4MATIC",
-    firstRegistration: null,
-    mileageKm: null,
-    powerPs: null,
-    priceChf: null,
-    leasingFromChf: null,
-    image: "vehicle-mercedes-g63",
-    imagePosition: "46% 58%",
-    url: "/fahrzeuge/?brand=mercedes-amg",
-    curated: false,
-    example: true,
   },
 ];
 
-export const curatedVehicles = vehicles.filter((v) => v.curated);
+export type Stock = {
+  total: number;
+  asOf: string;
+  /** Count per brand from the feed. `null` while the feed does not deliver it. */
+  byBrand: Partial<Record<BrandSlug, number>> | null;
+};
+
+export function getStock(): Stock {
+  return { total: site.stock.cars, asOf: site.stock.asOf, byBrand: null };
+}
+
+/** Newest arrivals first (listings without date keep feed order), max. `limit`. */
+export function getLatestVehicles(limit = 8): Vehicle[] {
+  return [...listings]
+    .map((v, i) => ({ v, i }))
+    .sort((a, b) => (b.v.arrivedAt ?? "").localeCompare(a.v.arrivedAt ?? "") || a.i - b.i)
+    .slice(0, limit)
+    .map(({ v }) => v);
+}
+
+/** Bestand link, optionally pre-filtered by brand. [PRÜFEN] whether the AutoScout widget honours `?marke=`. */
+export function stockHref(brand?: BrandSlug): string {
+  return brand ? `/fahrzeuge/?marke=${brand}` : "/fahrzeuge/";
+}
+
+/** Kept for /partner (leasing examples). */
+export const curatedVehicles = listings;

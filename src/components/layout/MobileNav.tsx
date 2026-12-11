@@ -2,27 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { addressLine, formatSlots, navigation, site } from "@/content/site";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { addressLine, legalNavigation, primaryNavigation, site } from "@/content/site";
+import { getStock } from "@/content/vehicles";
 import { cn } from "@/lib/cn";
-import { ButtonLink } from "@/components/ui/Button";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 
-/** Stagger index for the line-by-line entrance (globals.css → .menu-rise / .menu-fade). */
-const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
-
 /**
- * Full-screen mobile menu (< 1280px) built on the native modal <dialog>:
- * focus is trapped and the page behind is inert, Esc closes, focus returns to the toggle.
- * Items rise line by line in big italic serif on ink with a faint red glow.
+ * Full-screen menu below 1024px on the native modal <dialog>: focus is trapped, Esc closes,
+ * focus returns to the toggle.
  */
 export function MobileNav() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const stock = getStock();
 
   const close = useCallback(() => dialogRef.current?.close(), []);
 
@@ -33,7 +30,6 @@ export function MobileNav() {
     setOpen(true);
   };
 
-  // Sync state when the dialog closes (Esc, link click, close button).
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -45,7 +41,6 @@ export function MobileNav() {
     return () => dialog.removeEventListener("close", onClose);
   }, []);
 
-  // Lock page scroll while open.
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
     return () => {
@@ -53,13 +48,9 @@ export function MobileNav() {
     };
   }, [open]);
 
-  // Close when the route changes.
   useEffect(() => {
     close();
   }, [pathname, close]);
-
-  const weekday = site.hours[0];
-  const saturday = site.hours[1];
 
   return (
     <>
@@ -70,16 +61,16 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label="Menü öffnen"
-        className="-mr-2.5 inline-flex size-11 items-center justify-center text-fg xl:hidden"
+        className="-mr-2.5 ml-auto inline-flex size-11 items-center justify-center text-fg sm:ml-0 lg:hidden"
       >
         <MenuIcon className="size-6" />
       </button>
 
-      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" className="menu-dialog tone-light xl:hidden">
+      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" className="menu-dialog lg:hidden">
         <div className="flex min-h-full flex-col">
           <Container className="flex h-header shrink-0 items-center justify-between border-b border-line">
-            <Link href="/" onClick={close} className="-m-2 inline-flex min-h-11 items-center p-2 text-fg" aria-label="Castellana Automobile AG – zur Startseite">
-              <Logo className="h-[18px] w-auto sm:h-5" />
+            <Link href="/" onClick={close} className="-m-2 inline-flex min-h-11 items-center p-2 text-fg" aria-label="Castellana Automobile AG, zur Startseite">
+              <Logo className="h-[17px] w-auto" />
             </Link>
             <button
               type="button"
@@ -92,59 +83,53 @@ export function MobileNav() {
             </button>
           </Container>
 
-          <Container className="flex flex-1 flex-col justify-between gap-12 py-8">
+          <Container className="flex flex-1 flex-col justify-between gap-10 py-6">
             <nav aria-label="Hauptnavigation mobil">
               <ul>
-                {navigation.map((item, index) => {
+                {primaryNavigation.map((item, index) => {
                   const active = pathname.startsWith(item.href);
                   return (
-                    <li key={item.href} className="border-b border-line" style={stagger(index)}>
+                    <li key={item.href} className="border-b border-line">
                       <Link
                         href={item.href}
                         onClick={close}
                         aria-current={active ? "page" : undefined}
-                        className="group flex min-h-14 items-baseline gap-5 py-2.5 sm:min-h-16 sm:py-3"
+                        className={cn(
+                          "flex min-h-14 items-center justify-between gap-4 font-display text-[1.625rem] leading-tight",
+                          active ? "text-fg underline decoration-brand decoration-2 underline-offset-[6px]" : "text-fg",
+                        )}
                       >
-                        <span className="menu-fade w-6 text-[0.6875rem] font-medium text-subtle tabular">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="menu-line">
-                          <span
-                            className={cn(
-                              "menu-rise inline-block font-display text-[2.375rem] italic leading-[1.05] tracking-tight transition-[color,translate] duration-500 ease-out-expo group-hover:translate-x-2 sm:text-6xl",
-                              active ? "text-fg" : "text-fg/75 group-hover:text-fg",
-                            )}
-                          >
-                            {item.label}
-                            {active && <span aria-hidden="true" className="ml-3 inline-block size-2 -translate-y-1 bg-brand align-middle" />}
-                          </span>
-                        </span>
+                        {item.label}
+                        {index === 0 && <span className="text-small font-semibold text-muted tabular [font-stretch:100%]">{stock.total}</span>}
                       </Link>
                     </li>
                   );
                 })}
+                <li className="border-b border-line">
+                  <Link href="/partner/" onClick={close} className="flex min-h-12 items-center text-body text-muted">
+                    Partner und Finanzierung
+                  </Link>
+                </li>
               </ul>
             </nav>
 
-            <div className="menu-fade grid gap-8 text-sm sm:grid-cols-2" style={stagger(navigation.length)}>
-              <div className="space-y-1.5">
-                <a href={site.phone.href} className="block font-display text-3xl tracking-tight text-fg tabular">
-                  {site.phone.display}
-                </a>
-                <a href={site.email.href} className="inline-block py-1 text-muted underline-offset-4 hover:text-fg hover:underline">
-                  {site.email.display}
-                </a>
-                <p className="text-muted">{addressLine}</p>
-              </div>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-muted tabular">
-                <dt>{weekday.label}</dt>
-                <dd className="text-fg">{formatSlots(weekday.slots)}</dd>
-                <dt>{saturday.label}</dt>
-                <dd className="text-fg">{formatSlots(saturday.slots)}</dd>
-              </dl>
-              <ButtonLink href="/fahrzeuge/" icon="arrow" className="sm:col-span-2" onClick={close}>
-                Alle Fahrzeuge entdecken
-              </ButtonLink>
+            <div className="space-y-2 text-small">
+              <a href={site.phone.href} className="block font-display text-[1.5rem] text-fg tabular">
+                {site.phone.display}
+              </a>
+              <a href={site.email.href} className="inline-flex min-h-11 items-center text-fg underline underline-offset-4">
+                {site.email.display}
+              </a>
+              <p className="text-muted">{addressLine}</p>
+              <ul className="flex gap-5 pt-2 text-muted">
+                {legalNavigation.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} onClick={close} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Container>
         </div>

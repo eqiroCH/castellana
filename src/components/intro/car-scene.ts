@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { buildCar, radialTexture, type CarRig } from "./car-model";
 import { loadPorscheRig } from "./porsche-model";
 import { carShadowTexture, galleryShadowTexture, softboxTexture } from "./showroom-textures";
+import { paintById, type PaintId } from "./paints";
 
 /**
  * Bright Cyclorama Photo-Studio Three.js Stage for CASTELLANA.CH (Porsche 911 GT3 RS).
@@ -13,14 +14,34 @@ import { carShadowTexture, galleryShadowTexture, softboxTexture } from "./showro
  *   for 120fps zero-lag page scrolling.
  */
 
+/** How the car is framed inside its stage box (the box never overlaps text). */
+export type Framing = "split" | "stage" | "mobile";
+
 export type CarSceneOptions = {
+  /** Drive in once (decided by the head gate). Otherwise the car is rendered at rest. */
   play: boolean;
-  forceMotion?: boolean;
+  framing: Framing;
+  paint: PaintId;
+  /** Car is drawn (first frame). The poster can go. */
+  onReady?: () => void;
+  /** Intro budget exceeded or model failed: show the poster, no drive-in. */
+  onSkipIntro?: () => void;
+  /** Poster rendering (scripts/render-car-posters.mjs): 2× pixel ratio, exposes `canvas.__snapshot()`. */
+  poster?: boolean;
 };
 
 export type CarScene = {
   dispose: () => void;
+  setPaint: (id: PaintId) => void;
+  setFraming: (framing: Framing) => void;
 };
+
+/**
+ * The drive-in itself takes SCENE_END (1.65 s). If the model is not ready within this loading budget,
+ * the drive-in is skipped and the car simply appears at rest, so the whole intro stays around 2.5 s.
+ */
+const LOAD_BUDGET_MS = 1000;
+const PAINT_TWEEN_MS = 400;
 
 const DESKTOP_FOV = 27;
 const MOBILE_FOV = 32;
@@ -106,7 +127,7 @@ function createStudioEnvironment(softbox: THREE.Texture): THREE.Scene {
 
   // 6) Warm cream cyclorama studio floor (#EAE4D8) lifting the lower door behind CASTELLANA to ~RGB 48–54
   const floorMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(0xeae4d8).multiplyScalar(0.52),
+    color: new THREE.Color(0xedeae8).multiplyScalar(0.52),
     side: THREE.DoubleSide,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
@@ -123,31 +144,35 @@ type Layout = {
   rollDist: number;
   distFinal: number;
   distStart: number;
-  shiftX: number;
   shiftY: number;
   lookY: number;
 };
 
-function computeLayout(w: number, h: number): Layout {
+/** Projected half extents of the car in its 3/4 pose (metres, at the look-at plane). */
+const CAR_HALF_SPAN = 2.18;
+const CAR_HALF_HEIGHT = 0.98;
+
+function computeLayout(w: number, h: number, framing: Framing): Layout {
   const aspect = w / h;
-  const mobile = w < 768;
+  const mobile = framing === "mobile";
   const fov = mobile ? MOBILE_FOV : DESKTOP_FOV;
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov) / 2);
 
-  const projectedHalfSpan = 2.18;
-  const widthShare = mobile ? 0.9 : 0.52;
-  const halfFrustumWidth = projectedHalfSpan / widthShare;
-  const distFinal = halfFrustumWidth / (tanHalf * aspect);
+  // Fit the car into the box by width and by height, whichever is tighter.
+  const widthShare = framing === "stage" ? 0.86 : 0.98;
+  const heightShare = framing === "stage" ? 0.9 : 0.86;
+  const byWidth = CAR_HALF_SPAN / widthShare / (tanHalf * aspect);
+  const byHeight = CAR_HALF_HEIGHT / heightShare / tanHalf;
+  const distFinal = Math.max(byWidth, byHeight);
 
   return {
     mobile,
     fov,
-    rollDist: mobile ? 2.0 : 3.4,
+    rollDist: mobile ? 2.4 : 3.4,
     distFinal,
-    distStart: distFinal * (mobile ? 1.1 : 1.06),
-    shiftX: mobile ? 0 : w * 0.175,
-    shiftY: mobile ? h * 0.265 : -h * 0.015,
-    lookY: mobile ? 0.44 : 0.5,
+    distStart: distFinal * 1.05,
+    shiftY: h * (framing === "stage" ? 0.02 : 0.03),
+    lookY: 0.5,
   };
 }
 
@@ -168,8 +193,9 @@ async function loadRig(glowMap: THREE.Texture): Promise<CarRig> {
 }
 
 export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement, opts: CarSceneOptions): CarScene {
-  const reducedMotion = !opts.forceMotion && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const playIntro = opts.play && !reducedMotion;
+  let playIntro = opts.play;
+  let framing = opts.framing;
+  const mountedAt = performance.now();
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -193,7 +219,7 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
   const camera = new THREE.PerspectiveCamera(DESKTOP_FOV, 1, 0.1, 120);
 
   // Balanced cyclorama studio lights hitting reference RGB targets (hood/door ~51, bumper grille ~25)
-  scene.add(new THREE.HemisphereLight(0xfcfaf5, 0xeae4d8, 0.46));
+  scene.add(new THREE.HemisphereLight(0xfcfaf5, 0xedeae8, 0.46));
 
   const keyLight = new THREE.DirectionalLight(0xfffdf9, 1.95);
   keyLight.position.set(4.6, 7.6, 5.2);
@@ -217,13 +243,49 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
   const galleryShadowMap = galleryShadowTexture();
 
   let rig: CarRig | null = null;
-  let layout = computeLayout(1440, 900);
+  let layout = computeLayout(1600, 900, framing);
   let t = playIntro ? 0 : SCENE_END;
   let clockStart: number | null = null;
   let manualTime: number | null = null;
   let visible = true;
   let raf = 0;
   let disposed = false;
+  let readySent = false;
+
+  // Paint tween state (linear colour space)
+  const paintFrom = { color: new THREE.Color(), metalness: 0, roughness: 0, decal: 0 };
+  const paintTo = { color: new THREE.Color(), metalness: 0, roughness: 0, decal: 0 };
+  let paintStart: number | null = null;
+  let currentPaint = opts.paint;
+
+  const applyPaintInstant = (id: PaintId) => {
+    const p = paintById(id);
+    const paint = rig?.paint;
+    if (paint) {
+      paint.color.set(p.color);
+      paint.metalness = p.metalness;
+      paint.roughness = p.roughness;
+    }
+    if (rig?.decals) {
+      rig.decals.light.opacity = p.decal === "light" ? 1 : 0;
+      rig.decals.dark.opacity = p.decal === "dark" ? 1 : 0;
+    }
+  };
+
+  const stepPaint = (now: number): boolean => {
+    if (paintStart === null || !rig?.paint) return false;
+    const k = smooth(clamp01((now - paintStart) / PAINT_TWEEN_MS));
+    rig.paint.color.copy(paintFrom.color).lerp(paintTo.color, k);
+    rig.paint.metalness = lerp(paintFrom.metalness, paintTo.metalness, k);
+    rig.paint.roughness = lerp(paintFrom.roughness, paintTo.roughness, k);
+    if (rig.decals) {
+      const d = lerp(paintFrom.decal, paintTo.decal, k);
+      rig.decals.dark.opacity = d;
+      rig.decals.light.opacity = 1 - d;
+    }
+    if (k >= 1) paintStart = null;
+    return paintStart !== null;
+  };
 
   const pose = (now: number) => {
     const car = rig;
@@ -292,31 +354,37 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
       t = SCENE_END;
     }
 
+    const tweening = stepPaint(now);
     draw();
+    if (!readySent) {
+      readySent = true;
+      opts.onReady?.();
+    }
     // Stop rendering completely once settled so page scrolling has zero WebGL GPU contention
-    if (manualTime === null && playIntro && t < SCENE_END) {
-      schedule();
+    if ((manualTime === null && playIntro && t < SCENE_END) || tweening) {
+      schedule(true);
     }
   };
 
-  const schedule = () => {
-    if (raf || disposed || !playIntro || !visible || document.hidden || manualTime !== null) return;
-    if (clockStart !== null && t >= SCENE_END) return;
+  const schedule = (force = false) => {
+    if (raf || disposed || !visible || document.hidden || manualTime !== null) return;
+    const introRunning = playIntro && (clockStart === null || t < SCENE_END);
+    if (!force && !introRunning && paintStart === null) return;
     raf = requestAnimationFrame(frame);
   };
 
   const resize = () => {
     const w = Math.max(1, Math.round(container.clientWidth));
     const h = Math.max(1, Math.round(container.clientHeight));
-    layout = computeLayout(w, h);
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+    layout = computeLayout(w, h, framing);
+    const pixelRatio = opts.poster ? 2 : Math.min(window.devicePixelRatio || 1, 1.75);
 
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(w, h, false);
 
     camera.fov = layout.fov;
     camera.aspect = w / h;
-    camera.setViewOffset(w, h, -layout.shiftX, layout.shiftY, w, h);
+    camera.setViewOffset(w, h, 0, layout.shiftY, w, h);
     camera.updateProjectionMatrix();
 
     if (rig) draw();
@@ -385,6 +453,14 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
     }
   };
 
+  if (opts.poster) {
+    (canvas as HTMLCanvasElement & { __snapshot?: () => string | null }).__snapshot = () => {
+      if (!rig) return null;
+      draw();
+      return canvas.toDataURL("image/png");
+    };
+  }
+
   (canvas as HTMLCanvasElement & { __seek?: (sec: number | null) => void }).__seek = (sec: number | null) => {
     manualTime = sec;
     if (sec !== null) {
@@ -395,23 +471,71 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
     }
   };
 
-  loadRig(glowMap).then((loaded) => {
-    if (disposed) return;
-    rig = loaded;
-    loaded.group.rotation.order = "YXZ";
-    scene.add(loaded.group);
-    attachShowroomShadows(loaded);
-    resize();
-    draw();
-    schedule();
-  });
+  const budget = playIntro
+    ? window.setTimeout(() => {
+        if (rig || disposed) return;
+        playIntro = false;
+        t = SCENE_END;
+        opts.onSkipIntro?.();
+      }, LOAD_BUDGET_MS)
+    : 0;
+
+  loadRig(glowMap)
+    .then((loaded) => {
+      if (disposed) return;
+      window.clearTimeout(budget);
+      if (playIntro && performance.now() - mountedAt > LOAD_BUDGET_MS) {
+        playIntro = false;
+        t = SCENE_END;
+        opts.onSkipIntro?.();
+      }
+      rig = loaded;
+      loaded.group.rotation.order = "YXZ";
+      scene.add(loaded.group);
+      attachShowroomShadows(loaded);
+      applyPaintInstant(currentPaint);
+      resize();
+      if (!playIntro) t = SCENE_END;
+      schedule(true);
+    })
+    .catch(() => {
+      if (!disposed) opts.onSkipIntro?.();
+    });
 
   resize();
-  if (playIntro) schedule();
 
   return {
+    setPaint: (id: PaintId) => {
+      if (id === currentPaint) return;
+      currentPaint = id;
+      const paint = rig?.paint;
+      if (!paint) return;
+      const p = paintById(id);
+      paintFrom.color.copy(paint.color);
+      paintFrom.metalness = paint.metalness;
+      paintFrom.roughness = paint.roughness;
+      paintFrom.decal = rig?.decals?.dark.opacity ?? 0;
+      paintTo.color.set(p.color);
+      paintTo.metalness = p.metalness;
+      paintTo.roughness = p.roughness;
+      paintTo.decal = p.decal === "dark" ? 1 : 0;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyPaintInstant(id);
+        paintStart = null;
+        if (rig) draw();
+        return;
+      }
+      paintStart = performance.now();
+      schedule(true);
+    },
+    setFraming: (next: Framing) => {
+      if (next === framing) return;
+      framing = next;
+      resize();
+    },
     dispose: () => {
       disposed = true;
+      window.clearTimeout(budget);
       delete (canvas as HTMLCanvasElement & { __seek?: (sec: number | null) => void }).__seek;
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();

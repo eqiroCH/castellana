@@ -44,7 +44,7 @@ export const site = {
   url: "https://castellana.ch",
   claim: "Premium-, Luxus- und Sportfahrzeuge in Thalwil am Zürichsee.",
   description:
-    "Castellana Automobile AG in Thalwil: Premium-, Luxus- und Sportfahrzeuge von Porsche, Ferrari, Mercedes-AMG, Lamborghini und mehr. Rund 200 Fahrzeuge vor Ort, Direktimport und Kommissionsverkauf – persönlich beraten seit 1983.",
+    "Castellana Automobile AG in Thalwil: Sportwagen und Premiumfahrzeuge von Porsche, Ferrari, Lamborghini, Aston Martin und Mercedes-AMG. Direktimport aus EU und USA, Kommissionsverkauf, Familienbetrieb seit 1983.",
   legal: {
     company: "Castellana Automobile AG",
     form: "Aktiengesellschaft",
@@ -108,11 +108,13 @@ export const site = {
     script: "https://www.autoscout24.ch/assets/hci/v2/hci.current.js",
   },
 
-  rating: { value: 4.6, count: 391, source: "Google" },
+  /** Google rating. Not pulled live yet, therefore always shown with its date. */
+  rating: { value: 4.6, count: 391, source: "Google", asOf: "19.11.2026" },
 
   stock: {
-    /** Live count on AutoScout24 (19.11.2026) */
+    /** Live count on AutoScout24. Read it through `getStock()` (src/content/vehicles.ts), never hard-code it. */
     cars: 175,
+    asOf: "19.11.2026",
     campers: 2,
     /** Vehicles on site incl. warehouse */
     onSite: 200,
@@ -156,7 +158,7 @@ export const site = {
   },
 
   about:
-    "Die Castellana Automobile AG ist seit über 30 Jahren in der Automobilbranche tätig und auf Fahrzeuge im Premiumbereich spezialisiert. Kerngeschäft ist der Direktimport von Top-Fahrzeugen zu Top-Preisen; vor Ort präsentieren wir rund 200 Fahrzeuge. Unser ganzes Wissen und unsere langjährige Erfahrung setzen wir für die langfristige Zufriedenheit unserer Kundinnen und Kunden ein.",
+    "Antonio Castellana ist seit 1983 im Autohandel, seit 2017 als Castellana Automobile AG. Kerngeschäft sind Sportwagen und der Direktimport aus der EU und den USA. Unser ganzes Wissen und unsere langjährige Erfahrung setzen wir für die langfristige Zufriedenheit unserer Kundinnen und Kunden ein.",
 
   showroom:
     "Unser Showroom in Thalwil vermittelt eine heimische und einzigartige Atmosphäre. Luxuriöse Fahrzeuge, höchste Technik und viel Glanz wecken Emotionen – und sorgen nebst dem freundschaftlichen Kundenkontakt dafür, dass Sie sich bei uns wohlfühlen. Regelmässig stehen neue Fahrzeuge zur Auswahl, in einer weiteren Lagerhalle vor Ort über 100 weitere aufbereitete Fahrzeuge.",
@@ -220,7 +222,16 @@ export const site = {
 
 } as const;
 
-/** Primary navigation (header, mobile menu, footer). Trailing slashes match `trailingSlash: true`. */
+/** Header + mobile menu. «Fahrzeuge» is rendered as the primary item; Showroom and Kontakt are merged, Partner lives in the footer. */
+export const primaryNavigation: NavItem[] = [
+  { label: "Fahrzeuge", href: "/fahrzeuge/" },
+  { label: "Import", href: "/import/" },
+  { label: "Kommission", href: "/kommission/" },
+  { label: "Über uns", href: "/ueber-uns/" },
+  { label: "Showroom & Kontakt", href: "/kontakt/" },
+];
+
+/** Full list (footer, sitemap). Trailing slashes match `trailingSlash: true`. */
 export const navigation: NavItem[] = [
   { label: "Fahrzeuge", href: "/fahrzeuge/", description: "Über 175 Fahrzeuge im Bestand" },
   { label: "Über uns", href: "/ueber-uns/", description: "Familienbetrieb seit 1983" },

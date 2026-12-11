@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { AboutTeaser } from "@/components/sections/AboutTeaser";
 import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { VehicleHighlights } from "@/components/sections/VehicleHighlights";
+import { Stock } from "@/components/home/Stock";
+import { Services } from "@/components/home/Services";
+import { Family } from "@/components/home/Family";
+import { Visit } from "@/components/home/Visit";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* Section order and composition types: see DESIGN.md «Sektionsfolge». */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      {/* AKT 1 — Kuratierter Bestand */}
-      <VehicleHighlights />
-      {/* AKT 2 — Leistungen & Qualitätsversprechen */}
+      <Stock />
       <Services />
-      {/* AKT 3 — Familie, Bewertungen & Showroom Thalwil */}
-      <AboutTeaser />
+      <Family />
+      <Visit />
     </>
   );
 }

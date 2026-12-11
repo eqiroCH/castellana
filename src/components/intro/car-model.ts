@@ -41,6 +41,10 @@ export type CarRig = {
   flares: THREE.Sprite[];
   /** Headlamp projector centres in sprung body coordinates (for flares and SpotLights). */
   lamps: THREE.Vector3[];
+  /** Body paint (the only material the paint picker changes). */
+  paint?: THREE.MeshPhysicalMaterial;
+  /** Rocker decal with light and dark wordmark, cross-faded by paint brightness. */
+  decals?: { light: THREE.MeshStandardMaterial; dark: THREE.MeshStandardMaterial };
 };
 
 export type CarMaterials = {
@@ -429,5 +433,6 @@ export function buildCar(glowMap: THREE.Texture, flareMap?: THREE.Texture): CarR
     headGlows,
     flares,
     lamps,
+    paint,
   };
 }

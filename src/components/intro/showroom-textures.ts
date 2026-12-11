@@ -10,7 +10,14 @@ import * as THREE from "three";
  * Saturated Vermilion `#D9231E` square (with dedicated emissive mask so it never turns grey on black paint)
  * followed by crisp satin silver-grey `CASTELLANA` lettering between fine pinstripes.
  */
-export function logoTexture(): { map: THREE.CanvasTexture; emissiveMap: THREE.CanvasTexture } {
+/**
+ * CASTELLANA rocker decal. `tone` picks the wordmark colour so it keeps contrast on the paint:
+ * light text on dark paint, dark text on light paint. The red square stays brand red in both.
+ */
+export function logoTexture(
+  tone: "light" | "dark" = "light",
+  fontFamily = "Arial, sans-serif",
+): { map: THREE.CanvasTexture; emissiveMap: THREE.CanvasTexture } {
   const width = 2048;
   const height = 280;
   const canvas = document.createElement("canvas");
@@ -33,16 +40,18 @@ export function logoTexture(): { map: THREE.CanvasTexture; emissiveMap: THREE.Ca
 
   // Fine OEM Porsche-style upper & lower pinstripes directly over the glossy Obsidian paint
   const lineGrad = g.createLinearGradient(0, 0, width, 0);
-  lineGrad.addColorStop(0, "rgba(196, 202, 212, 0)");
-  lineGrad.addColorStop(0.045, "rgba(196, 202, 212, 0.58)");
-  lineGrad.addColorStop(0.955, "rgba(196, 202, 212, 0.58)");
-  lineGrad.addColorStop(1, "rgba(196, 202, 212, 0)");
+  const stripe = tone === "light" ? "196, 202, 212" : "38, 32, 29";
+  lineGrad.addColorStop(0, `rgba(${stripe}, 0)`);
+  lineGrad.addColorStop(0.045, `rgba(${stripe}, 0.58)`);
+  lineGrad.addColorStop(0.955, `rgba(${stripe}, 0.58)`);
+  lineGrad.addColorStop(1, `rgba(${stripe}, 0)`);
   g.fillStyle = lineGrad;
   g.fillRect(24, cy - 104, width - 48, 4);
   g.fillRect(24, cy + 100, width - 48, 4);
 
   const label = "CASTELLANA";
-  g.font = "700 146px 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif";
+  g.font = `700 146px ${fontFamily}`;
+  if ("fontStretch" in g) (g as CanvasRenderingContext2D & { fontStretch: string }).fontStretch = "expanded";
   if ("letterSpacing" in g) {
     (g as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "16px";
   }
@@ -63,8 +72,8 @@ export function logoTexture(): { map: THREE.CanvasTexture; emissiveMap: THREE.Ca
   g.fillStyle = "#D9231E";
   g.fillRect(x0, -sq / 2, sq, sq);
 
-  // Crisp satin silver-grey CASTELLANA wordmark
-  g.fillStyle = "#D0D5DD";
+  // Wordmark: satin silver on dark paint, asphalt on light paint
+  g.fillStyle = tone === "light" ? "#D0D5DD" : "#26201D";
   g.textBaseline = "middle";
   g.fillText(label, x0 + sq + gap, 6);
   g.restore();
