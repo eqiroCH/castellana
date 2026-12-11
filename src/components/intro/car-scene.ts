@@ -127,7 +127,7 @@ function createStudioEnvironment(softbox: THREE.Texture): THREE.Scene {
 
   // 6) Warm cream cyclorama studio floor (#EAE4D8) lifting the lower door behind CASTELLANA to ~RGB 48–54
   const floorMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(0xedeae8).multiplyScalar(0.52),
+    color: new THREE.Color(0xe2e5e7).multiplyScalar(0.52),
     side: THREE.DoubleSide,
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(28, 28), floorMat);
@@ -159,8 +159,8 @@ function computeLayout(w: number, h: number, framing: Framing): Layout {
   const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov) / 2);
 
   // Fit the car into the box by width and by height, whichever is tighter.
-  const widthShare = framing === "stage" ? 0.86 : 0.98;
-  const heightShare = framing === "stage" ? 0.9 : 0.86;
+  const widthShare = framing === "stage" ? 0.86 : framing === "split" ? 0.92 : 0.9;
+  const heightShare = framing === "stage" ? 0.82 : 0.86;
   const byWidth = CAR_HALF_SPAN / widthShare / (tanHalf * aspect);
   const byHeight = CAR_HALF_HEIGHT / heightShare / tanHalf;
   const distFinal = Math.max(byWidth, byHeight);
@@ -219,7 +219,7 @@ export function mountCarScene(canvas: HTMLCanvasElement, container: HTMLElement,
   const camera = new THREE.PerspectiveCamera(DESKTOP_FOV, 1, 0.1, 120);
 
   // Balanced cyclorama studio lights hitting reference RGB targets (hood/door ~51, bumper grille ~25)
-  scene.add(new THREE.HemisphereLight(0xfcfaf5, 0xedeae8, 0.46));
+  scene.add(new THREE.HemisphereLight(0xf6f8fa, 0xe2e5e7, 0.46));
 
   const keyLight = new THREE.DirectionalLight(0xfffdf9, 1.95);
   keyLight.position.set(4.6, 7.6, 5.2);

@@ -73,7 +73,7 @@ export function logoTexture(
   g.fillRect(x0, -sq / 2, sq, sq);
 
   // Wordmark: satin silver on dark paint, asphalt on light paint
-  g.fillStyle = tone === "light" ? "#D0D5DD" : "#26201D";
+  g.fillStyle = tone === "light" ? "#D0D5DD" : "#191C1F";
   g.textBaseline = "middle";
   g.fillText(label, x0 + sq + gap, 6);
   g.restore();

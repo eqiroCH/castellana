@@ -27,7 +27,7 @@ export function Family() {
         </figure>
 
         <div className="lg:col-span-6 lg:row-start-2">
-          <h2 id="familie-title" className="font-display text-display-lg text-fg">
+          <h2 id="familie-title" className="font-display text-display-xl text-fg [font-stretch:125%]">
             Familie Castellana, seit {site.history.since} im Autohandel
           </h2>
           <div className="mt-5 max-w-[62ch] space-y-4 text-body text-fg">
@@ -43,7 +43,7 @@ export function Family() {
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2">
           <h3 className="font-display text-display-sm text-fg">Was Kundinnen und Kunden sagen</h3>
           <p className="mt-4 text-body text-fg">
-            <span className="font-display text-display-md tabular">{rating.value.toFixed(1)}</span>{" "}
+            <span className="mr-2 font-display text-[clamp(3rem,5vw,4.5rem)] leading-none tabular [font-stretch:125%]">{rating.value.toFixed(1)}</span>
             <span>von 5 Sternen bei </span>
             <span className="tabular">{rating.count}</span> Bewertungen auf Google
             <span className="block text-small text-muted">Stand {rating.asOf}</span>

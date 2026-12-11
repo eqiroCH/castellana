@@ -9,7 +9,9 @@ import { formatChf, formatKm, formatNumber } from "@/lib/format";
  * listing photo in 4:3 or an honest placeholder, never a stock photo of another car.
  */
 
-const columns = "lg:grid-cols-[13rem_minmax(0,1fr)_6rem_7.5rem_5rem_11rem]";
+/** Desktop columns. Without feed photos the list becomes a plain data sheet instead of showing grey boxes. */
+const columnsWithPhoto = "lg:grid-cols-[13rem_minmax(0,1fr)_6.5rem_8rem_5.5rem_13rem]";
+const columnsNoPhoto = "lg:grid-cols-[minmax(0,1fr)_7.5rem_9rem_6.5rem_15rem]";
 
 function VehiclePhoto({ vehicle }: { vehicle: Vehicle }) {
   if (vehicle.photo) {
@@ -33,19 +35,26 @@ function VehiclePhoto({ vehicle }: { vehicle: Vehicle }) {
   );
 }
 
-function Row({ vehicle }: { vehicle: Vehicle }) {
+function Row({ vehicle, withPhoto }: { vehicle: Vehicle; withPhoto: boolean }) {
+  const c2 = withPhoto ? "col-start-2" : "";
   const external = /^https?:\/\//.test(vehicle.url);
   return (
-    <li className="relative grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-1 border-b border-line py-4 transition-colors duration-200 ease-out-quart hover:bg-concrete sm:grid-cols-[10rem_minmax(0,1fr)] lg:col-span-full lg:grid-cols-subgrid lg:items-center lg:py-3">
-      <div className="row-span-3 lg:row-span-1">
-        <VehiclePhoto vehicle={vehicle} />
-      </div>
+    <li
+      className={`relative grid gap-x-4 gap-y-2 border-b border-line py-5 transition-colors duration-200 ease-out-quart hover:bg-concrete lg:col-span-full lg:grid-cols-subgrid lg:items-baseline lg:py-6 ${
+        withPhoto ? "grid-cols-[7.5rem_minmax(0,1fr)] sm:grid-cols-[10rem_minmax(0,1fr)] lg:items-center" : "grid-cols-1"
+      }`}
+    >
+      {withPhoto && (
+        <div className="row-span-3 lg:row-span-1">
+          <VehiclePhoto vehicle={vehicle} />
+        </div>
+      )}
       <h3 className="min-w-0">
         <span className="block text-small text-muted">{vehicle.make}</span>
         <a
           href={vehicle.url}
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="font-semibold text-fg after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-fg"
+          className="font-display text-display-sm text-fg [font-stretch:112%] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-2px] focus-visible:after:outline-fg"
         >
           {vehicle.model}
           {external && <span className="sr-only"> (AutoScout24, öffnet in neuem Fenster)</span>}
@@ -57,7 +66,7 @@ function Row({ vehicle }: { vehicle: Vehicle }) {
         )}
       </h3>
       <dl className="contents">
-        <div className="col-start-2 flex gap-x-4 text-small text-muted tabular lg:contents lg:text-body lg:text-fg">
+        <div className={`${c2} flex gap-x-5 text-body text-muted tabular lg:contents lg:text-fg`}>
           <div className="lg:text-right">
             <dt className="sr-only">Erstzulassung</dt>
             <dd>{vehicle.firstRegistration ?? "–"}</dd>
@@ -71,9 +80,9 @@ function Row({ vehicle }: { vehicle: Vehicle }) {
             <dd>{vehicle.powerPs != null ? `${formatNumber(vehicle.powerPs)} PS` : "–"}</dd>
           </div>
         </div>
-        <div className="col-start-2 tabular lg:col-start-auto lg:text-right">
+        <div className={`${c2} tabular lg:col-start-auto lg:text-right`}>
           <dt className="sr-only">Preis</dt>
-          <dd className="font-display text-display-sm text-fg [font-stretch:108%]">
+          <dd className="font-display text-display-md text-fg [font-stretch:112%]">
             {vehicle.priceChf != null ? formatChf(vehicle.priceChf) : "Preis auf Anfrage"}
           </dd>
           {vehicle.leasingFromChf != null && (
@@ -92,18 +101,20 @@ export function Stock() {
   const { total, asOf, byBrand } = getStock();
   const vehicles = getLatestVehicles(8);
   const hasLeasing = vehicles.some((v) => v.leasingFromChf != null);
+  const withPhoto = vehicles.some((v) => v.photo);
+  const columns = withPhoto ? columnsWithPhoto : columnsNoPhoto;
 
   return (
     <section id="bestand" data-surface="light" aria-labelledby="bestand-title" className="tone-light bg-wall py-20 lg:py-28">
       <Container>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 id="bestand-title" className="font-display text-display-lg text-fg">
+            <h2 id="bestand-title" className="font-display text-display-xl text-fg [font-stretch:125%]">
               Neu im Bestand
             </h2>
             <p className="mt-3 text-body text-muted">
               Die neusten Eingänge von <span className="tabular">{total}</span> Fahrzeugen, Stand {asOf}.{" "}
-              {showTodos && vehicles.every((v) => !v.arrivedAt) && <Todo>Eingangsdatum und Fotos aus dem Feed anbinden</Todo>}
+              {showTodos && (!withPhoto || vehicles.every((v) => !v.arrivedAt)) && <Todo kind={withPhoto ? "pruefen" : "bild"}>Originalfotos und Eingangsdatum aus dem Bestandsfeed</Todo>}
             </p>
           </div>
           <a href={stockHref()} className="text-body font-semibold text-fg underline decoration-line-strong underline-offset-[5px] hover:decoration-fg">
@@ -128,12 +139,12 @@ export function Stock() {
           {showTodos && !byBrand && <Todo className="mt-3">Zähler pro Marke aus dem Feed; Filter ?marke= auf /fahrzeuge</Todo>}
         </nav>
 
-        <div className={`mt-10 lg:grid lg:gap-x-6 ${columns}`}>
+        <div className={`mt-12 lg:grid lg:gap-x-6 ${columns}`}>
           <div
             aria-hidden="true"
             className="hidden border-b border-line-strong pb-2 text-small text-muted lg:col-span-full lg:grid lg:grid-cols-subgrid"
           >
-            <span>Foto</span>
+            {withPhoto && <span>Foto</span>}
             <span>Fahrzeug</span>
             <span className="text-right">1. Zulassung</span>
             <span className="text-right">Kilometer</span>
@@ -142,7 +153,7 @@ export function Stock() {
           </div>
           <ul className="lg:col-span-full lg:grid lg:grid-cols-subgrid">
             {vehicles.map((v) => (
-              <Row key={v.id} vehicle={v} />
+              <Row key={v.id} vehicle={v} withPhoto={withPhoto} />
             ))}
           </ul>
         </div>

@@ -12,14 +12,14 @@ function ColumnTitle({ children }: { children: ReactNode }) {
 }
 
 /**
- * The page's single dark band (the showroom's tile floor). Short contact only: address and hours live in
+ * Light footer on deep concrete (the page's single dark band is the import section). Short contact only: address and hours live in
  * the «Besuch» section right above on the home page and on /kontakt/.
  */
 export function Footer() {
   const year = new Date().getFullYear();
   const footerNav = [...navigation.filter((item) => item.href !== "/partner/"), { label: "Partner und Finanzierung", href: "/partner/" }];
   return (
-    <footer data-surface="dark" className="tone-dark" aria-labelledby="footer-title">
+    <footer data-surface="light" className="tone-light bg-concrete-2" aria-labelledby="footer-title">
       <h2 id="footer-title" className="sr-only">
         Fusszeile
       </h2>

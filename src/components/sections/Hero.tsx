@@ -38,9 +38,9 @@ function RatingLine() {
 function HeroA() {
   const { total } = getStock();
   return (
-    <section data-hero-variant="a" data-surface="light" aria-labelledby="hero-a-title" className="tone-light pb-12 pt-[calc(var(--spacing-header)+2rem)] lg:pb-20 lg:pt-[calc(var(--spacing-header)+4rem)]">
+    <section data-hero-variant="a" data-surface="light" aria-labelledby="hero-a-title" className="tone-light overflow-clip pb-12 pt-[calc(var(--spacing-header)+2rem)] lg:pb-20 lg:pt-[calc(var(--spacing-header)+4rem)]">
       <Container className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-8">
-        <div className="lg:col-span-5 lg:row-start-1 lg:self-end">
+        <div className="relative z-[1] lg:col-span-5 lg:row-start-1 lg:self-end">
           <h1 id="hero-a-title" className="font-display text-[clamp(2.25rem,3.75vw,3.5rem)] leading-[1.04] text-fg [font-stretch:115%]">
             <span className="block">Von Porsche bis Ferrari.</span>
             <span className="block">
@@ -53,10 +53,10 @@ function HeroA() {
         </div>
 
         <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
-          <CarConfigurator framing="split" stageClassName="aspect-[16/10] lg:aspect-[16/9]" pickerClassName="mt-3 lg:mt-4" />
+          <CarConfigurator framing="split" stageClassName="aspect-[16/10] lg:aspect-[16/9]" pickerClassName="relative z-[1] mt-3 lg:mt-4" />
         </div>
 
-        <div className="space-y-5 lg:col-span-5 lg:row-start-2 lg:self-start">
+        <div className="relative z-[1] space-y-5 lg:col-span-5 lg:row-start-2 lg:self-start">
           <Actions total={total} />
           <RatingLine />
         </div>
@@ -69,9 +69,9 @@ function HeroA() {
 function HeroB() {
   const { total } = getStock();
   return (
-    <section data-hero-variant="b" data-surface="light" aria-labelledby="hero-b-title" className="tone-light pb-12 pt-[calc(var(--spacing-header)+2rem)] lg:pb-14 lg:pt-[calc(var(--spacing-header)+2.5rem)]">
+    <section data-hero-variant="b" data-surface="light" aria-labelledby="hero-b-title" className="tone-light overflow-clip pb-12 pt-[calc(var(--spacing-header)+2rem)] lg:pb-14 lg:pt-[calc(var(--spacing-header)+2.5rem)]">
       <Container className="grid gap-y-5 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-4">
-        <div className="lg:col-span-12">
+        <div className="relative z-[1] lg:col-span-12">
           <h1 id="hero-b-title" className="max-w-[22ch] font-display text-[clamp(2.25rem,4.7vw,4.25rem)] leading-[1.02] text-fg [font-stretch:125%]">
             Ihr nächster Sportwagen steht schon in Thalwil.
           </h1>
@@ -80,8 +80,8 @@ function HeroB() {
           </p>
         </div>
         {/* The configurator renders stage + picker as siblings, so both land directly in this grid. */}
-        <CarConfigurator framing="stage" stageClassName="aspect-[16/10] lg:col-span-12 lg:aspect-[13/5]" pickerClassName="lg:col-span-6 lg:self-center" />
-        <div className="space-y-4 lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:items-end">
+        <CarConfigurator framing="stage" stageClassName="aspect-[16/10] lg:col-span-12 lg:aspect-[13/5]" pickerClassName="relative z-[1] lg:col-span-6 lg:self-center" />
+        <div className="relative z-[1] space-y-4 lg:col-span-6 lg:col-start-7 lg:flex lg:flex-col lg:items-end">
           <Actions total={total} />
           <RatingLine />
         </div>

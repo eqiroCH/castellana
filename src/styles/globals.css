@@ -2,23 +2,23 @@
 
 /* ==========================================================================
    Castellana design tokens (see DESIGN.md)
-   Palette from the Thalwil showroom: white wall, concrete, dark tile floor.
+   Palette from the Thalwil showroom: concrete, steel, asphalt. Cool, not cream.
    Brand red #D9231E is taken 1:1 from the logo square and is the only hue in the UI.
-   Neutrals: OKLCH hue 55, chroma 0.0025 to 0.01.
+   Neutrals: OKLCH hue ~245, chroma 0.003 to 0.012.
    ========================================================================== */
 
 :root {
-  --c-wall: #f8f6f5;
-  --c-concrete: #edeae8;
-  --c-concrete-2: #dfdbd9;
-  --c-line: #c1bdb9;
-  --c-line-strong: #8a8582;
-  --c-muted: #5f5a56;
-  --c-fg: #26201d;
-  --c-floor: #2e2926;
-  --c-floor-2: #393431;
-  --c-on-floor: #f1eeec;
-  --c-on-floor-muted: #b5b0ad;
+  --c-wall: #f3f4f5;
+  --c-concrete: #e2e5e7;
+  --c-concrete-2: #cdd2d6;
+  --c-line: #b2b8bd;
+  --c-line-strong: #7a8187;
+  --c-muted: #4f565c;
+  --c-fg: #191c1f;
+  --c-floor: #1e2226;
+  --c-floor-2: #2a2f34;
+  --c-on-floor: #eef0f2;
+  --c-on-floor-muted: #a7afb6;
   --c-brand: #d9231e;
   --c-brand-hover: #be241f;
 
@@ -45,7 +45,7 @@
   --color-ink: var(--c-fg);
   --color-ink-900: var(--c-floor);
   --color-ink-800: var(--c-floor-2);
-  --color-ink-700: #48423e;
+  --color-ink-700: #353b40;
   --color-paper: var(--c-wall);
   --color-paper-200: var(--c-concrete);
   --color-paper-300: var(--c-concrete-2);
@@ -112,7 +112,7 @@
 
   --btn-primary-bg: var(--c-fg);
   --btn-primary-fg: var(--c-wall);
-  --btn-primary-hover: #48423e;
+  --btn-primary-hover: #353b40;
   --btn-secondary-border: var(--c-fg);
   --btn-secondary-fg: var(--c-fg);
   --btn-secondary-hover-bg: var(--c-fg);
@@ -126,12 +126,12 @@
   --tone-surface: var(--c-floor-2);
   --tone-fg: var(--c-on-floor);
   --tone-muted: var(--c-on-floor-muted);
-  --tone-line: #4d4744;
-  --tone-line-strong: #8f8985;
+  --tone-line: #3d4348;
+  --tone-line-strong: #878f96;
 
   --btn-primary-bg: var(--c-on-floor);
   --btn-primary-fg: var(--c-floor);
-  --btn-primary-hover: #d9d5d2;
+  --btn-primary-hover: #d3d8dc;
   --btn-secondary-border: var(--c-on-floor);
   --btn-secondary-fg: var(--c-on-floor);
   --btn-secondary-hover-bg: var(--c-on-floor);
@@ -319,6 +319,24 @@ dialog.menu-dialog::backdrop {
 /* ==========================================================================
    Hero car stage (src/components/intro/CarStage.tsx)
    ========================================================================== */
+
+/* Showroom room: wall above, floor from the horizon (behind the car body) to the end of the hero.
+   The floor bleeds to the viewport edges; the hero section clips it (overflow: clip). */
+.car-stage {
+  isolation: isolate;
+  --horizon: 60%;
+}
+.car-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--horizon);
+  bottom: -100vh;
+  left: -100vw;
+  right: -100vw;
+  background: var(--c-concrete-2);
+  border-top: 1px solid var(--c-line);
+}
 
 .car-poster {
   transition: opacity 200ms var(--ease-out);

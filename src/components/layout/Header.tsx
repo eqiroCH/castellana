@@ -79,7 +79,7 @@ export function Header() {
                   aria-current={vehiclesActive ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-11 items-center gap-2 px-4 text-small font-semibold transition-colors duration-200",
-                    vehiclesActive ? "bg-brand text-wall" : "bg-fg text-wall hover:bg-[#48423e]",
+                    vehiclesActive ? "bg-brand text-wall" : "bg-fg text-wall hover:bg-[#353b40]",
                   )}
                 >
                   {vehicles.label}

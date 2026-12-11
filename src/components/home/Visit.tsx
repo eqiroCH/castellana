@@ -11,7 +11,7 @@ export function Visit() {
     <section id="besuch" data-surface="light" aria-labelledby="besuch-title" className="tone-light bg-wall py-20 lg:py-28">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
         <div className="lg:col-span-5">
-          <h2 id="besuch-title" className="font-display text-display-lg text-fg">
+          <h2 id="besuch-title" className="font-display text-display-xl text-fg [font-stretch:125%]">
             Besuchen Sie uns in Thalwil
           </h2>
           <OpenStatus className="mt-5" />

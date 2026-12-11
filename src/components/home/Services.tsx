@@ -21,33 +21,33 @@ const importSteps = [
 
 function Import() {
   return (
-    <section id="import" data-surface="light" aria-labelledby="import-title" className="tone-light bg-concrete-2 py-20 lg:py-28">
+    <section id="import" data-surface="dark" aria-labelledby="import-title" className="tone-dark bg-floor py-20 lg:py-32">
       <Container>
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-6">
-          <h2 id="import-title" className="font-display text-display-lg text-fg lg:col-span-6">
+          <h2 id="import-title" className="font-display text-display-xl text-fg [font-stretch:125%] lg:col-span-7">
             Ihr Wunschauto aus der EU oder den USA
           </h2>
-          <p className="max-w-[60ch] text-lead text-fg lg:col-span-6 lg:self-end">
+          <p className="max-w-[44ch] text-lead text-muted lg:col-span-4 lg:col-start-9 lg:self-end">
             Sie sagen uns Marke, Modell und Ausstattung. Wir kümmern uns um alles bis zur Übergabe in Thalwil.
           </p>
         </div>
 
-        <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+        <ol className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-6">
           {importSteps.map((step, i) => (
-            <li key={step.title} className="border-t-2 border-fg pt-4">
-              <span className="block font-display text-display-sm text-fg tabular [font-stretch:100%]" aria-hidden="true">
+            <li key={step.title} className="border-t border-line-strong pt-5">
+              <span className="block font-display text-[clamp(3rem,5.2vw,4.75rem)] leading-none text-fg tabular [font-stretch:125%]" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-3 font-semibold text-fg">
+              <h3 className="mt-6 text-lead font-semibold text-fg">
                 <span className="sr-only">Schritt {i + 1}: </span>
                 {step.title}
               </h3>
-              <p className="mt-1 text-small text-muted">{step.text}</p>
+              <p className="mt-2 text-[1rem] leading-normal text-muted">{step.text}</p>
             </li>
           ))}
         </ol>
 
-        <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6 lg:mt-20">
           <ButtonLink href="/kontakt/?anliegen=import" variant="primary" className="max-sm:w-full">
             Import anfragen
           </ButtonLink>
@@ -72,10 +72,10 @@ function Commission() {
           />
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <h2 id="kommission-title" className="font-display text-display-lg text-fg">
+          <h2 id="kommission-title" className="font-display text-display-xl text-fg [font-stretch:125%]">
             Sie möchten Ihr Auto verkaufen?
           </h2>
-          <p className="mt-5 max-w-[60ch] text-body text-fg">
+          <p className="mt-6 max-w-[52ch] text-lead text-fg">
             Wir verkaufen es für Sie in Kommission und übernehmen die ganze Abwicklung. Zuerst schätzen wir den Wert Ihres
             Fahrzeugs ein, dann besprechen wir mit Ihnen den Verkaufspreis.
           </p>
