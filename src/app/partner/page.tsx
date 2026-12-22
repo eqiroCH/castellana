@@ -89,7 +89,7 @@ export default function PartnerPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-6 max-w-[40em] text-small text-muted">* {leasingNotice}</p>
+              <p className="mt-6 text-small text-muted">* {leasingNotice}</p>
             </div>
           </div>
         </Container>

@@ -14,7 +14,7 @@ export function LegalSection({ id, number, title, children }: LegalSectionProps)
         {number && <>{number}. </>}
         {title}
       </h2>
-      <div className={`${copy} max-w-[37em] lg:col-span-7 lg:col-start-6`}>{children}</div>
+      <div className={`${copy} max-w-[36em] lg:col-span-7 lg:col-start-6`}>{children}</div>
     </section>
   );
 }

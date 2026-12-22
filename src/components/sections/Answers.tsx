@@ -8,7 +8,7 @@ export function Answers({ items, className }: { items: ReadonlyArray<FaqItem>; c
       {items.map((item) => (
         <div key={item.question} className="grid gap-x-6 gap-y-3 border-b border-line py-7 lg:grid-cols-12 lg:py-9">
           <dt className="display text-d4 lg:col-span-5 lg:pr-6">{item.question}</dt>
-          <dd className="max-w-[40em] lg:col-span-7">{item.answer}</dd>
+          <dd className="max-w-[36em] lg:col-span-7">{item.answer}</dd>
         </div>
       ))}
     </dl>

@@ -67,7 +67,7 @@ Container max. 1600px, Rand `clamp(20px, 5vw, 80px)`, 12 Spalten, Abstand 24px, 
 | 4 | Kommission | halbe Seite Text, halbe Seite Bild |
 | 5 | Finanzierung | eine Zeile |
 | 6 | Showroom | ein grosses, zwei kleine Fotos |
-| 7 | Familie | Headline, Foto, Bewertung als grosse Zahl |
+| 7 | Familie | links Headline und Text, rechts Teamfoto und Bewertung als grosse Zahl |
 | 8 | Besuch | Fassade als Panorama, darunter Adresse, Zeiten, Termin |
 | 9 | Footer | Auto unter dem Tuch, Anmeldung, Navigation |
 
