@@ -50,14 +50,14 @@ export default function KommissionPage() {
           <h2 id="vergleich-title" className="display max-w-[16em] text-d2">
             Privat verkaufen oder über uns?
           </h2>
-          <table className="mt-10 w-full border-collapse text-left lg:mt-14">
+          <table className="mt-10 w-full border-collapse text-left max-[22.5rem]:text-small lg:mt-14">
             <thead>
               <tr className="align-bottom">
                 <td className="w-[40%] border-b border-fg lg:w-[44%]" />
-                <th scope="col" className="w-[28%] border-b border-fg px-2 pb-4 font-[420] sm:px-6">
+                <th scope="col" className="w-[28%] border-b border-fg px-2 pb-4 max-[22.5rem]:px-1 font-[420] sm:px-6">
                   Privat
                 </th>
-                <th scope="col" className="border-b border-slate-line bg-slate px-3 pt-5 pb-4 font-[560] text-on-slate sm:px-6">
+                <th scope="col" className="border-b border-slate-line bg-slate px-3 pt-5 pb-4 max-[22.5rem]:px-2 font-[560] text-on-slate sm:px-6">
                   <span className="mr-3 inline-block size-2.5 bg-brand max-sm:mb-2 max-sm:block" aria-hidden="true" />
                   Castellana
                 </th>
@@ -66,11 +66,11 @@ export default function KommissionPage() {
             <tbody>
               {commissionComparison.map((row) => (
                 <tr key={row.label}>
-                  <th scope="row" className="border-b border-line py-5 pr-2 font-[420] text-pretty hyphens-manual lg:text-lead">
+                  <th scope="row" className="border-b border-line py-5 pr-2 max-[22.5rem]:pr-1 font-[420] text-pretty hyphens-manual lg:text-lead">
                     {row.label}
                   </th>
-                  <td className="border-b border-line px-2 py-5 text-muted sm:px-6 lg:text-lead">{row.private}</td>
-                  <td className="display border-b border-slate-line bg-slate px-3 py-5 text-d4 text-on-slate sm:px-6 lg:text-d3">{row.us}</td>
+                  <td className="border-b border-line px-2 py-5 text-muted max-[22.5rem]:px-1 sm:px-6 lg:text-lead">{row.private}</td>
+                  <td className="display border-b border-slate-line bg-slate px-3 py-5 text-d4 max-[22.5rem]:px-2 text-on-slate sm:px-6 lg:text-d3">{row.us}</td>
                 </tr>
               ))}
             </tbody>
@@ -82,7 +82,7 @@ export default function KommissionPage() {
         <Render
           name="stand"
           alt="3D-Visualisierung: Ständer mit einem unausgefüllten Datenblatt für «Ihr Auto», dahinter der leere Platz im Showroom"
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1120px) 50vw, 100vw"
           pictureClassName="block"
           className="w-full object-cover max-lg:aspect-[4/5] lg:sticky lg:top-0 lg:h-svh"
         />

@@ -95,7 +95,7 @@ export function Stock() {
             <Photo
               media="showroom-aston-martin"
               alt="Aston Martin V8 Vantage S von hinten, dahinter ein oranger McLaren und ein roter Ferrari im Showroom in Thalwil"
-              sizes="(min-width: 1600px) 850px, (min-width: 1024px) 53vw, 90vw"
+              sizes="(min-width: 1600px) 850px, (min-width: 1120px) 53vw, 90vw"
               className="aspect-[3/2] w-full object-cover"
             />
             <figcaption className="mt-3 text-small text-muted">Blick in den Showroom. Die gezeigten Autos sind Beispiele und nicht zwingend noch zu haben.</figcaption>

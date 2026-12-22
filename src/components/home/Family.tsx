@@ -21,7 +21,7 @@ export function Family() {
         </h2>
 
         <figure className="lg:col-span-8">
-          <Photo media="team-gruppe" sizes="(min-width: 1600px) 980px, (min-width: 1024px) 60vw, 90vw" className="aspect-[1170/441] w-full object-cover" />
+          <Photo media="team-gruppe" sizes="(min-width: 1600px) 980px, (min-width: 1120px) 60vw, 90vw" className="aspect-[1170/441] w-full object-cover" />
           <figcaption className="mt-3 text-small text-muted">Das Team im Showroom, vorne Wachhund Leo.</figcaption>
           <Todo kind="bild">Aktuelles Foto der Familie im Showroom, mind. 2400 px breit</Todo>
         </figure>

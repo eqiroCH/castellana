@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { getStock, stockHref } from "@/content/vehicles";
 import { PhoneIcon } from "@/components/ui/Icons";
 
-/** Sticky bar at the bottom below 1024px: call and stock, both within thumb reach. */
+/** Sticky bar at the bottom below 1120px: call and stock, both within thumb reach. */
 export function ActionBar() {
   const { total } = getStock();
   return (

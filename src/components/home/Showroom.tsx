@@ -28,11 +28,11 @@ export function Showroom() {
           <Photo
             media="showroom-mclaren"
             alt="Oranger McLaren mit offenen Flügeltüren unter dem Leuchtschild «castellana.ch»"
-            sizes="(min-width: 1600px) 950px, (min-width: 1024px) 60vw, 90vw"
+            sizes="(min-width: 1600px) 950px, (min-width: 1120px) 60vw, 90vw"
             className="aspect-[3/2] size-full object-cover sm:col-span-2 lg:row-span-2"
           />
           {small.map((p) => (
-            <Photo key={p.media} media={p.media} alt={p.alt} sizes="(min-width: 1600px) 465px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="aspect-[3/2] size-full object-cover" />
+            <Photo key={p.media} media={p.media} alt={p.alt} sizes="(min-width: 1600px) 465px, (min-width: 1120px) 30vw, (min-width: 640px) 45vw, 90vw" className="aspect-[3/2] size-full object-cover" />
           ))}
         </div>
       </Container>

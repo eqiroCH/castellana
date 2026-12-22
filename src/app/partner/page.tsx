@@ -36,7 +36,7 @@ export default function PartnerPage() {
         <Render
           name="wheel"
           alt="3D-Visualisierung: Vorderrad eines silbergrauen Porsche 911 GT3 RS mit rotem Bremssattel"
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1120px) 50vw, 100vw"
           priority
           pictureClassName="block max-lg:order-first"
           className="size-full object-cover object-[74%_50%] max-lg:aspect-square"

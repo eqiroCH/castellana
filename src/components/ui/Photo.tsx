@@ -8,7 +8,7 @@ type PhotoProps = {
   mobileMedia?: MediaSlug;
   /** Overrides the default alt text. Pass "" for decorative images. */
   alt?: string;
-  /** Responsive sizes hint, e.g. "(min-width: 1024px) 33vw, 100vw". */
+  /** Responsive sizes hint, e.g. "(min-width: 1120px) 33vw, 100vw". */
   sizes: string;
   /** Above-the-fold images: eager + high fetch priority. */
   priority?: boolean;

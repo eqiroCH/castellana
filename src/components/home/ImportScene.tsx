@@ -21,7 +21,7 @@ export function ImportScene() {
   useEffect(() => {
     const scene = ref.current;
     if (!scene || document.documentElement.dataset.live !== "1") return;
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 70rem)");
     let step = last;
     const set = (next: number) => {
       if (next === step) return;
@@ -58,7 +58,7 @@ export function ImportScene() {
           <div className="lamps">
             {stages.map((name) => (
               <div key={name} className="lamp">
-                <Render name={name} alt="" sizes="(min-width: 1024px) 100vw, 250vw" />
+                <Render name={name} alt="" sizes="(min-width: 1120px) 100vw, 250vw" />
               </div>
             ))}
           </div>

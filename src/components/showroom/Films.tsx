@@ -35,7 +35,7 @@ export function Films() {
           />
         ) : (
           <button type="button" onClick={() => setPlaying(videos[0].id)} aria-label={`Film abspielen: ${videos[0].title}`} className="film-screen group absolute inset-0 size-full cursor-pointer">
-            <Photo media="showroom-nacht" alt="" sizes="(min-width: 1600px) 960px, (min-width: 1024px) 60vw, 90vw" className="size-full object-cover" position="42% 50%" />
+            <Photo media="showroom-nacht" alt="" sizes="(min-width: 1600px) 960px, (min-width: 1120px) 60vw, 90vw" className="size-full object-cover" position="42% 50%" />
             <span aria-hidden="true" className="absolute bottom-0 left-0 flex size-20 items-center justify-center bg-brand text-on-brand lg:size-28">
               <svg viewBox="0 0 24 24" className="size-8 lg:size-10" focusable="false">
                 <path d="M6 3.5v17L20.5 12 6 3.5Z" fill="currentColor" />

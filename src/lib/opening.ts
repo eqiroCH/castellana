@@ -39,7 +39,7 @@ export function openStatus(hours: readonly OpeningHours[], now = zurichNow()): O
   for (const [from, to] of today) {
     if (now.minutes >= toMin(from) && now.minutes < toMin(to)) {
       const last = today[today.length - 1][1];
-      return { open: true, text: to === last ? `Heute geöffnet bis ${to}` : `Geöffnet bis ${to}, nachmittags ${today[today.length - 1][0]} bis ${last}` };
+      return { open: true, text: to === last ? `Heute geöffnet bis ${to}` : `Geöffnet bis ${to}, nachmittags ${today[today.length - 1][0]}\u00a0bis\u00a0${last}` };
     }
   }
   const laterToday = today.find(([from]) => toMin(from) > now.minutes);

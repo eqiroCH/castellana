@@ -39,9 +39,9 @@ export type Vehicle = {
   url: string;
 };
 
-/** Leasing disclaimer, verbatim (Art. 3 UWG). Shown once below the listing. */
+/** Leasing disclaimer, verbatim (Art. 3 UWG), with no-break spaces in the reference. Shown once below the listing. */
 export const leasingNotice =
-  "Leasingraten sind unverbindliche Berechnungsbeispiele abhängig von Laufzeit, Anzahlung und Bonität; die Kreditvergabe ist verboten, falls sie zur Überschuldung führt (Art. 3 UWG).";
+  "Leasingraten sind unverbindliche Berechnungsbeispiele abhängig von Laufzeit, Anzahlung und Bonität; die Kreditvergabe ist verboten, falls sie zur Überschuldung führt (Art.\u00a03\u00a0UWG).";
 
 /** Real listings from AutoScout24 (19.11.2026). */
 const listings: Vehicle[] = [

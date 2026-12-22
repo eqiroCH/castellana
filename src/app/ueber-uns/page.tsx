@@ -33,7 +33,7 @@ export default function UeberUnsPage() {
           <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
             <div className="max-lg:-mx-gutter lg:col-span-9">
               {/* 1170×441 is all we have of this photo: nine columns stay below that. */}
-              <Photo media="team-gruppe" priority sizes="(min-width: 1600px) 1086px, (min-width: 1024px) 68vw, 100vw" className="aspect-[1170/441] w-full object-cover" />
+              <Photo media="team-gruppe" priority sizes="(min-width: 1600px) 1086px, (min-width: 1120px) 68vw, 100vw" className="aspect-[1170/441] w-full object-cover" />
               <Todo kind="bild">Aktuelles Teamfoto, mind. 2400 px breit</Todo>
             </div>
             <ol className="flex flex-col justify-between lg:col-span-3">

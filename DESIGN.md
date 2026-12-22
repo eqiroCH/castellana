@@ -46,7 +46,7 @@ Flächenbudget: hell 60 %, Schiefer und Renderings 35 %, Rot 3 bis 5 % (Knopf, Q
 Tabellenziffern nur in Spalten (Preis, km, PS, Jahrgang, Rate). Keine Kursiven, keine gesperrten Versalien.
 
 ## Raster und Flächen
-Container max. 1600px, Rand `clamp(20px, 5vw, 80px)`, 12 Spalten, Abstand 24px, Sektionen `clamp(80px, 10vw, 160px)`. Radius 0, keine Schatten, keine Karten: Linien und Flächen trennen. Bewegung: Füllungen fahren hoch wie ein Rolltor (`clip-path`), das rote Quadrat springt an die aktive Zeile, 200 bis 240 ms. Ausnahme ist die Einfahrt.
+Container max. 1600px, Rand `clamp(20px, 5vw, 80px)`, 12 Spalten, Abstand 24px, Sektionen `clamp(80px, 10vw, 160px)`. Desktop-Aufbau ab 1120px, darunter Menü und Leiste mit Anrufen und Fahrzeuge (auch auf dem iPad). Radius 0, keine Schatten, keine Karten: Linien und Flächen trennen. Bewegung: Füllungen fahren hoch wie ein Rolltor (`clip-path`), das rote Quadrat springt an die aktive Zeile, 200 bis 240 ms. Ausnahme ist die Einfahrt.
 
 ## Bild-Plan
 | Bild | Einsatz | Format |

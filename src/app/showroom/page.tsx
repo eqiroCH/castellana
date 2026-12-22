@@ -24,7 +24,7 @@ function Picture({ photo, large, className, priority }: { photo: ShowroomPhoto; 
       media={photo.media}
       alt={photo.alt}
       priority={priority}
-      sizes={large ? "(min-width: 1600px) 950px, (min-width: 1024px) 60vw, 90vw" : "(min-width: 1600px) 465px, (min-width: 1024px) 30vw, 45vw"}
+      sizes={large ? "(min-width: 1600px) 950px, (min-width: 1120px) 60vw, 90vw" : "(min-width: 1600px) 465px, (min-width: 1120px) 30vw, 45vw"}
       className={cn("aspect-[3/2] size-full object-cover", className)}
     />
   );

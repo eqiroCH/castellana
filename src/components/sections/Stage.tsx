@@ -12,13 +12,13 @@ type StageProps = { desk: RenderName; mob: RenderName; alt: string; title: React
 export function Stage({ desk, mob, alt, title, lead, actions, surface = "dark" }: StageProps) {
   return (
     <section data-surface="dark" data-hero-surface={surface === "dark" ? "dark" : undefined} aria-labelledby="page-title" className="relative overflow-clip">
-      <div className="stage aspect-[1170/1620] md:aspect-[16/9] lg:aspect-auto lg:h-[min(100svh,56vw)] lg:min-h-[35rem]">
+      <div className="stage w-full aspect-[1170/1620] md:aspect-[16/9] md:max-h-[calc(100svh-3.5rem)] md:min-h-80 lg:max-h-none lg:aspect-auto lg:h-[min(100svh,56vw)] lg:min-h-[35rem]">
         <div className="stage-layer">
           <Render name={desk} mobile={mob} alt={alt} sizes="(min-width: 768px) max(100vw, 200vh), 100vw" priority />
         </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 top-0">
-        <Container className="pt-[calc(var(--spacing-header)+0.25rem)] md:pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+clamp(1.5rem,8vh,5.5rem))]">
+        <Container className="pt-[calc(var(--spacing-header)+0.25rem)] max-[22rem]:pt-[calc(var(--spacing-header)-0.5rem)] md:pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+clamp(1.5rem,8vh,5.5rem))]">
           <div className={surface === "light" ? "text-slate" : "text-fg"}>
             <h1 id="page-title" className="display text-[8.3vw] leading-[1.06] tracking-[-0.035em] md:text-hero">
               {title}

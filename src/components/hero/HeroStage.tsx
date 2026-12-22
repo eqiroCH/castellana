@@ -88,7 +88,7 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
 
   return (
     <>
-      <div className="stage aspect-[1170/1620] md:aspect-[16/9] lg:aspect-auto lg:h-[min(100svh,56vw)] lg:min-h-[35rem]">
+      <div className="stage w-full aspect-[1170/1620] md:aspect-[16/9] md:max-h-[calc(100svh-3.5rem)] md:min-h-80 lg:max-h-none lg:aspect-auto lg:h-[min(100svh,56vw)] lg:min-h-[35rem]">
         <video id="hero-film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: filmScript }} />
         <div className="stage-layer stage-still">

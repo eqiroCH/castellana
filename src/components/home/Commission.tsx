@@ -29,7 +29,7 @@ export function Commission() {
       <Render
         name="stand"
         alt="3D-Visualisierung: leerer, beleuchteter Platz im Showroom, davor ein Ständer mit einem unausgefüllten Datenblatt für «Ihr Auto»"
-        sizes="(min-width: 1024px) 50vw, 100vw"
+        sizes="(min-width: 1120px) 50vw, 100vw"
         pictureClassName="block max-lg:order-first lg:min-h-[46rem]"
         className="size-full object-cover max-lg:aspect-[4/5]"
       />

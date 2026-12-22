@@ -10,7 +10,7 @@ import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 
-/** Full-screen menu below 1024px on the native modal <dialog>: focus is trapped, Esc closes, focus returns to the toggle. */
+/** Full-screen menu below 1120px on the native modal <dialog>: focus is trapped, Esc closes, focus returns to the toggle. */
 export function MobileNav() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);

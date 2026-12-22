@@ -20,7 +20,7 @@ export function Hero() {
         lead={lead}
         copy={
           <div className="hero-copy pointer-events-none absolute inset-x-0 top-0">
-            <div className="mx-auto w-full max-w-site px-gutter pt-[calc(var(--spacing-header)+0.25rem)] md:pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+clamp(1.5rem,8vh,5.5rem))]">
+            <div className="mx-auto w-full max-w-site px-gutter pt-[calc(var(--spacing-header)+0.25rem)] max-[22rem]:pt-[calc(var(--spacing-header)-0.5rem)] md:pt-[calc(var(--spacing-header)+1.5rem)] lg:pt-[calc(var(--spacing-header)+clamp(1.5rem,8vh,5.5rem))]">
               <h1 id="hero-title" className="display text-[8.3vw] leading-[1.06] tracking-[-0.035em] text-fg md:text-hero">
                 Ihr nächster <br />
                 Sportwagen <br className="max-md:hidden" />
@@ -28,7 +28,7 @@ export function Hero() {
                 schon <br className="max-md:hidden" />
                 in Thalwil.
               </h1>
-              <div className="mt-7 max-w-[34vw] max-lg:hidden 2xl:max-w-[32rem]">{lead}</div>
+              <div className="hero-lead mt-7 max-w-[34vw] max-lg:hidden 2xl:max-w-[32rem]">{lead}</div>
             </div>
           </div>
         }
