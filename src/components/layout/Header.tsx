@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { primaryNavigation, site } from "@/content/site";
 import { getStock } from "@/content/vehicles";
 import { cn } from "@/lib/cn";
-import { subscribeScroll } from "@/components/motion/scroll";
+import { subscribeScroll } from "@/lib/scroll";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { MobileNav } from "./MobileNav";
@@ -17,18 +17,16 @@ const REVEAL_ZONE = 120;
 /** Scroll distance in one direction before the header hides / reappears. */
 const HYSTERESIS = 10;
 
-function isActive(pathname: string, href: string) {
-  return pathname === href.replace(/\/$/, "") || pathname.startsWith(href);
-}
+const isActive = (pathname: string, href: string) => pathname === href.replace(/\/$/, "") || pathname.startsWith(href);
 
 /**
- * Fixed header on concrete. «Fahrzeuge» is the primary item (filled, with the live stock count),
- * the phone number is always visible as a tel: link from md up. Hides while scrolling down.
+ * Transparent over the first screen, solid wall colour once the page moves, hidden while scrolling down.
+ * «Fahrzeuge» is the primary item: a solid block over the full header height with the live stock count.
  */
 export function Header() {
   const pathname = usePathname();
   const ref = useRef<HTMLElement>(null);
-  const stock = getStock();
+  const { total } = getStock();
   const [vehicles, ...rest] = primaryNavigation;
 
   useEffect(() => {
@@ -40,7 +38,7 @@ export function Header() {
     let lastDirection = 0;
 
     return subscribeScroll(({ y, direction }) => {
-      const nextScrolled = y > 8;
+      const nextScrolled = y > 24;
       if (nextScrolled !== scrolled) {
         scrolled = nextScrolled;
         el.dataset.scrolled = String(scrolled);
@@ -63,59 +61,42 @@ export function Header() {
   const vehiclesActive = isActive(pathname, vehicles.href);
 
   return (
-    <header ref={ref} className="site-header fixed inset-x-0 top-0 z-50 text-fg">
+    <header ref={ref} className="site-header fixed inset-x-0 top-0 z-50">
       <PromoBar />
-      <div className="bg-concrete/95">
-        <Container className="flex h-header items-center gap-6">
-          <Link href="/" className="-m-2 inline-flex min-h-11 shrink-0 items-center p-2 text-fg" aria-label="Castellana Automobile AG, zur Startseite">
-            <Logo className="h-[17px] w-auto sm:h-[19px]" />
-          </Link>
+      <Container className="flex h-16 items-center lg:h-header">
+        <Link href="/" className="-m-2 inline-flex min-h-11 shrink-0 items-center p-2" aria-label="Castellana Automobile AG, zur Startseite">
+          <Logo className="h-[17px] w-auto lg:h-5" />
+        </Link>
 
-          <nav aria-label="Hauptnavigation" className="ml-auto hidden lg:block">
-            <ul className="flex items-center gap-1">
-              <li className="mr-3">
-                <Link
-                  href={vehicles.href}
-                  aria-current={vehiclesActive ? "page" : undefined}
-                  className={cn(
-                    "inline-flex min-h-11 items-center gap-2 px-4 text-small font-semibold transition-colors duration-200",
-                    vehiclesActive ? "bg-brand text-wall" : "bg-fg text-wall hover:bg-[#353b40]",
-                  )}
-                >
-                  {vehicles.label}
-                  <span className="tabular font-normal opacity-80">{stock.total}</span>
-                </Link>
-              </li>
-              {rest.map((item) => {
-                const active = isActive(pathname, item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "inline-flex min-h-11 items-center px-3 text-small font-medium underline-offset-[6px] transition-colors duration-200 hover:text-fg",
-                        active ? "text-fg underline decoration-brand decoration-2" : "text-muted",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <a
-            href={site.phone.href}
-            className="ml-auto inline-flex min-h-11 items-center text-small font-semibold text-fg tabular underline-offset-4 hover:underline max-sm:hidden lg:ml-4"
-          >
+        <nav aria-label="Hauptnavigation" className="ml-auto hidden h-full items-center lg:flex">
+          <ul className="flex items-center">
+            {rest.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <li key={item.href}>
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className="nav-item relative inline-flex min-h-11 items-center px-3.5 text-small font-[520]">
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <a href={site.phone.href} className="link ml-3.5 inline-flex min-h-11 items-center px-2 text-small font-[520] decoration-transparent">
             <span className="sr-only">Anrufen: </span>
             {site.phone.display}
           </a>
-          <MobileNav />
-        </Container>
-      </div>
+          <Link
+            href={vehicles.href}
+            aria-current={vehiclesActive ? "page" : undefined}
+            className={cn("nav-stock ml-6 inline-flex h-full items-center gap-3 px-6 text-[1.0625rem] font-[600]", vehiclesActive && "nav-stock-active")}
+          >
+            {vehicles.label}
+            <span className="font-[420]">{total}</span>
+          </Link>
+        </nav>
+
+        <MobileNav />
+      </Container>
     </header>
   );
 }

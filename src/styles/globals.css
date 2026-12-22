@@ -2,152 +2,110 @@
 
 /* ==========================================================================
    Castellana design tokens (see DESIGN.md)
-   Palette from the Thalwil showroom: concrete, steel, asphalt. Cool, not cream.
-   Brand red #D9231E is taken 1:1 from the logo square and is the only hue in the UI.
-   Neutrals: OKLCH hue ~245, chroma 0.003 to 0.012.
+   One room, two materials: the white painted block wall and the dark slate floor of the showroom in
+   Thalwil. Brand red #D9231E is taken 1:1 from the logo square and is the only hue in the UI.
    ========================================================================== */
 
 :root {
-  --c-wall: #f3f4f5;
-  --c-concrete: #e2e5e7;
-  --c-concrete-2: #cdd2d6;
-  --c-line: #b2b8bd;
-  --c-line-strong: #7a8187;
-  --c-muted: #4f565c;
-  --c-fg: #191c1f;
-  --c-floor: #1e2226;
-  --c-floor-2: #2a2f34;
-  --c-on-floor: #eef0f2;
-  --c-on-floor-muted: #a7afb6;
+  --c-wall: #f2f3f3;
+  --c-concrete: #e3e6e7;
+  --c-line: #c3c8cb;
+  --c-line-strong: #7b8388;
+  --c-muted: #50585d;
+  --c-fg: #15191b;
+
+  --c-slate: #15191b;
+  --c-slate-2: #1f2528;
+  --c-on-slate: #eff1f1;
+  --c-on-slate-muted: #a4adb2;
+  --c-slate-line: #343c40;
+  --c-slate-line-strong: #7c868c;
+
   --c-brand: #d9231e;
-  --c-brand-hover: #be241f;
+  --c-brand-hover: #b81c18;
+  --c-on-brand: #ffffff;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme {
   --color-*: initial;
-  --color-white: #fff;
-  --color-black: #000;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* Roles */
   --color-wall: var(--c-wall);
   --color-concrete: var(--c-concrete);
-  --color-concrete-2: var(--c-concrete-2);
-  --color-floor: var(--c-floor);
-  --color-floor-2: var(--c-floor-2);
+  --color-slate: var(--c-slate);
+  --color-slate-2: var(--c-slate-2);
+  --color-on-slate: var(--c-on-slate);
   --color-brand: var(--c-brand);
   --color-brand-hover: var(--c-brand-hover);
+  --color-on-brand: var(--c-on-brand);
 
-  /* Legacy aliases used by sub-pages (kept on the new palette) */
-  --color-ink: var(--c-fg);
-  --color-ink-900: var(--c-floor);
-  --color-ink-800: var(--c-floor-2);
-  --color-ink-700: #353b40;
-  --color-paper: var(--c-wall);
-  --color-paper-200: var(--c-concrete);
-  --color-paper-300: var(--c-concrete-2);
-  --color-brand-dark: var(--c-brand-hover);
+  --breakpoint-xs: 26rem;
 
-  /* Layout */
-  --container-site: 85rem; /* 1360px */
-  --spacing-gutter: clamp(1.5rem, 4vw, 3rem);
-  --spacing-section: clamp(4rem, 8vw, 7rem);
+  /* Layout: one container, 12 columns, gap 24px */
+  --container-site: 100rem;
+  --spacing-gutter: clamp(1.25rem, 5vw, 5rem);
+  --spacing-section: clamp(5rem, 10vw, 10rem);
   --spacing-header: 4.5rem;
 
-  /* Type scale (Archivo; width via font-stretch) */
-  --text-display-2xl: clamp(2.25rem, 4.6vw, 4.25rem);
-  --text-display-2xl--line-height: 1.02;
-  --text-display-2xl--letter-spacing: -0.01em;
-  --text-display-xl: clamp(2.125rem, 4.2vw, 3.75rem);
-  --text-display-xl--line-height: 1.04;
-  --text-display-xl--letter-spacing: -0.01em;
-  --text-display-lg: clamp(1.75rem, 2.9vw, 2.625rem);
-  --text-display-lg--line-height: 1.08;
-  --text-display-lg--letter-spacing: -0.005em;
-  --text-display-md: clamp(1.5rem, 2.2vw, 2rem);
-  --text-display-md--line-height: 1.12;
-  --text-display-sm: clamp(1.25rem, 1.6vw, 1.5rem);
-  --text-display-sm--line-height: 1.2;
-  --text-lead: 1.1875rem;
-  --text-lead--line-height: 1.5;
+  /* Type scale: Castellana Sans (own cut of Mona Sans), display cut = width 125 */
+  --text-hero: clamp(1.625rem, 4.4vw, 5.5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+  --text-d1: clamp(2.125rem, 1.15rem + 4.1vw, 5.5rem);
+  --text-d1--line-height: 1;
+  --text-d1--letter-spacing: -0.04em;
+  --text-d2: clamp(1.875rem, 1.2rem + 2.8vw, 4rem);
+  --text-d2--line-height: 1.04;
+  --text-d2--letter-spacing: -0.035em;
+  --text-d3: clamp(1.4375rem, 1.1rem + 1.45vw, 2.5rem);
+  --text-d3--line-height: 1.1;
+  --text-d3--letter-spacing: -0.028em;
+  --text-d4: clamp(1.1875rem, 1.08rem + 0.45vw, 1.5rem);
+  --text-d4--line-height: 1.22;
+  --text-d4--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: -0.008em;
   --text-body: 1.0625rem;
   --text-body--line-height: 1.6;
   --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
-  /* Legacy: small label, no longer uppercase */
-  --text-eyebrow: 0.9375rem;
-  --text-eyebrow--line-height: 1.3;
 
   --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Tone-aware tokens. Sections set data-surface="light|dark" (or .tone-light / .tone-dark). */
+/* Tone-aware roles. Sections set data-surface="light|dark". */
 @theme inline {
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-castellana), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-castellana), ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--tone-bg);
-  --color-surface: var(--tone-surface);
   --color-fg: var(--tone-fg);
   --color-muted: var(--tone-muted);
-  --color-subtle: var(--tone-muted);
   --color-line: var(--tone-line);
   --color-line-strong: var(--tone-line-strong);
 }
 
 :root,
-[data-surface="light"],
-.tone-light {
-  --tone-bg: var(--c-concrete);
-  --tone-surface: var(--c-wall);
+[data-surface="light"] {
+  --tone-bg: var(--c-wall);
   --tone-fg: var(--c-fg);
   --tone-muted: var(--c-muted);
   --tone-line: var(--c-line);
   --tone-line-strong: var(--c-line-strong);
-
-  --btn-primary-bg: var(--c-fg);
-  --btn-primary-fg: var(--c-wall);
-  --btn-primary-hover: #353b40;
-  --btn-secondary-border: var(--c-fg);
-  --btn-secondary-fg: var(--c-fg);
-  --btn-secondary-hover-bg: var(--c-fg);
-  --btn-secondary-hover-fg: var(--c-wall);
   color-scheme: light;
 }
 
-[data-surface="dark"],
-.tone-dark {
-  --tone-bg: var(--c-floor);
-  --tone-surface: var(--c-floor-2);
-  --tone-fg: var(--c-on-floor);
-  --tone-muted: var(--c-on-floor-muted);
-  --tone-line: #3d4348;
-  --tone-line-strong: #878f96;
-
-  --btn-primary-bg: var(--c-on-floor);
-  --btn-primary-fg: var(--c-floor);
-  --btn-primary-hover: #d3d8dc;
-  --btn-secondary-border: var(--c-on-floor);
-  --btn-secondary-fg: var(--c-on-floor);
-  --btn-secondary-hover-bg: var(--c-on-floor);
-  --btn-secondary-hover-fg: var(--c-floor);
+[data-surface="dark"] {
+  --tone-bg: var(--c-slate);
+  --tone-fg: var(--c-on-slate);
+  --tone-muted: var(--c-on-slate-muted);
+  --tone-line: var(--c-slate-line);
+  --tone-line-strong: var(--c-slate-line-strong);
   color-scheme: dark;
-}
-
-/* In the base layer so bg-* utilities on a section can pick a different surface. */
-@layer base {
-  [data-surface="dark"],
-  [data-surface="light"],
-  .tone-dark,
-  .tone-light {
-    background-color: var(--tone-bg);
-    color: var(--tone-fg);
-  }
 }
 
 /* ==========================================================================
@@ -155,10 +113,16 @@
    ========================================================================== */
 
 @layer base {
+  /* In the base layer so a bg-* utility on a section can pick another surface. */
+  [data-surface] {
+    background-color: var(--tone-bg);
+    color: var(--tone-fg);
+  }
+
   html {
-    background-color: var(--c-concrete);
+    background-color: var(--c-slate);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: calc(var(--spacing-header) + 1rem);
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -168,12 +132,13 @@
   }
 
   body {
-    background-color: var(--tone-bg);
-    color: var(--tone-fg);
+    background-color: var(--c-wall);
+    color: var(--c-fg);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
     font-stretch: 100%;
+    font-weight: 420;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -190,49 +155,197 @@
   }
 
   ::selection {
-    background-color: var(--c-fg);
-    color: var(--c-wall);
+    background-color: var(--c-brand);
+    color: var(--c-on-brand);
   }
 
   :focus-visible {
     outline: 2px solid var(--tone-fg);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 
+  /* Figures in columns only. In running text and phone numbers the proportional figures look better. */
   .tabular {
     font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
-/* Display headings: wide Archivo cut (the façade sign is a wide bold grotesk). */
-.font-display {
-  font-stretch: 112%;
-  font-weight: 720;
-}
-
-/* ==========================================================================
-   Motion. Only transform / opacity / clip-path, 150 to 250 ms.
-   <Reveal> is kept for sub-pages; the home page does not use it.
-   ========================================================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal]:not([data-revealed]) {
-    opacity: 0;
+@layer components {
+  /* Display cut: extended like the letters of the sign on the façade. */
+  .display {
+    font-stretch: 125%;
+    font-weight: 540;
   }
 
-  html.js:not([data-motion="ready"]) [data-reveal]:not([data-revealed]) {
-    animation: reveal-fallback 0s linear 1.8s forwards;
+  /* Text link: the line is always there, on hover it turns into full ink. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.32em;
+    text-decoration-color: var(--tone-line-strong);
+    transition: text-decoration-color 200ms var(--ease-out);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
-  [data-reveal] {
-    transition: opacity 240ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
+  /* Buttons: the hover fill rises like a shutter (clip-path only). */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1.75rem;
+    font-size: 1.0625rem;
+    font-weight: 560;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    color: var(--btn-fg);
   }
-}
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.375rem 1.125rem;
+    font-size: 0.9375rem;
+  }
+  .btn::before,
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-bg);
+  }
+  .btn::after {
+    background: var(--btn-hover);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 220ms var(--ease-out);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .btn-brand {
+    --btn-bg: var(--c-brand);
+    --btn-hover: var(--c-brand-hover);
+    --btn-fg: var(--c-on-brand);
+  }
+  .btn-solid {
+    --btn-bg: var(--tone-fg);
+    --btn-hover: color-mix(in oklab, var(--tone-fg) 82%, var(--tone-bg));
+    --btn-fg: var(--tone-bg);
+  }
+  .btn-outline {
+    --btn-bg: transparent;
+    --btn-hover: var(--tone-fg);
+    --btn-fg: var(--tone-fg);
+    box-shadow: inset 0 0 0 1px var(--tone-line-strong);
+  }
+  .btn-arrow {
+    transition: transform 220ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .btn:hover::after {
+      clip-path: inset(0);
+    }
+    .btn-outline:hover {
+      --btn-fg: var(--tone-bg);
+    }
+    .btn:hover .btn-arrow {
+      transform: translateX(4px);
+    }
+  }
 
-@keyframes reveal-fallback {
-  to {
+  /* Form field: a frame, never a card. */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 1.125rem;
+    border: 1px solid var(--tone-line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--tone-fg);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+  .field::placeholder {
+    color: var(--tone-muted);
     opacity: 1;
+  }
+  .field:hover {
+    border-color: var(--tone-fg);
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--tone-fg);
+    outline-offset: -1px;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--c-brand);
+    box-shadow: inset 0 0 0 1px var(--c-brand);
+  }
+
+  /* Radio and checkbox: a square frame, filled with the red square of the logo. */
+  .check {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border: 1px solid var(--tone-line-strong);
+    cursor: pointer;
+  }
+  .check::before {
+    content: "";
+    position: absolute;
+    inset: 0.3125rem;
+    background: var(--c-brand);
+    transform: scale(0);
+    transition: transform 180ms var(--ease-out);
+  }
+  .check:hover {
+    border-color: var(--tone-fg);
+  }
+  .check:checked {
+    border-color: var(--tone-fg);
+  }
+  .check:checked::before {
+    transform: none;
+  }
+  .check[aria-invalid="true"] {
+    border-color: var(--c-brand);
+    box-shadow: inset 0 0 0 1px var(--c-brand);
+  }
+  @media (forced-colors: active) {
+    .check {
+      appearance: auto;
+    }
+    .check::before {
+      content: none;
+    }
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.875rem 1.25rem;
+    background: var(--c-slate);
+    color: var(--c-on-slate);
+    font-weight: 560;
+    transform: translateY(-6rem);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .prose p + p {
+    margin-top: 1.1em;
   }
 }
 
@@ -247,26 +360,95 @@
 }
 
 /* ==========================================================================
-   Header (src/components/layout/Header.tsx)
+   Header. Transparent on the first screen, solid once the page has moved.
    ========================================================================== */
 
 .site-header {
-  border-bottom: 1px solid transparent;
-  transition:
-    transform 220ms var(--ease-out),
-    border-color 200ms var(--ease-out);
+  --tone-fg: var(--c-fg);
+  --tone-muted: var(--c-muted);
+  --tone-line: var(--c-line);
+  color: var(--tone-fg);
+  transition: transform 220ms var(--ease-out);
 }
-
-.site-header[data-scrolled="true"] {
-  border-bottom-color: var(--c-line);
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-wall);
+  border-bottom: 1px solid var(--c-line);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
 }
-
+.site-header[data-scrolled="true"]::before {
+  opacity: 1;
+}
 .site-header[data-hidden="true"]:not(:focus-within) {
   transform: translate3d(0, -100%, 0);
 }
+/* Page starts on a dark picture: white header until it scrolls. */
+html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]),
+html[data-hero="a"] body:has([data-hero-surface="dark"]:not([data-hero-switch])) .site-header:not([data-scrolled="true"]) {
+  --tone-fg: var(--c-on-slate);
+  --tone-muted: var(--c-on-slate);
+  --tone-line: var(--c-slate-line);
+}
+
+/* Active item: the red square of the logo. Hover: a line that wipes in from the left. */
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: 0.5rem;
+  height: 1px;
+  background: currentColor;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 220ms var(--ease-out);
+}
+.nav-item:hover::after {
+  clip-path: inset(0);
+}
+.nav-item[aria-current="page"]::after {
+  right: auto;
+  bottom: 0.375rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--c-brand);
+  clip-path: none;
+}
+.nav-stock {
+  position: relative;
+  isolation: isolate;
+  color: var(--c-on-slate);
+}
+.nav-stock::before,
+.nav-stock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-slate);
+}
+.nav-stock::after {
+  background: var(--c-brand);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 220ms var(--ease-out);
+}
+.nav-stock:hover::after,
+.nav-stock-active::after {
+  clip-path: inset(0);
+}
+/* On a dark first screen the block is the light one. */
+html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock:not(:hover, .nav-stock-active) {
+  color: var(--c-slate);
+}
+html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock::before {
+  background: var(--c-wall);
+}
 
 /* ==========================================================================
-   Mobile menu dialog (native <dialog>, src/components/layout/MobileNav.tsx)
+   Mobile menu (native <dialog>)
    ========================================================================== */
 
 dialog.menu-dialog {
@@ -279,37 +461,31 @@ dialog.menu-dialog {
   border: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--c-concrete);
-  color: var(--c-fg);
   opacity: 0;
   transition:
     opacity 200ms var(--ease-out),
     overlay 200ms allow-discrete,
     display 200ms allow-discrete;
 }
-
 dialog.menu-dialog[open] {
   opacity: 1;
 }
-
 @starting-style {
   dialog.menu-dialog[open] {
     opacity: 0;
   }
 }
-
 dialog.menu-dialog::backdrop {
   background: transparent;
 }
 
 /* ==========================================================================
-   Mobile action bar (src/components/layout/ActionBar.tsx)
+   Mobile action bar
    ========================================================================== */
 
 .action-bar {
   padding-bottom: env(safe-area-inset-bottom);
 }
-
 @media (max-width: 1023px) {
   body {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
@@ -317,50 +493,367 @@ dialog.menu-dialog::backdrop {
 }
 
 /* ==========================================================================
-   Hero car stage (src/components/intro/CarStage.tsx)
+   Hero (src/components/hero): the showroom at night (b) or by day (a)
    ========================================================================== */
 
-/* Showroom room: wall above, floor from the horizon (behind the car body) to the end of the hero.
-   The floor bleeds to the viewport edges; the hero section clips it (overflow: clip). */
-.car-stage {
-  isolation: isolate;
-  --horizon: 60%;
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: #0e1011;
 }
-.car-stage::before {
-  content: "";
+.stage-layer,
+.stage-layer img,
+.stage video {
   position: absolute;
-  z-index: -1;
-  top: var(--horizon);
-  bottom: -100vh;
-  left: -100vw;
-  right: -100vw;
-  background: var(--c-concrete-2);
-  border-top: 1px solid var(--c-line);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-layer img,
+.stage video {
+  object-fit: cover;
+  object-position: var(--stage-x, 100%) 50%;
+}
+.stage-layer {
+  transition: opacity 400ms var(--ease-out);
 }
 
-.car-poster {
-  transition: opacity 200ms var(--ease-out);
-}
-
-.car-stage[data-car-ready] .car-poster,
-html[data-intro="play"] .car-poster,
-html[data-intro="running"] .car-poster {
+/* First visit of a session: the film plays in the dark room, the finished picture waits above it and takes over
+   when the car has stopped (last frame = same picture). States: play (loading) > running > done. */
+html[data-intro="play"] .stage-still,
+html[data-intro="running"] .stage-still {
   opacity: 0;
 }
-
-/* Safety net: if the app never hydrates, show the still after 2.5 s. */
-html[data-intro="play"]:not([data-motion="ready"]) .car-poster {
-  animation: poster-fallback 0s linear 2.5s forwards;
+html[data-intro="done"] .stage-still {
+  transition-duration: 260ms;
 }
-
-@keyframes poster-fallback {
+.stage video {
+  opacity: 0;
+}
+html[data-intro="running"] .stage video,
+html[data-intro="done"] .stage video {
+  opacity: 1;
+}
+/* Safety net if the film script never runs. */
+html[data-intro="play"] .stage-still {
+  animation: show 0s linear 2.4s forwards;
+}
+@keyframes show {
   to {
     opacity: 1;
   }
 }
 
-/* Hero variants (?hero=a | ?hero=b, set by the head gate) */
-html:not([data-hero="b"]) [data-hero-variant="b"],
-html[data-hero="b"] [data-hero-variant="a"] {
+/* By day the wall is light: ink on it. The floor stays dark, so the controls keep the light text. */
+html[data-hero="a"] .hero-copy {
+  --tone-fg: var(--c-fg);
+  --tone-muted: var(--c-fg);
+}
+/* The second button stands on the tiled floor: solid ground so the grout lines never cross the label. */
+.hero-second.btn-outline {
+  --btn-bg: var(--c-slate);
+  box-shadow: inset 0 0 0 1px var(--c-slate-line-strong);
+}
+.hero-floor {
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  .hero-floor {
+    position: absolute;
+  }
+}
+
+/* Variant switch (?hero=a day, ?hero=b night), set by the head gate before first paint. */
+html[data-hero="a"] [data-only="b"],
+html:not([data-hero="a"]) [data-only="a"] {
   display: none;
+}
+
+/* Review markers: only visible with ?pruefen=1 */
+html:not([data-review]) [data-todo] {
+  display: none;
+}
+
+/* ==========================================================================
+   Bestand: rows invert to slate over the full width, the red square marks the current one
+   ========================================================================== */
+
+.stock-row {
+  isolation: isolate;
+}
+.stock-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -1px;
+  bottom: -1px;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: var(--c-slate);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 200ms var(--ease-out);
+}
+.stock-row::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.375rem);
+  left: -2rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--c-brand);
+  transform: scale(0);
+  transition: transform 200ms var(--ease-out);
+}
+.stock-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.stock-link:focus-visible {
+  outline: none;
+}
+.stock-link:focus-visible::after {
+  outline: 2px solid var(--tone-fg);
+  outline-offset: -4px;
+}
+.stock-row:has(.stock-link:focus-visible) {
+  --tone-fg: var(--c-on-slate);
+  --tone-muted: var(--c-on-slate-muted);
+  color: var(--tone-fg);
+}
+.stock-row:has(.stock-link:focus-visible)::before {
+  clip-path: inset(0);
+}
+@media (hover: hover) {
+  .stock-row:hover {
+    --tone-fg: var(--c-on-slate);
+    --tone-muted: var(--c-on-slate-muted);
+    color: var(--tone-fg);
+  }
+  .stock-row:hover::before {
+    clip-path: inset(0);
+  }
+  .stock-row:hover::after {
+    transform: none;
+  }
+}
+
+.brand-link {
+  position: relative;
+}
+.brand-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  background: var(--c-brand);
+  transform: scale(0);
+  transition: transform 200ms var(--ease-out);
+}
+.brand-label {
+  transition: transform 200ms var(--ease-out);
+}
+@media (hover: hover) {
+  .brand-link:hover::before {
+    transform: none;
+  }
+  .brand-link:hover .brand-label {
+    transform: translateX(1.375rem);
+  }
+}
+
+/* Films on /showroom: same marker as the brand list, stays on for the film that is playing. */
+.film-mark {
+  transform: scale(0);
+  transition: transform 200ms var(--ease-out);
+}
+.film-label {
+  transition: transform 200ms var(--ease-out);
+}
+.film-mark-on {
+  transform: none;
+}
+.film-label-on {
+  transform: translateX(1.375rem);
+}
+.film-screen:focus-visible {
+  outline: 4px solid var(--c-on-slate);
+  outline-offset: -8px;
+}
+@media (hover: hover) {
+  .film-item:hover .film-mark {
+    transform: none;
+  }
+  .film-item:hover .film-label {
+    transform: translateX(1.375rem);
+  }
+}
+
+/* The one red band of a page: its main action. */
+.exit-bar {
+  background: var(--c-brand);
+  color: var(--c-on-brand);
+}
+.exit-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-brand-hover);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 240ms var(--ease-out);
+}
+.exit-bar:focus-visible {
+  outline-offset: -6px;
+}
+.exit-arrow {
+  transition: transform 240ms var(--ease-out);
+}
+@media (hover: hover) {
+  .exit-bar:hover::before {
+    clip-path: inset(0);
+  }
+  .exit-bar:hover .exit-arrow {
+    transform: translateX(0.75rem);
+  }
+}
+
+/* ==========================================================================
+   Import: six steps, six lamps (src/components/home/ImportScene.tsx).
+   Base state = everything lit, nothing pinned. html[data-live] (script runs, motion welcome) turns it into a scene.
+   ========================================================================== */
+
+.import-picture {
+  position: relative;
+  overflow: hidden;
+}
+.lamps {
+  position: relative;
+  aspect-ratio: 2560 / 1024;
+}
+.lamp {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+.lamp:last-child {
+  display: block;
+}
+.lamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.import-steps {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  padding-block: 2rem 5rem;
+}
+.import-step {
+  position: relative;
+}
+.import-mark {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-bottom: 0.875rem;
+  background: var(--c-brand);
+}
+@media (min-width: 640px) {
+  .import-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .import-steps {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+html[data-live] .lamp {
+  display: block;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+}
+html[data-live] .import-scene[data-step="0"] .lamp:nth-child(-n + 1),
+html[data-live] .import-scene[data-step="1"] .lamp:nth-child(-n + 2),
+html[data-live] .import-scene[data-step="2"] .lamp:nth-child(-n + 3),
+html[data-live] .import-scene[data-step="3"] .lamp:nth-child(-n + 4),
+html[data-live] .import-scene[data-step="4"] .lamp:nth-child(-n + 5),
+html[data-live] .import-scene[data-step="5"] .lamp {
+  opacity: 1;
+}
+html[data-live] .import-step {
+  color: var(--tone-muted);
+}
+html[data-live] .import-mark {
+  transform: scale(0);
+  transition: transform 220ms var(--ease-out);
+}
+html[data-live] .import-scene[data-step="0"] .import-step:nth-child(-n + 1),
+html[data-live] .import-scene[data-step="1"] .import-step:nth-child(-n + 2),
+html[data-live] .import-scene[data-step="2"] .import-step:nth-child(-n + 3),
+html[data-live] .import-scene[data-step="3"] .import-step:nth-child(-n + 4),
+html[data-live] .import-scene[data-step="4"] .import-step:nth-child(-n + 5),
+html[data-live] .import-scene[data-step="5"] .import-step {
+  color: var(--tone-fg);
+}
+html[data-live] .import-scene[data-step="0"] .import-step:nth-child(1) .import-mark,
+html[data-live] .import-scene[data-step="1"] .import-step:nth-child(2) .import-mark,
+html[data-live] .import-scene[data-step="2"] .import-step:nth-child(3) .import-mark,
+html[data-live] .import-scene[data-step="3"] .import-step:nth-child(4) .import-mark,
+html[data-live] .import-scene[data-step="4"] .import-step:nth-child(5) .import-mark,
+html[data-live] .import-scene[data-step="5"] .import-step:nth-child(6) .import-mark {
+  transform: none;
+}
+@media (min-width: 1024px) {
+  html[data-live] .import-scene {
+    height: calc(100svh + 6 * 36svh);
+  }
+  html[data-live] .import-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100svh;
+    min-height: 36rem;
+  }
+  html[data-live] .lamps {
+    aspect-ratio: auto;
+    height: min(100svh - 14.5rem, 44vw);
+    min-height: 21rem;
+  }
+  html[data-live] .import-steps {
+    min-height: 13rem;
+    padding-block: 0.5rem 0;
+  }
+}
+@media (max-width: 1023px) {
+  html[data-live] .import-pin {
+    display: contents;
+  }
+  html[data-live] .import-picture {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--c-slate);
+  }
+  html[data-live] .lamps {
+    --h: clamp(17rem, 46svh, 30rem);
+    height: var(--h);
+    width: calc(var(--h) * 2.5);
+    transform: translate3d(calc(var(--pan, 0) * (100vw - 100%)), 0, 0);
+  }
+  html[data-live] .import-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 2.5rem 0;
+  }
+  html[data-live] .import-step {
+    min-height: 40svh;
+  }
 }

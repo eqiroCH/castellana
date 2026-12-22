@@ -1,127 +1,87 @@
 import type { Metadata } from "next";
+import { showroomRows, type ShowroomPhoto } from "@/content/showroom";
 import { site } from "@/content/site";
+import { getStock, stockHref } from "@/content/vehicles";
+import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
-import { showroomDirections, showroomPhotos } from "@/content/showroom";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { Gallery } from "@/components/sections/Gallery";
-import { PageHero } from "@/components/sections/PageHero";
-import { ButtonLink } from "@/components/ui/Button";
+import { ExitBar } from "@/components/sections/ExitBar";
+import { PageHead } from "@/components/sections/PageHead";
+import { Films } from "@/components/showroom/Films";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Heading } from "@/components/ui/Heading";
 import { Photo } from "@/components/ui/Photo";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { getStock } from "@/content/vehicles";
-
-const description = `Showroom in Thalwil am Zürichsee: ${getStock().total} Fahrzeuge im Bestand, Lagerhalle mit über ${site.stock.warehouse} aufbereiteten Fahrzeugen, persönliche Beratung und Probefahrt.`;
+import { TextLink } from "@/components/ui/TextLink";
+import { Todo } from "@/components/ui/Todo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Showroom in Thalwil",
-  description,
+  description: `Der Showroom der Castellana Automobile AG an der ${site.address.street} in Thalwil: Fotos, drei Filme und eine Halle mit über ${site.stock.hall} weiteren Autos.`,
   path: "/showroom/",
 });
 
-const testDrive = "/kontakt/?anliegen=probefahrt";
+function Picture({ photo, large, className, priority }: { photo: ShowroomPhoto; large?: boolean; className?: string; priority?: boolean }) {
+  return (
+    <Photo
+      media={photo.media}
+      alt={photo.alt}
+      priority={priority}
+      sizes={large ? "(min-width: 1600px) 950px, (min-width: 1024px) 60vw, 90vw" : "(min-width: 1600px) 465px, (min-width: 1024px) 30vw, 45vw"}
+      className={cn("aspect-[3/2] size-full object-cover", className)}
+    />
+  );
+}
 
 export default function ShowroomPage() {
+  const { total } = getStock();
   return (
     <>
-      <PageHero
-        eyebrow="Showroom Thalwil"
-        title={
-          <>
-            Klein, aber fein. <em>Mit heimischer Atmosphäre.</em>
-          </>
-        }
-        lead={`In unserem Showroom in Thalwil und der angrenzenden Lagerhalle stehen ${getStock().total} aufbereitete Fahrzeuge für Sie bereit – zum Entdecken und Probefahren in Ruhe.`}
-        image="showroom-mclaren"
-        imagePosition="50% 55%"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={testDrive} icon="arrow">
-            Probefahrt vereinbaren
-          </ButtonLink>
-          <ButtonLink href="/fahrzeuge/" variant="outline">
-            Bestand ansehen
-          </ButtonLink>
-        </div>
-      </PageHero>
+      <PageHead
+        wide
+        title="Weisse Wand, schwarze Platten, rotes Quadrat."
+        lead={`So sieht unser Showroom an der ${site.address.street} in Thalwil aus. Die Autos darin wechseln laufend, der Rest bleibt.`}
+      />
 
-      {/* Gallery */}
-      <Section tone="light" aria-label="Showroom-Galerie">
-        <Container>
-          <Gallery photos={showroomPhotos} label="Showroom-Galerie">
-            <Reveal className="flex h-full flex-col justify-between gap-6 border-t border-line-strong pt-6 max-lg:mt-8 lg:ml-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-1">
-              <div>
-                <p className="font-display text-display-sm text-fg">
-                  Über {site.stock.warehouse} weitere Fahrzeuge in unserer Halle vor Ort.
-                </p>
-                <p className="mt-3 max-w-sm text-[0.9375rem] text-muted">
-                  Gerne zeigen wir Ihnen bei Ihrem Besuch auch Modelle aus unserer Lagerhalle. Aktuell sind{" "}
-                  {site.stock.cars} Fahrzeuge online inseriert.
-                </p>
-              </div>
-              <ButtonLink href="/fahrzeuge/" variant="outline" icon="arrow" className="self-start">
-                Alle {site.stock.cars} Fahrzeuge
-              </ButtonLink>
-            </Reveal>
-          </Gallery>
-        </Container>
-      </Section>
-
-      {/* Arrival */}
-      <Section tone="light" id="anfahrt" aria-labelledby="anfahrt-title" className="border-t border-line">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <Reveal className="lg:col-span-6">
-            <figure>
-              <div className="relative aspect-[1170/441] overflow-hidden border border-line bg-surface">
-                <Photo media="fassade-schild" sizes="(min-width: 1024px) 50vw, 100vw" className="size-full object-cover" />
-              </div>
-              <figcaption className="mt-3 text-sm text-muted">
-                Erkennbar am beleuchteten roten Quadrat an der {site.address.street} in {site.address.city}.
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal className="lg:col-span-5 lg:col-start-8" delay={60}>
-            <Eyebrow>Anfahrt</Eyebrow>
-            <Heading id="anfahrt-title" size="md" className="mt-4">
-              15 Minuten <em>von Zürich.</em>
-            </Heading>
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {showroomDirections.map((item) => (
-                <li key={item.title} className="py-4">
-                  <h3 className="text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-fg">{item.title}</h3>
-                  <p className="mt-1.5 text-[0.9375rem] text-muted">{item.text}</p>
-                </li>
+      <section data-surface="light" aria-label="Fotos aus dem Showroom" className="pb-section">
+        <Container className="grid grid-cols-2 gap-x-6 gap-y-6 max-sm:gap-3 lg:grid-cols-3">
+          {showroomRows.map((row, r) => (
+            <div key={row.large.media} className="contents">
+              <Picture photo={row.large} large priority={r === 0} className={cn("col-span-2 lg:row-span-2", r % 2 === 1 && "lg:col-start-2")} />
+              {row.small.map((photo, i) => (
+                <Picture key={photo.media} photo={photo} className={cn(r % 2 === 1 && "lg:col-start-1", r % 2 === 1 && (i === 0 ? "lg:row-start-3" : "lg:row-start-4"))} />
               ))}
-            </ul>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={site.links.googleRoute}>Route in Google Maps</ButtonLink>
-              <ButtonLink href={site.links.appleMaps} variant="outline">
-                Apple Karten
-              </ButtonLink>
             </div>
-          </Reveal>
+          ))}
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand
-        eyebrow="Probefahrt"
-        title={
-          <>
-            Wunschfahrzeug <em>vor Ort erleben.</em>
-          </>
-        }
-      >
-        <ButtonLink href={testDrive} icon="arrow">
-          Termin vereinbaren
-        </ButtonLink>
-        <ButtonLink href={site.phone.href} variant="outline" className="tabular">
-          {site.phone.display}
-        </ButtonLink>
-      </CtaBand>
+      <section id="halle" data-surface="light" aria-labelledby="halle-title" className="bg-concrete py-14 lg:py-20">
+        <Container className="grid gap-x-6 gap-y-5 lg:grid-cols-12 lg:items-baseline">
+          <h2 id="halle-title" className="display text-d2 lg:col-span-7">
+            In der Halle stehen über {site.stock.hall} weitere.
+          </h2>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="text-lead">Aufbereitet und bereit zum Anschauen. Sagen Sie uns vorher, welches Auto Sie interessiert, dann holen wir es nach vorne.</p>
+            <TextLink href={stockHref()} className="mt-3">
+              Alle {total} Fahrzeuge ansehen
+            </TextLink>
+            <Todo>Sind die über {site.stock.hall} Autos in der Halle Teil der {total} im Bestand?</Todo>
+          </div>
+        </Container>
+      </section>
+
+      <section id="filme" data-surface="dark" aria-labelledby="filme-title" className="py-section">
+        <Container>
+          <h2 id="filme-title" className="display text-d2">
+            Drei Filme über uns
+          </h2>
+          <div className="mt-10 lg:mt-14">
+            <Films />
+          </div>
+        </Container>
+      </section>
+
+      <ExitBar href="/kontakt/?anliegen=termin" note={`${site.address.street}, ${site.address.zip} ${site.address.city}`}>
+        Showroom-Termin vereinbaren
+      </ExitBar>
     </>
   );
 }

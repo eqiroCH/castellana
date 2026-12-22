@@ -1,131 +1,97 @@
 import type { Metadata } from "next";
+import { importDetails, importFaq, importTerms } from "@/content/import";
 import { pageMetadata } from "@/lib/metadata";
-import { importFacts, importFaq } from "@/content/import";
-import { site } from "@/content/site";
+import { numberWordCapital } from "@/lib/words";
 import { JsonLd } from "@/components/layout/JsonLd";
+import { Answers, faqPageJsonLd } from "@/components/sections/Answers";
+import { ExitBar } from "@/components/sections/ExitBar";
+import { Sheet } from "@/components/sections/Sheet";
+import { Steps } from "@/components/sections/Steps";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Heading } from "@/components/ui/Heading";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { Faq, faqPageJsonLd } from "@/components/sections/Faq";
-import { PageHero } from "@/components/sections/PageHero";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { Render } from "@/components/ui/Render";
+import { TextLink } from "@/components/ui/TextLink";
+import { Todo } from "@/components/ui/Todo";
 
-const title = "Luxus- und Sportwagen Import Schweiz";
-const description =
-  "Direktimport von Luxus- und Sportwagen aus der EU und den USA: ehrlicher Preisvergleich, Dokumente, Transport, Verzollung, MFK und schlüsselfertige Übergabe in Thalwil.";
+export const metadata: Metadata = pageMetadata({
+  title: "Auto importieren aus der EU und den USA",
+  description:
+    "Direktimport von Sportwagen aus der EU und den USA nach Thalwil: Preisvergleich vorab, Einkauf, Transport, Verzollung, MFK und Übergabe. Lieferfristen und Garantie auf einen Blick.",
+  path: "/import/",
+});
 
-export const metadata: Metadata = pageMetadata({ title, description, path: "/import/" });
+const requestHref = "/kontakt/?anliegen=import";
+const [usa, germany, ...terms] = importTerms;
 
 export default function ImportPage() {
   return (
     <>
       <JsonLd data={faqPageJsonLd(importFaq)} />
 
-      <PageHero
-        eyebrow="Direktimport"
-        title={
-          <>
-            Ihr Wunschfahrzeug. <em>Aus der EU und den USA.</em>
-          </>
-        }
-        lead="Wir vergleichen die Preise zuerst in der Schweiz, der EU und den USA – und übernehmen bei lohnendem Preisvorteil Dokumente, Transport, Verzollung und MFK bis zur schlüsselfertigen Übergabe."
-        image="porsche-lake"
-        imagePosition="50% 58%"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/kontakt/?anliegen=import" icon="arrow">
-            Wunschfahrzeug anfragen
-          </ButtonLink>
-          <ButtonLink href="#fragen" variant="outline">
-            Häufige Fragen
-          </ButtonLink>
-        </div>
-      </PageHero>
-
-      {/* Process + Key Facts */}
-      <Section tone="light" id="ablauf" aria-labelledby="ablauf-title">
-        <Container>
-          <SectionHeader
-            id="ablauf-title"
-            eyebrow="Ablauf"
-            title={
-              <>
-                In vier Schritten <em>schlüsselfertig übergeben.</em>
-              </>
-            }
-          />
-          <ProcessSteps steps={site.importSteps} className="mt-12 md:mt-14" />
-
-          <Reveal className="mt-12 border-t border-line pt-10 md:mt-16">
-            <dl className="grid gap-8 sm:grid-cols-3">
-              {importFacts.map((fact) => (
-                <div key={fact.label} className="flex flex-col-reverse justify-end gap-2">
-                  <dt className="text-[0.8125rem] leading-snug text-muted">
-                    {fact.label}
-                    {fact.note && (
-                      <span className="mt-1 block text-fg/80">
-                        {fact.note.prefix} {fact.note.value} {fact.note.unit}
-                      </span>
-                    )}
-                  </dt>
-                  <dd className="font-display text-[clamp(2.5rem,4vw,3.5rem)] leading-none tracking-tight text-fg tabular">
-                    {fact.value}
-                    <span className="ml-2 font-sans text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-muted">
-                      {fact.unit}
-                    </span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* FAQ */}
-      <Section tone="light" id="fragen" aria-labelledby="faq-title" className="border-t border-line">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <div className="lg:sticky lg:top-[calc(var(--spacing-header)+2.5rem)]">
-              <Eyebrow>Häufige Fragen</Eyebrow>
-              <Heading id="faq-title" size="md" className="mt-4">
-                Wichtige Antworten <em>vor dem Import.</em>
-              </Heading>
-              <p className="mt-4 max-w-sm text-[0.9375rem] text-muted">
-                Gerne nennen wir Ihnen auf Anfrage auch Referenzadressen zufriedener Importkundinnen und -kunden.
-              </p>
-              <ButtonLink href={site.phone.href} variant="link" icon="arrow" className="mt-3 tabular">
-                {site.phone.display}
+      {/* All six lamps are on: the car of the import scene has arrived. */}
+      <section data-surface="dark" data-hero-surface="dark" aria-labelledby="page-title" className="overflow-clip pt-16 lg:pt-0">
+        <Render
+          name="import-6"
+          alt="3D-Visualisierung: grüner Porsche 911 GT3 RS von der Seite, unter sechs Lampen im Showroom"
+          sizes="100vw"
+          priority
+          className="aspect-[5/2] w-full object-cover object-bottom lg:aspect-auto lg:h-[min(56svh,40vw)]"
+        />
+        <Container className="grid gap-x-6 gap-y-7 pt-4 pb-16 lg:grid-cols-12 lg:items-end lg:pb-24">
+          <h1 id="page-title" className="display text-d1 lg:col-span-7">
+            Erst vergleichen, dann importieren.
+          </h1>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <p className="text-lead">Wir holen Sportwagen aus der EU und den USA. Vorher rechnen wir Ihnen aus, ob sich das lohnt.</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
+              <ButtonLink href={requestHref} variant="brand" arrow>
+                Import anfragen
               </ButtonLink>
+              <TextLink href="#fristen">Fristen und Garantie</TextLink>
             </div>
-          </Reveal>
-          <Reveal className="lg:col-span-7 lg:col-start-6" delay={60}>
-            <Faq items={importFaq} name="import-faq" />
-          </Reveal>
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand
-        id="import-cta-title"
-        eyebrow="Import anfragen"
-        title={
-          <>
-            Welches Fahrzeug <em>dürfen wir prüfen?</em>
-          </>
-        }
-        lead="Nennen Sie uns Marke und Modell – wir prüfen unverbindlich, ob sich ein Import gegenüber dem Schweizer Markt lohnt."
-      >
-        <ButtonLink href="/kontakt/?anliegen=import" icon="arrow">
-          Wunschfahrzeug anfragen
-        </ButtonLink>
-        <ButtonLink href="/fahrzeuge/" variant="outline">
-          Bestand ansehen
-        </ButtonLink>
-      </CtaBand>
+      <section id="ablauf" data-surface="light" aria-labelledby="ablauf-title" className="py-section">
+        <Container className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
+          <h2 id="ablauf-title" className="display text-d2 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            {numberWordCapital(importDetails.length)} Schritte, und Sie warten nur auf den Schlüssel.
+          </h2>
+          <Steps steps={importDetails} className="lg:col-span-7 lg:col-start-6" />
+        </Container>
+      </section>
+
+      <section id="fristen" data-surface="light" aria-labelledby="fristen-title" className="bg-concrete py-section">
+        <Container>
+          <h2 id="fristen-title" className="display text-d3">
+            Fristen und Garantie
+          </h2>
+          <dl className="mt-10 grid gap-x-6 gap-y-10 lg:mt-14 lg:grid-cols-12">
+            {[usa, germany].map((term, i) => (
+              <div key={term.label} className={i === 0 ? "flex flex-col-reverse justify-end lg:col-span-7" : "flex flex-col-reverse justify-end lg:col-span-5"}>
+                <dt className="mt-4 text-lead">{term.label}</dt>
+                <dd className="display text-d1 whitespace-nowrap">{term.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <Sheet rows={terms} className="mt-14 lg:mt-20" />
+          <Todo>Lieferfristen und Garantiezeiten stammen von der alten Website, bitte bestätigen</Todo>
+        </Container>
+      </section>
+
+      <section id="fragen" data-surface="light" aria-labelledby="fragen-title" className="py-section">
+        <Container>
+          <h2 id="fragen-title" className="display text-d2">
+            Oft gefragt
+          </h2>
+          <Answers items={importFaq} className="mt-10 lg:mt-14" />
+        </Container>
+      </section>
+
+      <ExitBar href={requestHref} note="Marke und Modell genügen für den Preisvergleich.">
+        Import anfragen
+      </ExitBar>
     </>
   );
 }

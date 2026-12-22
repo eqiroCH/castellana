@@ -10,19 +10,15 @@ import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 
-/**
- * Full-screen menu below 1024px on the native modal <dialog>: focus is trapped, Esc closes,
- * focus returns to the toggle.
- */
+/** Full-screen menu below 1024px on the native modal <dialog>: focus is trapped, Esc closes, focus returns to the toggle. */
 export function MobileNav() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const stock = getStock();
+  const { total } = getStock();
 
   const close = useCallback(() => dialogRef.current?.close(), []);
-
   const openMenu = () => {
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
@@ -61,70 +57,57 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label="Menü öffnen"
-        className="-mr-2.5 ml-auto inline-flex size-11 items-center justify-center text-fg sm:ml-0 lg:hidden"
+        className="-mr-2.5 ml-auto inline-flex size-11 items-center justify-center lg:hidden"
       >
-        <MenuIcon className="size-6" />
+        <MenuIcon className="size-7" />
       </button>
 
-      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" className="menu-dialog lg:hidden">
+      <dialog ref={dialogRef} id="mobile-menu" aria-label="Menü" data-surface="dark" className="menu-dialog lg:hidden">
         <div className="flex min-h-full flex-col">
-          <Container className="flex h-header shrink-0 items-center justify-between border-b border-line">
-            <Link href="/" onClick={close} className="-m-2 inline-flex min-h-11 items-center p-2 text-fg" aria-label="Castellana Automobile AG, zur Startseite">
+          <Container className="flex h-16 shrink-0 items-center justify-between">
+            <Link href="/" onClick={close} className="-m-2 inline-flex min-h-11 items-center p-2" aria-label="Castellana Automobile AG, zur Startseite">
               <Logo className="h-[17px] w-auto" />
             </Link>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Menü schliessen"
-              className="-mr-2.5 inline-flex size-11 items-center justify-center text-fg"
-              autoFocus
-            >
-              <CloseIcon className="size-6" />
+            <button type="button" onClick={close} aria-label="Menü schliessen" className="-mr-2.5 inline-flex size-11 items-center justify-center" autoFocus>
+              <CloseIcon className="size-7" />
             </button>
           </Container>
 
-          <Container className="flex flex-1 flex-col justify-between gap-10 py-6">
+          <Container className="flex flex-1 flex-col justify-between gap-10 pt-6 pb-8">
             <nav aria-label="Hauptnavigation mobil">
               <ul>
                 {primaryNavigation.map((item, index) => {
                   const active = pathname.startsWith(item.href);
                   return (
                     <li key={item.href} className="border-b border-line">
-                      <Link
-                        href={item.href}
-                        onClick={close}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "flex min-h-14 items-center justify-between gap-4 font-display text-[1.625rem] leading-tight",
-                          active ? "text-fg underline decoration-brand decoration-2 underline-offset-[6px]" : "text-fg",
-                        )}
-                      >
+                      <Link href={item.href} onClick={close} aria-current={active ? "page" : undefined} className="display flex min-h-16 items-center gap-4 text-d3">
+                        <span aria-hidden="true" className={cn("size-3 shrink-0", active ? "bg-brand" : "hidden")} />
                         {item.label}
-                        {index === 0 && <span className="text-small font-semibold text-muted tabular [font-stretch:100%]">{stock.total}</span>}
+                        {index === 0 && <span className="ml-auto text-lead font-[420] text-muted [font-stretch:100%]">{total}</span>}
                       </Link>
                     </li>
                   );
                 })}
                 <li className="border-b border-line">
-                  <Link href="/partner/" onClick={close} className="flex min-h-12 items-center text-body text-muted">
+                  <Link href="/partner/" onClick={close} className="flex min-h-14 items-center text-lead text-muted">
                     Partner und Finanzierung
                   </Link>
                 </li>
               </ul>
             </nav>
 
-            <div className="space-y-2 text-small">
-              <a href={site.phone.href} className="block font-display text-[1.5rem] text-fg tabular">
+            <div>
+              <a href={site.phone.href} className="display block text-d3">
                 {site.phone.display}
               </a>
-              <a href={site.email.href} className="inline-flex min-h-11 items-center text-fg underline underline-offset-4">
+              <a href={site.email.href} className="link inline-flex min-h-11 items-center">
                 {site.email.display}
               </a>
-              <p className="text-muted">{addressLine}</p>
-              <ul className="flex gap-5 pt-2 text-muted">
+              <p className="text-small text-muted">{addressLine}</p>
+              <ul className="mt-3 flex gap-6 text-small text-muted">
                 {legalNavigation.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} onClick={close} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+                    <Link href={item.href} onClick={close} className="link inline-flex min-h-11 items-center">
                       {item.label}
                     </Link>
                   </li>

@@ -12,7 +12,7 @@ export type Prefill = { anliegen: ContactReason | null; fahrzeug: string | null 
  * boundary is client-rendered, the form itself stays in the prerendered HTML.
  *
  *   /kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20GT3
- *   anliegen: kaufinteresse | probefahrt | rueckruf | import | kommission | allgemein
+ *   anliegen: see contactReasons in contact-schema.ts
  */
 export function QueryPrefill({ onPrefill }: { onPrefill: (prefill: Prefill) => void }) {
   const params = useSearchParams();

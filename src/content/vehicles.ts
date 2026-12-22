@@ -113,6 +113,3 @@ export function getLatestVehicles(limit = 8): Vehicle[] {
 export function stockHref(brand?: BrandSlug): string {
   return brand ? `/fahrzeuge/?marke=${brand}` : "/fahrzeuge/";
 }
-
-/** Kept for /partner (leasing examples). */
-export const curatedVehicles = listings;

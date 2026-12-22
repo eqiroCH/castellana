@@ -4,14 +4,12 @@ import type { ReactNode } from "react";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { LegalList, LegalSection, LegalSubheading, LegalToc } from "@/components/legal/Legal";
-import { PageHero } from "@/components/sections/PageHero";
+import { PageHead } from "@/components/sections/PageHead";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
 
 const title = "Datenschutz";
 const description = `Datenschutzerklärung der ${site.legal.company} nach Schweizer Datenschutzgesetz (DSG): keine Tracking-Cookies, kein Analytics, Kontaktformular, AutoScout24 und YouTube.`;
-const updated = "November 2026";
+const updated = "Dezember 2026";
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/datenschutz/" });
 
@@ -40,7 +38,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
           <br />
           {site.address.street}, {site.address.zip} {site.address.city}, {site.address.country}
           <br />
-          E-Mail <Mail /> · Telefon{" "}
+          E-Mail <Mail />, Telefon{" "}
           <a href={site.phone.href} className="tabular">
             {site.phone.display}
           </a>
@@ -61,7 +59,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
           und der Datenschutzverordnung (DSV), die in ihrer revidierten Fassung seit dem 1. September 2023 in Kraft sind.
         </p>
         <p>
-          Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen – etwa Name,
+          Personendaten sind alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen, etwa Name,
           E-Mail-Adresse, Telefonnummer oder IP-Adresse. Wir bearbeiten nur die Daten, die für den jeweiligen Zweck nötig
           sind, und nur so lange, wie es dieser Zweck oder eine gesetzliche Pflicht erfordert.
         </p>
@@ -108,8 +106,8 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
       <>
         <p>
           Wenn Sie uns über das <Link href="/kontakt/">Kontaktformular</Link>, per E-Mail oder telefonisch kontaktieren,
-          bearbeiten wir die Angaben, die Sie uns mitteilen: Ihr Anliegen, Name, E-Mail-Adresse und Nachricht sowie –
-          freiwillig – Telefonnummer und Angaben zu einem Fahrzeug.
+          bearbeiten wir die Angaben, die Sie uns mitteilen: Ihr Anliegen, Name, E-Mail-Adresse und Nachricht, dazu
+          freiwillig Telefonnummer und Angaben zu einem Fahrzeug.
         </p>
         <LegalSubheading>Zweck</LegalSubheading>
         <p>
@@ -119,7 +117,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
         <LegalSubheading>Übermittlung</LegalSubheading>
         <p>
           Die Formulardaten werden verschlüsselt an einen Formular-Dienstleister übertragen, der sie uns per E-Mail
-          zustellt – je nach Konfiguration der Formulardienst unseres Hosting-Providers oder ein darauf spezialisierter
+          zustellt. Je nach Konfiguration ist das der Formulardienst unseres Hosting-Providers oder ein darauf spezialisierter
           Anbieter. Der Dienstleister bearbeitet die Daten nur in unserem Auftrag und nur zu diesem Zweck. Kann das
           Formular ausnahmsweise nicht gesendet werden, bietet es an, Ihre Angaben als vorbereitete E-Mail in Ihrem
           eigenen E-Mail-Programm zu öffnen.
@@ -146,8 +144,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
         <p>
           In der Fusszeile können Sie sich für Informationen über neu eingetroffene Fahrzeuge anmelden. Dafür benötigen
           wir nur Ihre E-Mail-Adresse. Wir verwenden sie ausschliesslich für diesen Zweck und geben sie nicht an Dritte
-          weiter – ausgenommen an einen allfälligen Versanddienstleister, der die Nachrichten in unserem Auftrag
-          verschickt.
+          weiter, ausser an einen allfälligen Versanddienstleister, der die Nachrichten in unserem Auftrag verschickt.
         </p>
         <p>
           Sie können sich jederzeit abmelden, zum Beispiel mit einer kurzen E-Mail an <Mail />. Danach entfernen wir
@@ -174,7 +171,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
           <ExternalLink href="https://www.autoscout24.ch">autoscout24.ch</ExternalLink>.
         </p>
         <p>
-          Auf den übrigen Seiten verlinken wir AutoScout24 lediglich – Daten werden erst übertragen, wenn Sie einen
+          Auf den übrigen Seiten verlinken wir AutoScout24 lediglich. Daten werden erst übertragen, wenn Sie einen
           solchen Link anklicken. Möchten Sie die Einbindung nicht nutzen, senden wir Ihnen Angebote gerne auch direkt
           per E-Mail.
         </p>
@@ -196,10 +193,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
           Sie auf ein Video klicken. Erst dann kann YouTube Cookies setzen und Informationen über Ihre Nutzung des
           Videos erfassen.
         </p>
-        <p>
-          Die Vorschaubilder der Videos werden von einem Bildserver von YouTube (i.ytimg.com) geladen. Dabei werden
-          technisch bedingt Ihre IP-Adresse und Angaben zu Ihrem Browser an Google übermittelt.
-        </p>
+        <p>Vorher wird nichts von YouTube geladen, auch keine Vorschaubilder.</p>
         <p>
           Google kann Daten auch in den USA bearbeiten. Weitere Informationen finden Sie in der{" "}
           <ExternalLink href="https://policies.google.com/privacy">Datenschutzerklärung von Google</ExternalLink>.
@@ -212,8 +206,8 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
     title: "Schriften",
     body: (
       <p>
-        Die Schriften dieser Website (Instrument Serif und Instrument Sans) sind lokal eingebunden und werden von
-        unserem eigenen Server ausgeliefert. Beim Aufruf der Website wird keine Verbindung zu Google Fonts oder anderen
+        Die Schrift dieser Website (Castellana Sans, ein Schnitt der Mona Sans) ist lokal eingebunden und wird von unserem
+        eigenen Server ausgeliefert. Beim Aufruf der Website wird keine Verbindung zu Google Fonts oder anderen
         Schriftanbietern hergestellt.
       </p>
     ),
@@ -224,12 +218,17 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
     body: (
       <>
         <p>
-          Diese Website setzt selbst keine Cookies und verwendet keine Analyse-, Tracking- oder Werbedienste – kein
-          Google Analytics, keine Werbepixel, keine Nutzungsprofile. Deshalb zeigen wir Ihnen auch kein Cookie-Banner.
+          Diese Website setzt selbst keine Cookies und verwendet keine Analyse-, Tracking- oder Werbedienste: kein Google
+          Analytics, keine Werbepixel, keine Nutzungsprofile. Deshalb zeigen wir Ihnen auch kein Cookie-Banner.
         </p>
         <p>
           Cookies oder ähnliche Technologien von Drittanbietern können nur im Zusammenhang mit der AutoScout24-Einbindung
           auf der Seite «Fahrzeuge» und nach dem Start eines YouTube-Videos zum Einsatz kommen (siehe oben).
+        </p>
+        <p>
+          Damit die Einfahrt des Autos auf der Startseite nicht bei jedem Seitenwechsel neu läuft, merkt sich Ihr Browser in
+          einem kurzen Vermerk (Session Storage), dass Sie sie schon gesehen haben. Der Vermerk bleibt auf Ihrem Gerät und
+          verschwindet, sobald Sie den Tab schliessen.
         </p>
       </>
     ),
@@ -251,7 +250,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
     body: (
       <>
         <p>
-          Wir geben Personendaten nur weiter, wenn dies für die genannten Zwecke nötig ist – etwa an unseren
+          Wir geben Personendaten nur weiter, wenn dies für die genannten Zwecke nötig ist, etwa an unseren
           Hosting-Provider, an Formular- und E-Mail-Dienstleister oder, wenn Sie es wünschen, an Finanzierungs- und
           Leasingpartner. Unsere Dienstleister bearbeiten die Daten nur in unserem Auftrag und gemäss unseren Weisungen.
         </p>
@@ -271,7 +270,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
       <p>
         Wir treffen angemessene technische und organisatorische Massnahmen, um Ihre Daten vor Verlust, Missbrauch und
         unbefugtem Zugriff zu schützen. Eine vollständig sichere Übertragung über das Internet kann allerdings niemand
-        garantieren – unverschlüsselte E-Mails können unter Umständen von Dritten eingesehen werden. Vertrauliche
+        garantieren. Unverschlüsselte E-Mails können unter Umständen von Dritten eingesehen werden. Vertrauliche
         Angaben besprechen wir deshalb gerne auch telefonisch.
       </p>
     ),
@@ -285,21 +284,21 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
         <LegalList
           items={[
             <>
-              <strong>Auskunft</strong> – ob und welche Personendaten wir über Sie bearbeiten (Art. 25 DSG);
+              <strong>Auskunft:</strong> ob und welche Personendaten wir über Sie bearbeiten (Art. 25 DSG);
             </>,
             <>
-              <strong>Berichtigung</strong> – unrichtige oder unvollständige Daten korrigieren zu lassen;
+              <strong>Berichtigung:</strong> unrichtige oder unvollständige Daten korrigieren zu lassen;
             </>,
             <>
-              <strong>Löschung</strong> – Ihre Daten löschen zu lassen, soweit keine gesetzliche Aufbewahrungspflicht
+              <strong>Löschung:</strong> Ihre Daten löschen zu lassen, soweit keine gesetzliche Aufbewahrungspflicht
               entgegensteht;
             </>,
             <>
-              <strong>Widerspruch</strong> – einer Bearbeitung zu widersprechen oder eine erteilte Einwilligung jederzeit
+              <strong>Widerspruch:</strong> einer Bearbeitung zu widersprechen oder eine erteilte Einwilligung jederzeit
               mit Wirkung für die Zukunft zu widerrufen;
             </>,
             <>
-              <strong>Datenherausgabe</strong> – Ihre Daten in einem gängigen elektronischen Format zu erhalten (Art. 28
+              <strong>Datenherausgabe:</strong> Ihre Daten in einem gängigen elektronischen Format zu erhalten (Art. 28
               DSG).
             </>,
           ]}
@@ -334,51 +333,26 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
   },
 ];
 
-const highlights = [
-  { title: "Kein Tracking", text: "Keine Analyse- oder Werbe-Cookies – deshalb auch kein Cookie-Banner." },
-  { title: "Schriften lokal", text: "Keine Verbindung zu Google Fonts oder anderen Schriftanbietern." },
-  { title: "Nur für Ihre Anfrage", text: "Formulardaten verwenden wir ausschliesslich, um Ihnen zu antworten." },
-];
-
 export default function DatenschutzPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Rechtliches"
-        title={"Datenschutz­erklärung"}
-        lead={
-          <>
-            Wie wir mit Ihren Personendaten umgehen – verständlich erklärt und nach Schweizer Datenschutzgesetz (DSG).
-            <span className="mt-3 block text-[0.875rem] text-muted">Stand: {updated}</span>
-          </>
-        }
-      />
+      <PageHead
+        title={"Datenschutz\u00ADerklärung"}
+        lead="Kein Tracking, keine Werbe-Cookies, keine fremden Schriften. Was wir mit Ihren Angaben machen, steht hier."
+      >
+        <p className="mt-4 text-small text-muted">Stand: {updated}</p>
+      </PageHead>
 
-      <Section tone="light" className="pt-14 md:pt-20">
+      <section data-surface="light" aria-label="Datenschutzerklärung" className="pb-section">
         <Container>
-          <Reveal as="div">
-            <h2 className="sr-only">Auf einen Blick</h2>
-            <ul className="grid gap-px border border-line bg-line sm:grid-cols-3">
-              {highlights.map((item) => (
-                <li key={item.title} className="bg-paper px-6 py-7 md:px-8 md:py-9">
-                  <span aria-hidden="true" className="block size-[7px] bg-brand" />
-                  <p className="mt-5 font-display text-[1.625rem] leading-tight text-fg">{item.title}</p>
-                  <p className="mt-2 text-[0.9375rem] text-muted">{item.text}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <div className="mt-14 md:mt-20">
-            <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />
-            {sections.map((section, i) => (
-              <LegalSection key={section.id} id={section.id} number={String(i + 1).padStart(2, "0")} title={section.title}>
-                {section.body}
-              </LegalSection>
-            ))}
-          </div>
+          <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />
+          {sections.map((section, i) => (
+            <LegalSection key={section.id} id={section.id} number={i + 1} title={section.title}>
+              {section.body}
+            </LegalSection>
+          ))}
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

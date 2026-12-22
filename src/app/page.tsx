@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Hero } from "@/components/sections/Hero";
+import { Hero } from "@/components/hero/Hero";
 import { Stock } from "@/components/home/Stock";
+import { Import } from "@/components/home/Import";
+import { Commission } from "@/components/home/Commission";
+import { Finance } from "@/components/home/Finance";
 import { Showroom } from "@/components/home/Showroom";
-import { Services } from "@/components/home/Services";
 import { Family } from "@/components/home/Family";
 import { Visit } from "@/components/home/Visit";
 
@@ -16,8 +18,10 @@ export default function HomePage() {
     <>
       <Hero />
       <Stock />
+      <Import />
+      <Commission />
+      <Finance />
       <Showroom />
-      <Services />
       <Family />
       <Visit />
     </>

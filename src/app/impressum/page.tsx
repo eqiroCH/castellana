@@ -1,48 +1,33 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { addressLine, site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { LegalFacts, LegalSection, LegalSubheading } from "@/components/legal/Legal";
-import { PageHero } from "@/components/sections/PageHero";
+import { PageHead } from "@/components/sections/PageHead";
 import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
-// Single source of truth for photo credits (also generates CREDITS.md).
-import { images } from "../../../scripts/image-manifest.mjs";
 
 const title = "Impressum";
 const description = `Impressum der ${site.legal.company}, ${addressLine}: Kontakt, Handelsregister, UID, Haftungsausschluss und Bildnachweis.`;
 
 export const metadata: Metadata = pageMetadata({ title, description, path: "/impressum/" });
 
-type Credit = { photographer: string; handle: string; photos: Array<{ id: string; alt: string }> };
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** Unsplash photographers, de-duplicated, in manifest order. */
-function unsplashCredits(): Credit[] {
-  const byHandle = new Map<string, Credit>();
-  for (const image of images) {
-    const { source } = image;
-    if (source.type !== "unsplash") continue;
-    const credit = byHandle.get(source.handle) ?? { photographer: source.photographer, handle: source.handle, photos: [] };
-    if (!credit.photos.some((p) => p.id === source.id)) credit.photos.push({ id: source.id, alt: image.alt });
-    byHandle.set(source.handle, credit);
-  }
-  return [...byHandle.values()];
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} {...external}>
+      {children}
+      <span className="sr-only"> (öffnet in neuem Fenster)</span>
+    </a>
+  );
 }
 
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-const newTab = <span className="sr-only"> (öffnet in neuem Fenster)</span>;
-
 export default function ImpressumPage() {
-  const credits = unsplashCredits();
-
   return (
     <>
-      <PageHero
-        eyebrow="Rechtliches"
-        title="Impressum"
-        lead="Angaben zur Betreiberin dieser Website, zu Haftung, Urheberrecht und Bildnachweis."
-      />
+      <PageHead title="Impressum" />
 
-      <Section tone="light" className="pt-12 md:pt-16">
+      <section data-surface="light" aria-label="Angaben" className="pb-section">
         <Container>
           <LegalSection id="betreiberin" title="Betreiberin">
             <address className="not-italic">
@@ -98,7 +83,7 @@ export default function ImpressumPage() {
             <p>
               Haftungsansprüche für Schäden materieller oder immaterieller Art, die aus dem Zugriff auf diese Website, der
               Nutzung oder Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch
-              technische Störungen entstehen, sind – soweit gesetzlich zulässig – ausgeschlossen. Wir behalten uns vor,
+              technische Störungen entstehen, sind ausgeschlossen, soweit das gesetzlich zulässig ist. Wir behalten uns vor,
               Inhalte jederzeit ohne Ankündigung zu ändern, zu ergänzen oder zu entfernen.
             </p>
             <LegalSubheading>Leasing und Finanzierung</LegalSubheading>
@@ -129,59 +114,26 @@ export default function ImpressumPage() {
           </LegalSection>
 
           <LegalSection id="bildnachweis" title="Bildnachweis">
+            <p>Fotos von Showroom, Fassade und Team: {site.legal.company}.</p>
             <p>
-              Fotos von Showroom, Fassade und Team: {site.legal.company}. Partnerlogos: die jeweiligen Partnerunternehmen.
+              Die Bilder und der Film vom Porsche im leeren Showroom sind 3D-Visualisierungen von Eqiro. Der Raum ist nach Fotos des echten Showrooms gebaut. Das Automodell
+              «<ExternalLink href="https://sketchfab.com/3d-models/porsche-911-gt3-rs-2016-cace16e81cac4b0ea99e6757003a2dbf">Porsche 911 GT3 RS 2016</ExternalLink>» stammt von hokiikawaii und steht unter der
+              Lizenz <ExternalLink href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</ExternalLink>. Wir haben Lack, Räder und Beschriftung angepasst.
             </p>
+            <LegalSubheading>Schrift</LegalSubheading>
             <p>
-              Weitere Fotos stammen von{" "}
-              <a href="https://unsplash.com" {...external}>
-                Unsplash
-                {newTab}
-              </a>{" "}
-              und werden gemäss der{" "}
-              <a href="https://unsplash.com/license" {...external}>
-                Unsplash-Lizenz
-                {newTab}
-              </a>{" "}
-              verwendet. Fahrzeugfotos, die nicht das konkrete Angebot zeigen, sind als «Symbolbild» gekennzeichnet.
+              Castellana Sans ist ein eigener Schnitt der <ExternalLink href="https://github.com/github/mona-sans">Mona Sans</ExternalLink> von GitHub, Lizenz{" "}
+              <ExternalLink href="https://openfontlicense.org">SIL Open Font License 1.1</ExternalLink>.
             </p>
-            <ul className="divide-y divide-line border-y border-line">
-              {credits.map((credit) => (
-                <li key={credit.handle} className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <a href={`https://unsplash.com/@${credit.handle}`} className="self-start text-[0.9375rem]" {...external}>
-                    {credit.photographer}
-                    {newTab}
-                  </a>
-                  <span className="text-[0.9375rem]">
-                    {credit.photos.map((photo, i) => (
-                      <span key={photo.id}>
-                        {i > 0 && " · "}
-                        <a
-                          href={`https://unsplash.com/photos/${photo.id}`}
-                          className="text-muted! decoration-line-strong hover:text-fg!"
-                          {...external}
-                        >
-                          {photo.alt}
-                          {newTab}
-                        </a>
-                      </span>
-                    ))}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </LegalSection>
 
-          <LegalSection id="umsetzung" title="Konzept, Design & Umsetzung">
+          <LegalSection id="umsetzung" title="Konzept, Design und Umsetzung">
             <p>
-              <a href={site.links.eqiro} {...external}>
-                Eqiro – eqiro.ch
-                {newTab}
-              </a>
+              <ExternalLink href={site.links.eqiro}>Eqiro, eqiro.ch</ExternalLink>
             </p>
           </LegalSection>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

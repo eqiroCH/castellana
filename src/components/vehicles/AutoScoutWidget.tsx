@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { TextLink } from "@/components/ui/TextLink";
 
-/** Global installed by hci.current.js — `run()` re-scans the page for `.hci-container`. */
+/** Global installed by hci.current.js: `run()` re-scans the page for `.hci-container`. */
 declare global {
   interface Window {
     hci?: { run: () => void };
@@ -23,7 +23,7 @@ const FRAME_TITLE = "Fahrzeugbestand der Castellana Automobile AG (AutoScout24)"
 
 let scriptPromise: Promise<void> | null = null;
 
-/** Inserts the HCI script once per page life — safe across client-side navigations. */
+/** Inserts the HCI script once per page life, safe across client-side navigations. */
 function loadHciScript(src: string): Promise<void> {
   if (scriptPromise) return scriptPromise;
   scriptPromise = new Promise<void>((resolve, reject) => {
@@ -49,8 +49,8 @@ function loadHciScript(src: string): Promise<void> {
  * AutoScout24 host integration (HCI v2). The vendor script *replaces* `.hci-container`
  * with an auto-resizing iframe, so the container is created imperatively inside a host
  * element React never renders children into. Readiness is detected via the iframe's
- * `getScrollHeight` postMessage; without it after 8 s (blocked, offline, bot check) a
- * fallback card links to the dealer page. Without JavaScript the <noscript> card shows.
+ * `getScrollHeight` postMessage; without it after 8 s (blocked, offline, bot check) the
+ * fallback links to the dealer page. Without JavaScript the <noscript> fallback shows.
  */
 export function AutoScoutWidget({ className }: { className?: string }) {
   const { configId, language, entryPoint, script } = site.autoscoutWidget;
@@ -71,7 +71,7 @@ export function AutoScoutWidget({ className }: { className?: string }) {
     container.dataset.headerOffset = String(HEADER_OFFSET);
     host.replaceChildren(container);
 
-    // The generated iframe has no accessible name — add one as soon as it appears.
+    // The generated iframe has no accessible name, add one as soon as it appears.
     const observer = new MutationObserver(() => {
       const frame = host.querySelector("iframe");
       if (frame && !frame.title) frame.title = FRAME_TITLE;
@@ -82,7 +82,7 @@ export function AutoScoutWidget({ className }: { className?: string }) {
       if (active) setStatus((s) => (s === "loading" ? "fallback" : s));
     }, TIMEOUT_MS);
 
-    // The widget reports its content height once it has rendered — our «ready» signal.
+    // The widget reports its content height once it has rendered, our «ready» signal.
     // A late report still switches from fallback to the widget.
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== widgetOrigin) return;
@@ -126,23 +126,15 @@ export function AutoScoutWidget({ className }: { className?: string }) {
   }, [configId, language, entryPoint, script]);
 
   return (
-    <div
-      className={cn(
-        "relative",
-        // Refined Alabaster mat frame (1px solid rgba(20,20,19,0.12) + subtle padding, never a raw white sticker box)
-        status !== "fallback" && "in-[.js]:border in-[.js]:border-line in-[.js]:bg-surface/65 in-[.js]:p-4 sm:in-[.js]:p-6 lg:in-[.js]:p-8",
-        status === "loading" && "in-[.js]:min-h-[52rem] md:in-[.js]:min-h-[60rem]",
-        className,
-      )}
-    >
+    <div className={cn("relative", status === "loading" && "in-[[data-js]]:min-h-[52rem]", className)}>
       <div
         ref={hostRef}
         aria-busy={status === "loading"}
         // Invisible until it reports content: keep it out of the tab order and the a11y tree.
         inert={status !== "ready"}
         className={cn(
-          "transition-opacity duration-700 ease-out-quart [&>iframe]:block",
-          status === "ready" ? "border border-line bg-white opacity-100" : "opacity-0",
+          "transition-opacity duration-200 [&>iframe]:block",
+          status === "ready" ? "opacity-100" : "opacity-0",
           status === "fallback" && "pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden",
         )}
       />
@@ -155,91 +147,53 @@ export function AutoScoutWidget({ className }: { className?: string }) {
   );
 }
 
-/** Warm #E8E2D6 placeholder in the shape of the AutoScout24 search (filters + result rows). */
+/** Quiet placeholder in the shape of the search: filter row, then result rows. */
 function WidgetSkeleton() {
-  const block = "bg-[#E8E2D6] motion-safe:animate-pulse";
   return (
-    <div className="absolute inset-x-0 top-0 hidden px-5 pt-8 sm:px-8 md:pt-11 in-[.js]:block">
-      <p role="status" className="sr-only">
-        Fahrzeugbestand wird geladen …
+    <div className="absolute inset-x-0 top-0 hidden in-[[data-js]]:block">
+      <p role="status" className="border-t border-fg pt-5 text-muted">
+        Die Suche von AutoScout24 wird geladen …
       </p>
-      <div aria-hidden="true" className="mx-auto max-w-[64rem]">
-        <div className="flex items-center justify-between gap-6">
-          <div className={cn(block, "h-9 w-48 md:w-56")} />
-          <div className="hidden gap-4 md:flex">
-            <div className={cn(block, "h-5 w-32")} />
-            <div className={cn(block, "h-5 w-32")} />
-            <div className={cn(block, "h-5 w-40")} />
-          </div>
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={i} className={cn(i > 3 && "max-md:hidden")}>
-              <div className={cn(block, "h-3.5 w-20")} />
-              <div className="mt-2 h-12 border border-line bg-[#F3EFE6]" />
-            </div>
+      <div aria-hidden="true">
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="h-14 border border-line" />
           ))}
         </div>
-        <div className="mt-8 border-t border-line">
+        <ul className="mt-8 border-t border-line">
           {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="flex flex-col gap-5 border-b border-line py-8 sm:flex-row">
-              <div className={cn(block, "aspect-[4/3] w-full sm:w-60 sm:shrink-0")} />
-              <div className="flex-1 space-y-3">
-                <div className={cn(block, "h-5 w-3/4")} />
-                <div className={cn(block, "h-3.5 w-full")} />
-                <div className={cn(block, "mt-5 h-7 w-36")} />
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  <div className={cn(block, "h-3.5 w-24")} />
-                  <div className={cn(block, "h-3.5 w-32")} />
-                  <div className={cn(block, "h-3.5 w-20")} />
-                  <div className={cn(block, "h-3.5 w-28")} />
-                </div>
+            <li key={i} className="grid gap-6 border-b border-line py-8 sm:grid-cols-[15rem_minmax(0,1fr)]">
+              <div className="aspect-[3/2] bg-concrete" />
+              <div>
+                <div className="h-7 w-3/5 bg-concrete" />
+                <div className="mt-4 h-4 w-4/5 bg-concrete" />
+                <div className="mt-8 h-9 w-44 bg-concrete" />
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </div>
   );
 }
 
-/** Shown when the widget cannot load (blocked/slow/offline) or JavaScript is disabled. */
+/** Shown when the widget cannot load (blocked, slow, offline) or JavaScript is off. */
 function WidgetFallback({ reason }: { reason: "blocked" | "noscript" }) {
   return (
-    <div className="grid gap-12 border border-line bg-surface px-6 py-12 sm:px-10 md:px-14 md:py-16 lg:grid-cols-12 lg:gap-8">
+    <div data-surface="dark" className="grid gap-x-6 gap-y-8 px-6 py-10 sm:px-10 lg:grid-cols-12 lg:items-end lg:px-14 lg:py-16">
       <div className="lg:col-span-7">
-        <Eyebrow as="div">AutoScout24</Eyebrow>
-        <h3 className="mt-5 font-display text-display-md text-fg">
-          Alle {site.stock.cars} Fahrzeuge direkt auf AutoScout24.
-        </h3>
-        <p className="mt-5 text-lead text-muted">
+        <h2 className="display text-d3">Alle Fahrzeuge mit Fotos und Preisen stehen auf AutoScout24.</h2>
+        <p className="mt-5 max-w-[36em] text-muted">
           {reason === "noscript"
-            ? "Für die Live-Suche wird JavaScript benötigt."
-            : "Die Live-Suche konnte hier gerade nicht geladen werden – etwa wegen eines Content-Blockers oder einer langsamen Verbindung."}{" "}
-          Unseren kompletten Bestand mit Fotos, Preisen und Ausstattung finden Sie jederzeit auf unserer Händlerseite.
+            ? "Die Suche direkt auf dieser Seite braucht JavaScript."
+            : "Die Suche lässt sich hier gerade nicht laden, vielleicht wegen eines Werbeblockers oder einer langsamen Verbindung."}
         </p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink href={site.links.autoscout}>Bestand auf AutoScout24</ButtonLink>
-          <ButtonLink href={site.phone.href} variant="outline" icon="none">
-            {site.phone.display}
-          </ButtonLink>
-        </div>
       </div>
-      <div className="border-t border-line-strong pt-8 lg:col-span-4 lg:col-start-9 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-        <p className="text-eyebrow font-semibold uppercase text-muted">Typisch in unserem Bestand</p>
-        <ul className="mt-5 flex flex-wrap gap-x-2 gap-y-1 font-display text-[1.375rem] leading-snug text-fg">
-          {site.stock.brands.map((brand, i) => (
-            <li key={brand}>
-              {brand}
-              {i < site.stock.brands.length - 1 && (
-                <span aria-hidden="true" className="ml-2 text-subtle">
-                  ·
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm text-muted">Preise von rund {site.stock.priceRange}</p>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-3 lg:col-span-5 lg:justify-end">
+        <ButtonLink href={site.links.autoscout} variant="solid">
+          Bestand auf AutoScout24
+        </ButtonLink>
+        <TextLink href={site.phone.href}>{site.phone.display}</TextLink>
       </div>
     </div>
   );

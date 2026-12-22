@@ -23,7 +23,7 @@ export function autoDealerJsonLd(): Record<string, unknown> {
     image: `${site.url}/opengraph-image.jpg`,
     telephone: site.phone.href.replace("tel:", ""),
     email: site.email.display,
-    priceRange: "CHF 40’000 – 250’000+",
+    priceRange: "CHF 40’000 bis 250’000+",
     foundingDate: String(site.history.since),
     address: {
       "@type": "PostalAddress",

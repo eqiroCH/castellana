@@ -1,170 +1,126 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
+import { financePoints, leasingExamples } from "@/content/partner";
 import { site } from "@/content/site";
+import { leasingNotice } from "@/content/vehicles";
+import { formatChf } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
-import { creditNotice, financePoints, leasingExamples } from "@/content/partner";
-import { formatChf, formatChfRound, formatNumber } from "@/lib/format";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { PageHero } from "@/components/sections/PageHero";
-import { PartnerCards } from "@/components/sections/PartnerCards";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { ExitBar } from "@/components/sections/ExitBar";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Heading } from "@/components/ui/Heading";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-
-const description =
-  "Leasing und Finanzierung über Alphera Financial Services (BMW Group) sowie unsere Partner Mercedes-Benz Automobile AG, The RE/MAX Collection und SEESICHT Media AG.";
+import { Render } from "@/components/ui/Render";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Partner, Leasing & Finanzierung",
-  description,
+  title: "Leasing, Finanzierung und Partner",
+  description:
+    "Leasing über Alphera Financial Services, Finanzierung und Eintausch bei Castellana in Thalwil. Mit Beispielraten aus dem Bestand und allen Partnern samt Adresse und Telefon.",
   path: "/partner/",
 });
 
-const lowestRate = leasingExamples[0]?.leasingFromChf;
-const offerHref = "/kontakt/?anliegen=kaufinteresse";
+const requestHref = "/kontakt/?anliegen=finanzierung";
 
 export default function PartnerPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Partner & Finanzierung"
-        title={
-          <>
-            Bequem finanziert. <em>Stark vernetzt.</em>
-          </>
-        }
-        lead="Leasing und Finanzierung über Alphera Financial Services (BMW Group) sowie ausgewählte Partner aus der Region Zürichsee."
-        image="porsche-cockpit-wide"
-        imagePosition="50% 40%"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={offerHref} icon="arrow">
-            Offerte anfragen
-          </ButtonLink>
-          <ButtonLink href="#partner-netzwerk" variant="outline">
-            Unsere Partner
-          </ButtonLink>
-        </div>
-      </PageHero>
-
-      {/* Finance */}
-      <Section tone="light" id="finanzierung" aria-labelledby="finance-title">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-6">
-            <Reveal>
-              <Eyebrow>Finanzierung & Leasing</Eyebrow>
-              <Heading id="finance-title" className="mt-4 md:mt-5">
-                Massgeschneiderte <em>Konditionen.</em>
-              </Heading>
-            </Reveal>
-            <ul className="mt-8 border-b border-line">
-              {financePoints.map((point, i) => (
-                <Reveal
-                  as="li"
-                  key={point.title}
-                  delay={i * 60}
-                  className="grid gap-2 border-t border-line py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
-                >
-                  <h3 className="font-display text-[1.4375rem] leading-tight text-fg">{point.title}</h3>
-                  <p className="max-w-md text-[0.9375rem] text-muted">{point.text}</p>
-                </Reveal>
-              ))}
-            </ul>
+      <section data-surface="dark" data-hero-surface="dark" aria-labelledby="page-title" className="grid overflow-clip pt-16 lg:min-h-[min(100svh,56vw)] lg:grid-cols-2 lg:pt-header">
+        <div className="flex items-end px-gutter pt-8 pb-14 lg:pt-16 lg:pr-10 lg:pb-20 2xl:pl-[max(var(--spacing-gutter),calc((100vw-100rem)/2+var(--spacing-gutter)))]">
+          <div>
+            <h1 id="page-title" className="display text-d2">
+              Bar, in Raten oder mit Ihrem alten Auto.
+            </h1>
+            <p className="mt-7 max-w-[26em] text-lead">Wie Sie bezahlen, entscheiden Sie. Wir rechnen Ihnen jede Variante durch.</p>
+            <ButtonLink href={requestHref} variant="brand" arrow className="mt-8">
+              Rate berechnen lassen
+            </ButtonLink>
           </div>
+        </div>
+        <Render
+          name="wheel"
+          alt="3D-Visualisierung: Vorderrad eines grünen Porsche 911 GT3 RS mit rotem Bremssattel"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority
+          pictureClassName="block max-lg:order-first"
+          className="size-full object-cover max-lg:aspect-[5/4]"
+        />
+      </section>
 
-          <Reveal className="lg:col-span-5 lg:col-start-8" delay={80}>
-            <div className="border border-line bg-surface p-6 sm:p-8">
-              <Eyebrow>Beispiele aus dem Bestand</Eyebrow>
-              {lowestRate !== undefined && (
-                <p className="mt-6 flex flex-wrap items-baseline gap-x-2.5 text-sm text-muted">
-                  <span>Leasing ab CHF</span>
-                  <span className="font-display text-[clamp(3.25rem,5vw,4.5rem)] leading-none tracking-tight text-fg tabular">
-                    {formatNumber(lowestRate)}.–
-                  </span>
-                  <span>/ Monat</span>
-                </p>
-              )}
+      <section id="finanzierung" data-surface="light" aria-labelledby="finanzierung-title" className="py-section">
+        <Container>
+          <h2 id="finanzierung-title" className="sr-only">
+            Leasing, Finanzierung, Eintausch
+          </h2>
+          <ul className="grid gap-x-6 gap-y-10 lg:grid-cols-3">
+            {financePoints.map((point) => (
+              <li key={point.title} className="border-t border-fg pt-5 lg:pr-8">
+                <h3 className="display text-d3">{point.title}</h3>
+                <p className="mt-4 max-w-[34em]">{point.text}</p>
+              </li>
+            ))}
+          </ul>
 
-              <table className="mt-8 w-full text-[0.9375rem]" aria-label="Beispiele für Leasingraten aus aktuellen Inseraten">
+          <div className="mt-section grid gap-x-6 gap-y-8 lg:grid-cols-12">
+            <h2 className="display text-d3 lg:col-span-4">So sieht das bei Autos aus unserem Bestand aus</h2>
+            <div className="lg:col-span-8">
+              <table className="w-full text-left">
+                <caption className="sr-only">Beispiele für Leasingraten aus aktuellen Inseraten</caption>
                 <thead>
-                  <tr className="text-left text-[0.6875rem] uppercase tracking-[0.18em] text-subtle">
-                    <th scope="col" className="pb-3 font-semibold">
+                  <tr className="border-b border-fg text-small text-muted">
+                    <th scope="col" className="pb-3 font-[420]">
                       Fahrzeug
                     </th>
-                    <th scope="col" className="pb-3 text-right font-semibold max-sm:hidden">
-                      Preis
+                    <th scope="col" className="pb-3 text-right font-[420] max-sm:hidden">
+                      Kaufpreis
                     </th>
-                    <th scope="col" className="pb-3 text-right font-semibold">
-                      Leasing ab
+                    <th scope="col" className="pb-3 text-right font-[420]">
+                      Leasing pro Monat*
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {leasingExamples.map((vehicle) => (
-                    <tr key={vehicle.id} className="border-t border-line align-top">
-                      <th scope="row" className="py-3.5 pr-4 text-left font-normal">
-                        <span className="block text-[0.75rem] text-subtle">{vehicle.make}</span>
-                        <span className="text-fg">
-                          {vehicle.model.split(" ").map((word, w) => (
-                            <Fragment key={w}>
-                              {w > 0 && " "}
-                              <span className="whitespace-nowrap">{word}</span>
-                            </Fragment>
-                          ))}
-                        </span>
+                  {leasingExamples.map((v) => (
+                    <tr key={v.id} className="border-b border-line align-baseline">
+                      <th scope="row" className="py-5 pr-4 font-[420]">
+                        <span className="block text-small text-muted">{v.make}</span>
+                        <span className="text-d4 font-[560]">{v.model}</span>
+                        <span className="mt-1 block text-small text-muted tabular sm:hidden">Kaufpreis {formatChf(v.priceChf)}</span>
                       </th>
-                      <td className="py-3.5 pr-4 text-right text-muted tabular max-sm:hidden">{formatChf(vehicle.priceChf)}</td>
-                      <td className="whitespace-nowrap py-3.5 text-right text-fg tabular">{formatChfRound(vehicle.leasingFromChf)}/Mt.</td>
+                      <td className="py-5 pr-4 text-right whitespace-nowrap tabular max-sm:hidden">{formatChf(v.priceChf)}</td>
+                      <td className="display py-5 text-right text-d3 whitespace-nowrap tabular">ab {formatChf(v.leasingFromChf)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-
-              <p className="mt-5 border-t border-line pt-5 text-[0.8125rem] leading-relaxed text-subtle">
-                Beispielraten abhängig von Laufzeit, Anzahlung und Bonität. {creditNotice}
-              </p>
+              <p className="mt-6 max-w-[48em] text-small text-muted">* {leasingNotice}</p>
             </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* Network */}
-      <Section tone="light" id="partner-netzwerk" aria-labelledby="network-title" className="border-t border-line">
-        <Container>
-          <SectionHeader
-            id="network-title"
-            eyebrow="Netzwerk"
-            title={
-              <>
-                Unsere <em>Partner.</em>
-              </>
-            }
-          />
-          <div className="mt-12 md:mt-14">
-            <PartnerCards partners={site.partners} />
           </div>
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand
-        eyebrow="Individuelle Offerte"
-        title={
-          <>
-            Unverbindlich <em>berechnen lassen.</em>
-          </>
-        }
-      >
-        <ButtonLink href={offerHref} icon="arrow">
-          Offerte anfragen
-        </ButtonLink>
-        <ButtonLink href="/fahrzeuge/" variant="outline">
-          Fahrzeuge ansehen
-        </ButtonLink>
-      </CtaBand>
+      <section id="partner-netzwerk" data-surface="light" aria-labelledby="partner-title" className="bg-concrete py-section">
+        <Container>
+          <h2 id="partner-title" className="display text-d2">
+            Unsere Partner
+          </h2>
+          <ul className="mt-10 border-t border-fg lg:mt-14">
+            {site.partners.map((partner) => (
+              <li key={partner.name} className="grid gap-x-6 gap-y-1 border-b border-line py-6 sm:grid-cols-2 lg:grid-cols-12 lg:items-baseline lg:py-8">
+                <h3 className="display text-d3 sm:col-span-2 lg:col-span-6">{partner.name}</h3>
+                <p className="text-muted lg:col-span-3">{partner.role}</p>
+                <address className="not-italic lg:col-span-3">
+                  {partner.address}
+                  <br />
+                  <a href={partner.phone.href} className="link inline-flex min-h-11 items-center">
+                    {partner.phone.display}
+                  </a>
+                </address>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <ExitBar href={requestHref} note="Mit Fahrzeug, Anzahlung und Laufzeit geht es am schnellsten.">
+        Rate berechnen lassen
+      </ExitBar>
     </>
   );
 }

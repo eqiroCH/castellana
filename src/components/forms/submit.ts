@@ -1,5 +1,5 @@
 /**
- * Form transport — progressive, no page reload.
+ * Form transport: progressive, no page reload.
  *
  *  1. `endpoint` set (NEXT_PUBLIC_FORM_ENDPOINT, e.g. Formspree): POST JSON with
  *     `Accept: application/json`.

@@ -1,76 +1,53 @@
 import { site } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { HoursTable } from "@/components/contact/HoursTable";
 import { Photo } from "@/components/ui/Photo";
 import { OpenStatus } from "./OpenStatus";
 
-/** Besuch: info split 5/7. Left: status, address, contact. Right: facade photo, hours, actions. */
+/** Besuch: the façade over the full width of the container, below it the three things people need. */
 export function Visit() {
-  const { address, phone, email, hours, hoursNote, links } = site;
+  const { address, phone, email, links } = site;
   return (
-    <section id="besuch" data-surface="light" aria-labelledby="besuch-title" className="tone-light bg-wall py-20 lg:py-28">
-      <Container className="grid gap-10 lg:grid-cols-12 lg:gap-x-6">
-        <div className="lg:col-span-5">
-          <h2 id="besuch-title" className="font-display text-display-xl text-fg [font-stretch:125%]">
-            Besuchen Sie uns in Thalwil
+    <section id="besuch" data-surface="light" aria-labelledby="besuch-title" className="py-section">
+      <Container>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-baseline lg:justify-between">
+          <h2 id="besuch-title" className="display text-d2">
+            Kommen Sie vorbei.
           </h2>
-          <OpenStatus className="mt-5" />
-          <address className="mt-6 text-lead not-italic text-fg">
+          <OpenStatus className="text-d4 font-[560]" />
+        </div>
+        <Photo
+          media="fassade-schild"
+          alt="Fassade der Castellana Automobile AG an der Schützenstrasse in Thalwil"
+          sizes="(min-width: 1600px) 1440px, 90vw"
+          className="mt-10 aspect-[3/2] w-full object-cover sm:aspect-[1170/441] lg:mt-12"
+        />
+        <div className="mt-10 grid gap-x-6 gap-y-10 lg:mt-12 lg:grid-cols-12">
+          <address className="text-lead not-italic lg:col-span-4">
             Castellana Automobile AG
             <br />
             {address.street}
             <br />
             {address.zip} {address.city}
-          </address>
-          <ul className="mt-6 space-y-1 text-body">
-            <li>
-              <a href={phone.href} className="inline-flex min-h-11 items-center font-semibold text-fg tabular underline decoration-line-strong underline-offset-[5px] hover:decoration-fg">
+            <span className="mt-4 block">
+              <a href={phone.href} className="link flex min-h-11 w-fit items-center">
                 {phone.display}
               </a>
-            </li>
-            <li>
-              <a href={email.href} className="inline-flex min-h-11 items-center text-fg underline decoration-line-strong underline-offset-[5px] hover:decoration-fg">
+              <a href={email.href} className="link flex min-h-11 w-fit items-center">
                 {email.display}
               </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="lg:col-span-7">
-          <Photo media="fassade-schild" sizes="(min-width: 1360px) 736px, (min-width: 1024px) 54vw, 100vw" className="aspect-[8/3] w-full object-cover" />
-
-          <div className="mt-8 grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-            <table className="w-full max-w-md text-body text-fg">
-              <caption className="sr-only">Öffnungszeiten</caption>
-              <tbody>
-                {hours.map((h) => (
-                  <tr key={h.label} className="border-b border-line align-top">
-                    <th scope="row" className="py-2.5 pr-4 text-left font-normal text-muted">
-                      {h.label.replace(" – ", " bis ")}
-                    </th>
-                    <td className="py-2.5 text-right tabular">
-                      {h.slots.length === 0
-                        ? "geschlossen"
-                        : h.slots.map(([from, to]) => (
-                            <span key={from} className="block">
-                              {from} bis {to}
-                            </span>
-                          ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="flex flex-col gap-3">
-              <ButtonLink href="/kontakt/?anliegen=termin" variant="primary">
-                Termin vereinbaren
-              </ButtonLink>
-              <ButtonLink href={links.googleRoute} variant="outline">
-                Route planen
-              </ButtonLink>
-            </div>
+            </span>
+          </address>
+          <HoursTable className="lg:col-span-4" />
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-3 lg:col-start-10 lg:flex-col">
+            <ButtonLink href="/kontakt/?anliegen=termin" variant="solid">
+              Termin vereinbaren
+            </ButtonLink>
+            <ButtonLink href={links.googleRoute} variant="outline">
+              Route planen
+            </ButtonLink>
           </div>
-          {hoursNote.enabled && <p className="mt-4 text-small text-muted">{hoursNote.text}</p>}
         </div>
       </Container>
     </section>

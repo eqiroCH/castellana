@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { openStatus, type OpenStatus as Status } from "@/lib/opening";
 import { cn } from "@/lib/cn";
 
-/** Live «Heute geöffnet bis 18:30» in Europe/Zurich. Rendered after mount (static export), space reserved. */
+/** Live «Heute geöffnet bis 18:30» in Europe/Zurich. Rendered after mount (static export), space is reserved. */
 export function OpenStatus({ className }: { className?: string }) {
   const [status, setStatus] = useState<Status | null>(null);
   useEffect(() => {
@@ -16,11 +16,11 @@ export function OpenStatus({ className }: { className?: string }) {
   }, []);
 
   return (
-    <p className={cn("flex min-h-7 items-center gap-2.5 text-body font-semibold text-fg", className)} aria-live="polite">
+    <p className={cn("flex min-h-[1.5em] items-baseline gap-3", className)} aria-live="polite">
       {status && (
         <>
-          <span aria-hidden="true" className={cn("size-2.5 shrink-0", status.open ? "bg-[#2f7a46]" : "bg-line-strong")} />
-          {status.text}
+          <span aria-hidden="true" className={cn("size-[0.55em] shrink-0", status.open ? "bg-brand" : "border-2 border-line-strong")} />
+          <span>{status.text}</span>
         </>
       )}
     </p>

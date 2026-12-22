@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent, type MouseEvent, type RefObject } from "react";
 import { site } from "@/content/site";
-import { cn } from "@/lib/cn";
+import { stockHref } from "@/content/vehicles";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import {
   contactMailto,
@@ -13,7 +13,6 @@ import {
   fieldOrder,
   limits,
   reasonCopy,
-  reasonFromLabel,
   reasonLabel,
   validateContact,
   type ContactErrors,
@@ -21,27 +20,17 @@ import {
   type ContactReason,
   type ContactValues,
 } from "./contact-schema";
-import { Checkbox, FieldShell, Select, TextArea, TextInput, describedBy, formToneClass } from "./fields";
+import { Choice, Field, FieldError, TextArea, TextInput, describedBy } from "./fields";
 import { QueryPrefill, type Prefill } from "./QueryPrefill";
 import { NETLIFY_FORMS_PATH, submitForm } from "./submit";
 
 /** Inlined at build time. Empty → Netlify Forms. */
 const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim() || undefined;
 
-/** Netlify form name — keep in sync with public/__forms.html. */
+/** Netlify form name, keep in sync with public/__forms.html. */
 export const CONTACT_FORM_NAME = "kontakt";
 
 type Status = "idle" | "sending" | "success" | "error";
-
-type ContactFormProps = {
-  /** Preselected reason (a `?anliegen=` query parameter still wins). */
-  defaultReason?: ContactReason;
-  /** Colour context the form sits in. */
-  tone?: "light" | "dark";
-  /** Prefix for element ids — change it if two forms share a page. */
-  idPrefix?: string;
-  className?: string;
-};
 
 const emptyValues = (anliegen: ContactReason): ContactValues => ({
   anliegen,
@@ -54,13 +43,15 @@ const emptyValues = (anliegen: ContactReason): ContactValues => ({
   website: "",
 });
 
+const id = (field: string) => `kontakt-${field}`;
+
 /**
  * Contact form with progressive enhancement:
  * - Without JS it is a normal POST form (Formspree endpoint or Netlify Forms).
  * - With JS: German inline validation, error summary, async submit without reload,
- *   success/error states and a pre-filled mailto: fallback.
+ *   success and error states and a pre-filled mailto: fallback.
  */
-export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", idPrefix = "kontakt", className }: ContactFormProps) {
+export function ContactForm({ defaultReason = "kaufinteresse" }: { defaultReason?: ContactReason }) {
   const formRef = useRef<HTMLFormElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
@@ -72,7 +63,6 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
   const [failure, setFailure] = useState<"network" | "server" | null>(null);
   const [focusTarget, setFocusTarget] = useState<{ el: "summary" | "success" | "first"; n: number } | null>(null);
 
-  const id = (field: string) => `${idPrefix}-${field}`;
   const copy = reasonCopy(values.anliegen);
   const invalidFields = fieldOrder.filter((field) => errors[field]);
 
@@ -86,8 +76,7 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
     if (!focusTarget) return;
     if (focusTarget.el === "summary") summaryRef.current?.focus();
     if (focusTarget.el === "success") successRef.current?.focus();
-    if (focusTarget.el === "first") document.getElementById(id("anliegen"))?.focus();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `id` is derived from the stable prefix
+    if (focusTarget.el === "first") document.getElementById(id("name"))?.focus();
   }, [focusTarget]);
 
   const onPrefill = useCallback((prefill: Prefill) => {
@@ -159,29 +148,19 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
     event.preventDefault();
     const el = document.getElementById(id(field));
     el?.focus({ preventScroll: true });
-    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    el?.scrollIntoView({ block: "center" });
   }
 
   const sending = status === "sending";
 
   return (
-    <div className={cn(formToneClass[tone], className)}>
+    <div>
       <div role="status" aria-live="polite">
-        {status === "success" && (
-          <SuccessPanel headingRef={successRef} reason={values.anliegen} onReset={reset} />
-        )}
+        {status === "success" && <SuccessPanel headingRef={successRef} reason={values.anliegen} onReset={reset} />}
       </div>
 
       {status !== "success" && (
-        <form
-          ref={formRef}
-          name={CONTACT_FORM_NAME}
-          method="post"
-          action={endpoint ?? NETLIFY_FORMS_PATH}
-          onSubmit={onSubmit}
-          aria-describedby={id("required-note")}
-          className="relative"
-        >
+        <form ref={formRef} name={CONTACT_FORM_NAME} method="post" action={endpoint ?? NETLIFY_FORMS_PATH} onSubmit={onSubmit} className="relative grid gap-7">
           {/* Netlify routes the submission by this name (registered via public/__forms.html). */}
           {!endpoint && <input type="hidden" name="form-name" value={CONTACT_FORM_NAME} />}
           <input type="hidden" name="subject" value={contactSubject(values)} />
@@ -191,23 +170,14 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
           </Suspense>
 
           {submitted && invalidFields.length > 0 && (
-            <div
-              ref={summaryRef}
-              tabIndex={-1}
-              aria-labelledby={id("summary-title")}
-              className="mb-12 border-l-2 border-[var(--form-error)] bg-[var(--form-error)]/[0.05] px-6 py-5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--form-error)]"
-            >
-              <h3 id={id("summary-title")} className="font-display text-[1.5rem] leading-tight text-fg">
+            <div ref={summaryRef} tabIndex={-1} aria-labelledby={id("summary-title")} className="border border-brand px-6 py-5">
+              <h3 id={id("summary-title")} className="display text-d4">
                 {invalidFields.length === 1 ? "Eine Angabe fehlt noch." : `${invalidFields.length} Angaben fehlen noch.`}
               </h3>
-              <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
+              <ul className="mt-2">
                 {invalidFields.map((field) => (
                   <li key={field}>
-                    <a
-                      href={`#${id(field)}`}
-                      onClick={(event) => focusField(event, field)}
-                      className="inline-flex min-h-8 items-center text-[var(--form-error)] underline decoration-1 underline-offset-4 hover:decoration-2"
-                    >
+                    <a href={`#${id(field)}`} onClick={(event) => focusField(event, field)} className="link inline-flex min-h-8 items-center">
                       {errors[field]}
                     </a>
                   </li>
@@ -216,110 +186,103 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
             </div>
           )}
 
-          <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 sm:gap-y-10">
-            <FieldShell id={id("anliegen")} label="Ihr Anliegen" required className="sm:col-span-2">
-              <Select
-                id={id("anliegen")}
-                name="anliegen"
-                required
-                value={reasonLabel(values.anliegen)}
-                onChange={(e) => update("anliegen", reasonFromLabel(e.target.value))}
-                className="font-display text-[1.625rem] tracking-[-0.01em] sm:text-[1.875rem]"
-              >
-                {contactReasons.map((reason) => (
-                  <option key={reason.key} value={reason.label} className="bg-paper font-sans text-base text-ink">
-                    {reason.label}
-                  </option>
-                ))}
-              </Select>
-            </FieldShell>
+          <fieldset>
+            <legend className="mb-2 font-[560]">Worum geht es?</legend>
+            <div className="grid grid-cols-2 gap-x-6">
+              {contactReasons.map((reason) => (
+                <Choice
+                  key={reason.key}
+                  type="radio"
+                  name="anliegen"
+                  value={reason.label}
+                  checked={values.anliegen === reason.key}
+                  onChange={() => update("anliegen", reason.key)}
+                >
+                  {reason.label}
+                </Choice>
+              ))}
+            </div>
+          </fieldset>
 
-            <FieldShell id={id("name")} label="Name" required error={errors.name}>
-              <TextInput
-                id={id("name")}
-                name="name"
-                type="text"
-                required
-                autoComplete="name"
-                maxLength={limits.name}
-                value={values.name}
-                invalid={!!errors.name}
-                aria-describedby={describedBy(id("name"), { error: errors.name })}
-                onChange={(e) => update("name", e.target.value)}
-                onBlur={() => onBlur("name")}
-              />
-            </FieldShell>
+          <Field id={id("name")} label="Name" error={errors.name}>
+            <TextInput
+              id={id("name")}
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              maxLength={limits.name}
+              value={values.name}
+              invalid={!!errors.name}
+              aria-describedby={describedBy(id("name"), { error: errors.name })}
+              onChange={(e) => update("name", e.target.value)}
+              onBlur={() => onBlur("name")}
+            />
+          </Field>
 
-            <FieldShell id={id("email")} label="E-Mail" required error={errors.email}>
-              <TextInput
-                id={id("email")}
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                inputMode="email"
-                spellCheck={false}
-                maxLength={limits.email}
-                value={values.email}
-                invalid={!!errors.email}
-                aria-describedby={describedBy(id("email"), { error: errors.email })}
-                onChange={(e) => update("email", e.target.value)}
-                onBlur={() => onBlur("email")}
-              />
-            </FieldShell>
+          <Field id={id("email")} label="E-Mail" error={errors.email}>
+            <TextInput
+              id={id("email")}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+              spellCheck={false}
+              maxLength={limits.email}
+              value={values.email}
+              invalid={!!errors.email}
+              aria-describedby={describedBy(id("email"), { error: errors.email })}
+              onChange={(e) => update("email", e.target.value)}
+              onBlur={() => onBlur("email")}
+            />
+          </Field>
 
-            <FieldShell
+          <Field id={id("telefon")} label="Telefon" optional={!copy.phoneRequired} hint={copy.phoneRequired ? "Damit wir Sie zurückrufen können." : undefined} error={errors.telefon}>
+            <TextInput
               id={id("telefon")}
-              label="Telefon"
+              name="telefon"
+              type="tel"
               required={copy.phoneRequired}
-              hint={copy.phoneRequired ? "Damit wir Sie zurückrufen können." : undefined}
-              error={errors.telefon}
-            >
-              <TextInput
-                id={id("telefon")}
-                name="telefon"
-                type="tel"
-                required={copy.phoneRequired}
-                autoComplete="tel"
-                inputMode="tel"
-                maxLength={limits.telefon}
-                value={values.telefon}
-                invalid={!!errors.telefon}
-                aria-describedby={describedBy(id("telefon"), { hint: copy.phoneRequired || undefined, error: errors.telefon })}
-                onChange={(e) => update("telefon", e.target.value)}
-                onBlur={() => onBlur("telefon")}
-              />
-            </FieldShell>
+              autoComplete="tel"
+              inputMode="tel"
+              maxLength={limits.telefon}
+              value={values.telefon}
+              invalid={!!errors.telefon}
+              aria-describedby={describedBy(id("telefon"), { hint: copy.phoneRequired || undefined, error: errors.telefon })}
+              onChange={(e) => update("telefon", e.target.value)}
+              onBlur={() => onBlur("telefon")}
+            />
+          </Field>
 
-            <FieldShell id={id("fahrzeug")} label={copy.vehicleLabel}>
-              <TextInput
-                id={id("fahrzeug")}
-                name="fahrzeug"
-                type="text"
-                autoComplete="off"
-                maxLength={limits.fahrzeug}
-                placeholder={copy.vehiclePlaceholder}
-                value={values.fahrzeug}
-                onChange={(e) => update("fahrzeug", e.target.value)}
-              />
-            </FieldShell>
+          <Field id={id("fahrzeug")} label={copy.vehicleLabel} optional>
+            <TextInput
+              id={id("fahrzeug")}
+              name="fahrzeug"
+              type="text"
+              autoComplete="off"
+              maxLength={limits.fahrzeug}
+              placeholder={copy.vehiclePlaceholder}
+              value={values.fahrzeug}
+              onChange={(e) => update("fahrzeug", e.target.value)}
+            />
+          </Field>
 
-            <FieldShell id={id("nachricht")} label="Nachricht" required error={errors.nachricht} className="sm:col-span-2">
-              <TextArea
-                id={id("nachricht")}
-                name="nachricht"
-                required
-                rows={6}
-                maxLength={limits.nachricht}
-                placeholder={copy.messagePlaceholder}
-                value={values.nachricht}
-                invalid={!!errors.nachricht}
-                aria-describedby={describedBy(id("nachricht"), { error: errors.nachricht })}
-                onChange={(e) => update("nachricht", e.target.value)}
-                onBlur={() => onBlur("nachricht")}
-              />
-            </FieldShell>
-          </div>
+          <Field id={id("nachricht")} label="Nachricht" error={errors.nachricht}>
+            <TextArea
+              id={id("nachricht")}
+              name="nachricht"
+              required
+              rows={6}
+              maxLength={limits.nachricht}
+              placeholder={copy.messagePlaceholder}
+              value={values.nachricht}
+              invalid={!!errors.nachricht}
+              aria-describedby={describedBy(id("nachricht"), { error: errors.nachricht })}
+              onChange={(e) => update("nachricht", e.target.value)}
+              onBlur={() => onBlur("nachricht")}
+            />
+          </Field>
 
           {/* Honeypot: off-screen, skipped by keyboard and assistive tech, ignored by autofill. */}
           <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-0 h-px w-px overflow-hidden">
@@ -327,125 +290,70 @@ export function ContactForm({ defaultReason = "kaufinteresse", tone = "light", i
             <input id={id("website")} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
           </div>
 
-          <div className="mt-10">
-            <Checkbox
+          <div>
+            <Choice
               id={id("datenschutz")}
+              type="checkbox"
               name="datenschutz"
               value="akzeptiert"
               required
               checked={values.datenschutz}
-              error={errors.datenschutz}
+              aria-invalid={errors.datenschutz ? true : undefined}
+              aria-describedby={errors.datenschutz ? `${id("datenschutz")}-error` : undefined}
               onChange={(e) => update("datenschutz", e.target.checked)}
-              label={
-                <>
-                  Ich habe die{" "}
-                  <Link href="/datenschutz/" className="text-fg underline decoration-1 underline-offset-4 hover:decoration-2">
-                    Datenschutzerklärung
-                  </Link>{" "}
-                  gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.
-                  <span aria-hidden="true" className="ml-1 text-brand">
-                    *
-                  </span>
-                </>
-              }
-            />
+            >
+              Ich habe die{" "}
+              <Link href="/datenschutz/" className="link inline-block py-0.5">
+                Datenschutzerklärung
+              </Link>{" "}
+              gelesen. Sie dürfen meine Angaben verwenden, um mir zu antworten.
+            </Choice>
+            <FieldError id={id("datenschutz")} error={errors.datenschutz} />
           </div>
 
           {status === "error" && (
-            <div role="alert" className="mt-10 border border-line-strong px-6 py-5">
-              <p className="font-display text-[1.5rem] leading-tight text-fg">
-                {failure === "network" ? "Keine Verbindung zum Server." : "Das hat leider nicht geklappt."}
+            <div role="alert" className="border border-brand px-6 py-5">
+              <p className="display text-d4">{failure === "network" ? "Keine Verbindung zum Server." : "Das hat leider nicht geklappt."}</p>
+              <p className="mt-2">
+                Ihre Anfrage ist nicht bei uns angekommen. Versuchen Sie es noch einmal, oder schicken Sie sie per E-Mail. Ihre Angaben sind schon eingetragen.
               </p>
-              <p className="mt-2 text-[0.9375rem] text-muted">
-                Ihre Anfrage konnte nicht übermittelt werden. Versuchen Sie es bitte erneut – oder senden Sie uns Ihre
-                Angaben direkt per E-Mail, sie sind bereits übernommen.
-              </p>
-              <div className="mt-4 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
-                <a
-                  href={contactMailto(site.email.display, values)}
-                  className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-fg underline decoration-1 underline-offset-4 hover:decoration-2"
-                >
+              <div className="mt-2 flex flex-wrap gap-x-8">
+                <a href={contactMailto(site.email.display, values)} className="link inline-flex min-h-11 items-center font-[560]">
                   Per E-Mail senden
                 </a>
-                <a
-                  href={site.phone.href}
-                  className="inline-flex min-h-11 items-center text-[0.9375rem] text-fg underline decoration-1 underline-offset-4 hover:decoration-2 tabular"
-                >
+                <a href={site.phone.href} className="link inline-flex min-h-11 items-center font-[560]">
                   {site.phone.display}
                 </a>
               </div>
             </div>
           )}
 
-          <div className="mt-12 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <Button
-              type="submit"
-              icon={sending ? "none" : "arrow"}
-              aria-disabled={sending || undefined}
-              className="w-full sm:w-auto aria-disabled:cursor-progress aria-disabled:opacity-80"
-            >
-              {sending ? (
-                <span className="inline-flex items-center gap-3">
-                  <span aria-hidden="true" className="size-3.5 animate-spin rounded-full border-[1.5px] border-current border-r-transparent" />
-                  Wird gesendet …
-                </span>
-              ) : status === "error" ? (
-                "Erneut senden"
-              ) : (
-                "Anfrage senden"
-              )}
-            </Button>
-            <p id={id("required-note")} className="text-[0.8125rem] text-subtle">
-              <span aria-hidden="true" className="text-brand">
-                *
-              </span>{" "}
-              Pflichtfeld · Lieber direkt?{" "}
-              <a href={site.phone.href} className="text-fg underline-offset-4 hover:underline tabular">
-                {site.phone.display}
-              </a>
-            </p>
-          </div>
+          <Button type="submit" variant="brand" arrow={!sending} aria-disabled={sending || undefined} className="justify-self-start aria-disabled:cursor-progress max-sm:w-full">
+            {sending ? "Wird gesendet …" : status === "error" ? "Noch einmal senden" : "Anfrage senden"}
+          </Button>
         </form>
       )}
     </div>
   );
 }
 
-function SuccessPanel({
-  headingRef,
-  reason,
-  onReset,
-}: {
-  headingRef: RefObject<HTMLHeadingElement | null>;
-  reason: ContactReason;
-  onReset: () => void;
-}) {
+function SuccessPanel({ headingRef, reason, onReset }: { headingRef: RefObject<HTMLHeadingElement | null>; reason: ContactReason; onReset: () => void }) {
   return (
-    <div className="border-t border-line-strong pt-10">
-      <p className="flex items-center gap-3 text-eyebrow font-semibold uppercase text-muted">
-        <span aria-hidden="true" className="size-[7px] bg-brand" />
-        Anfrage gesendet
-      </p>
-      <h3 ref={headingRef} tabIndex={-1} className="mt-6 font-display text-display-md text-fg outline-none [&_em]:italic [&_em]:text-fg/70">
-        Vielen Dank. <em>Wir melden uns persönlich.</em>
+    <div className="border-t border-fg pt-8">
+      <h3 ref={headingRef} tabIndex={-1} className="display text-d2 outline-none">
+        Danke, Ihre Anfrage ist bei uns.
       </h3>
-      <p className="mt-6 max-w-xl text-lead text-muted">
-        Ihre Anfrage zum Thema «{reasonLabel(reason)}» ist bei uns eingegangen. Wir melden uns so rasch wie möglich bei
-        Ihnen.
-      </p>
-      <p className="mt-4 max-w-xl text-[0.9375rem] text-muted">
-        Eilt es? Rufen Sie uns an unter{" "}
-        <a href={site.phone.href} className="text-fg underline decoration-1 underline-offset-4 hover:decoration-2 tabular">
+      <p className="mt-5 max-w-[34em] text-lead">Thema: {reasonLabel(reason)}. Wir melden uns so rasch wie möglich bei Ihnen.</p>
+      <p className="mt-4">
+        Wenn es eilt, rufen Sie uns an:{" "}
+        <a href={site.phone.href} className="link">
           {site.phone.display}
-        </a>{" "}
-        – wir sind gerne für Sie da.
+        </a>
       </p>
-      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-        <ButtonLink href="/fahrzeuge/" icon="arrow">
-          Fahrzeuge entdecken
-        </ButtonLink>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <ButtonLink href={stockHref()}>Fahrzeuge ansehen</ButtonLink>
         <Button variant="outline" onClick={onReset}>
-          Weitere Anfrage
+          Weitere Anfrage schreiben
         </Button>
       </div>
     </div>
