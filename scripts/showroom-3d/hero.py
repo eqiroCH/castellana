@@ -5,7 +5,7 @@ from rig import *
 VIEWS = {
     # name: car loc, car heading, camera loc, target, lens, sign x/z/width
     "desk": dict(car=(1.42, 0.60), rot=-52, cam=(-1.35, -8.9, 0.86), aim=(0.20, 0.6, 1.06), lens=52.5, sign=(2.66, 2.50, 3.95), start=-90, turn=3.3),
-    "mob": dict(car=(0.06, 0.55), rot=-37, cam=(-1.25, -10.0, 1.00), aim=(-0.02, 0.6, 1.80), lens=65, sign=(0.42, 2.74, 4.0), height=10.5, start=-80, turn=3.2, col_r=4.3),
+    "mob": dict(car=(0.06, 0.55), rot=-37, cam=(-1.25, -10.0, 1.00), aim=(-0.02, 0.6, 1.80), lens=65, sign=(0.42, 2.74, 4.0), height=10.5, start=-90, turn=3.2, drive=dict(straight_end=0.0, ramps=(0.16, 0.25), crab=0.27), col_r=4.3),
 }
 
 

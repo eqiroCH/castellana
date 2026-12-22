@@ -29,6 +29,7 @@ Einzelne Schritte stehen in `render.sh`, die Argumente jeweils in der ersten Zei
 | `cs.py`, `rig.py`, `smooth.py` | Auto: Lackfarben (`PAINTS`), Materialien, Räder, Scheinwerfer, Schriftzug, Schild |
 | `hero.py` | Kamera, Standplatz und Licht der Bühne, Querformat (`desk`) und Hochformat (`mob`) |
 | `drive.py`, `film.py`, `cut.py` | Fahrweg, Bilder und Lichtablauf der Einfahrt (72 Bilder, 2.4 s) |
+| `pathcheck.py` | Misst den Abstand zur Wand auf dem ganzen Fahrweg. Nach jeder Änderung am Fahrweg laufen lassen, dauert Sekunden |
 | `imp.py`, `stand.py`, `cloth.py`, `cover.py`, `closeup.py` | Seitenansicht mit sechs Lampen, Datenblatt-Ständer, Tuch, verhülltes Auto, Rad |
 | `mix.py`, `grade.py`, `pool.py`, `export_*.py` | Entrauschen, Mischen, Lichtfeld auf dem freien Platz, Farbe (AgX), PNG |
 

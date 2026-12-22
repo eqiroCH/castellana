@@ -34,7 +34,7 @@ vl = bpy.context.view_layer
 for g in list(vl.lightgroups):
     if g.name not in set(CUE.values()): vl.lightgroups.remove(g)
 
-P, dmax, D = path(v["car"], v["rot"], c.wheel_y[0] if c.wheel_y[0] < 0 else c.wheel_y[1], c.wheel_y[1] if c.wheel_y[1] > 0 else c.wheel_y[0], v["start"], turn_len=v.get("turn", 2.9))
+P, dmax, D = path(v["car"], v["rot"], c.wheel_y[0] if c.wheel_y[0] < 0 else c.wheel_y[1], c.wheel_y[1] if c.wheel_y[1] > 0 else c.wheel_y[0], v["start"], turn_len=v.get("turn", 2.9), **v.get("drive", {}))
 print("steer max %.1f deg, distance %.2f m, v0 %.1f km/h" % (dmax, D, P[0]["v"] * 3.6), flush=True)
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 0, FRAMES - 1
 for f in range(-1, FRAMES + 1):

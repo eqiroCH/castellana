@@ -32,7 +32,7 @@ for s in sys.argv[2:]:
         L, alb, nor = layers("stand.npz")
         # the acrylic in front of the sheet adds an even haze: take it out, so black print is black again
         from PIL import Image, ImageDraw
-        n = L["nose"]; m = Image.new("L", (n.shape[1], n.shape[0])); ImageDraw.Draw(m).polygon([(222, 673), (499, 673), (461, 1068), (162, 1060)], fill=1); on = np.asarray(m) > 0
+        n = L["nose"]; m = Image.new("L", (n.shape[1], n.shape[0])); q = n.shape[1] / 1440; ImageDraw.Draw(m).polygon([(x * q, y * q) for x, y in ((222, 673), (499, 673), (461, 1068), (162, 1060))], fill=1); on = np.asarray(m) > 0
         haze = np.percentile(n[on], .5, axis=0); paper = np.percentile(n[on], 80, axis=0); print("haze", haze, "paper", paper)
         L["nose"] = np.where(on[..., None], np.clip(n - .90 * haze, 0, None) * paper / (paper - .90 * haze), n)
         save(_filter(mix(L, dict(key=.42, wash=(.95, .86, .75), nose=.62, rim=.45, fill=1.2)), alb, nor, clean=True), "stand")
