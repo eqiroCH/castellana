@@ -14,14 +14,14 @@ export function LegalSection({ id, number, title, children }: LegalSectionProps)
         {number && <>{number}. </>}
         {title}
       </h2>
-      <div className={`${copy} max-w-[42em] lg:col-span-7 lg:col-start-6`}>{children}</div>
+      <div className={`${copy} max-w-[37em] lg:col-span-7 lg:col-start-6`}>{children}</div>
     </section>
   );
 }
 
 /** Sub-heading inside a section. */
 export function LegalSubheading({ children }: { children: ReactNode }) {
-  return <h3 className="pt-3 font-[600]">{children}</h3>;
+  return <h3 className="pt-3 font-[600] first:pt-0">{children}</h3>;
 }
 
 export function LegalList({ items }: { items: ReactNode[] }) {
@@ -42,7 +42,7 @@ export function LegalFacts({ rows }: { rows: Array<{ label: string; value: React
   return (
     <dl className="border-t border-line">
       {rows.map((row) => (
-        <div key={row.label} className="grid gap-x-6 border-b border-line py-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <div key={row.label} className="grid gap-x-6 border-b border-line py-3 last:border-b-0 sm:grid-cols-[10rem_minmax(0,1fr)]">
           <dt className="text-muted">{row.label}</dt>
           <dd>{row.value}</dd>
         </div>

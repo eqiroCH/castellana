@@ -16,7 +16,7 @@ export function Commission() {
             Der Platz im Showroom ist frei. Wir bereiten Ihr Auto auf, fotografieren und inserieren es, beantworten die Anrufe und fahren mit den Interessenten
             Probe.
           </p>
-          <p className="mt-5 text-muted">Leasing, Garantie und Eintausch gibt es beim Privatverkauf nicht. Bei uns schon, und das bringt mehr Käufer an den Tisch.</p>
+          <p className="mt-5 text-muted">Leasing, Garantie und Eintausch gibt es beim Privatverkauf nicht. Bei uns schon, und damit kommen mehr Käufer in Frage.</p>
           <Todo>Ablauf der Bewertung, Mindestdauer und Kommissionssatz</Todo>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
             <ButtonLink href="/kontakt/?anliegen=kommission" variant="solid">

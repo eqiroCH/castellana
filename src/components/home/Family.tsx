@@ -41,8 +41,8 @@ export function Family() {
 
         <div className="prose text-lead lg:col-span-7">
           <p>
-            Antonio Castellana hat {history.since} mit dem Autohandel angefangen, {history.incorporated} wurde daraus die Castellana Automobile AG. Heute führen Nino, Laura und Myrta Castellana
-            den Betrieb mit ihm zusammen.
+            Antonio Castellana ist seit {history.since} in der Autobranche, {history.incorporated} wurde aus der Einzelfirma die Castellana Automobile AG. Heute arbeiten Nino, Myrta und Laura
+            Castellana mit ihm im Betrieb.
           </p>
           <p>Verhandelt wird in Ihrer Sprache: auf Deutsch, Englisch, Spanisch, Französisch, Italienisch oder Portugiesisch.</p>
           <Todo>Geschichte freigeben; wer führt den Betrieb heute?</Todo>

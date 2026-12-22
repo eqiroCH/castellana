@@ -67,14 +67,14 @@ export const media = {
     width: 1024,
     height: 683,
     widths: [640, 1024],
-    color: "#080818",
+    color: "#080808",
     alt: "Rückleuchte und Lüftungsgitter eines Ferrari in Nahaufnahme",
   },
   "showroom-maserati": {
     width: 1024,
     height: 683,
     widths: [640, 1024],
-    color: "#d8d8d8",
+    color: "#d8e8e8",
     alt: "Zwei blaue Maserati GranCabrio im Showroom unter dem Castellana-Schriftzug",
   },
 } as const satisfies Record<string, MediaEntry>;

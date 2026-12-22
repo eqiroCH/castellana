@@ -18,17 +18,25 @@ const QUALITY = 82;
 
 const toHex = (n) => n.toString(16).padStart(2, "0");
 
-async function processEntry({ slug, alt, widths: wanted, source }) {
-  const file = path.join(root, source);
-  const { width, height } = await sharp(file).rotate().metadata();
+/** The original, upright and with the white balance of the manifest. */
+async function load(source, grade = {}) {
+  let photo = await sharp(path.join(root, source)).rotate().toColourspace("srgb").png({ compressionLevel: 1 }).toBuffer();
+  if (grade.gain) photo = await sharp(photo).linear(grade.gain, [0, 0, 0]).png({ compressionLevel: 1 }).toBuffer();
+  if (grade.saturation) photo = await sharp(photo).modulate({ saturation: grade.saturation }).png({ compressionLevel: 1 }).toBuffer();
+  return photo;
+}
+
+async function processEntry({ slug, alt, widths: wanted, source, grade }) {
+  const file = await load(source, grade);
+  const { width, height } = await sharp(file).metadata();
   const widths = wanted.filter((w) => w <= width);
   if (widths.length === 0) widths.push(width);
   for (const w of widths) {
     const out = path.join(outDir, `${slug}-${w}.webp`);
     if (!force && existsSync(out)) continue;
-    await sharp(file).rotate().resize({ width: w }).webp({ quality: QUALITY, effort: 6 }).toFile(out);
+    await sharp(file).resize({ width: w }).webp({ quality: QUALITY, effort: 6 }).toFile(out);
   }
-  const { dominant } = await sharp(file).rotate().resize({ width: 64 }).stats();
+  const { dominant } = await sharp(file).resize({ width: 64 }).stats();
   const largest = widths.at(-1);
   return {
     slug,

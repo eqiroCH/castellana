@@ -105,7 +105,7 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
       {copy}
       <div className="hero-floor inset-x-0 bottom-0">
         <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pb-10 md:pt-8 lg:flex-row lg:items-center lg:justify-between lg:pt-0 lg:pb-9">
-          <PaintPicker value={paint} onChange={choose} onIntent={warm} className="max-md:-mt-2 max-md:justify-between lg:order-2" />
+          <PaintPicker value={paint} onChange={choose} onIntent={warm} className="hero-paints max-md:-mt-8 max-md:justify-between lg:order-2" />
           <div className="lg:hidden">{lead}</div>
           {actions}
         </div>

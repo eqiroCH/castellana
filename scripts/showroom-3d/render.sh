@@ -1,0 +1,32 @@
+#!/bin/bash
+# Renders every picture and both films. Finished files are kept, so it can be stopped and started again.
+set -e
+cd "$(dirname "$0")"
+PY=./venv/bin/python
+PAINTS=gruen,castellana-rot,schwarz,weiss,silbergrau,dunkelblau
+
+# raw light layers
+$PY still.py desk 2560 1280 36 stills $PAINTS,empty
+$PY still.py mob 1170 1620 36 stills $PAINTS,empty
+[ -f stand.npz ] || $PY stand.py 1440 1640 30 stand.npz
+[ -f imp.npz ] || $PY imp.py 2560 1024 30 imp.npz
+[ -f cloth.npz ] || $PY cloth.py 60
+[ -f cover_desk.npz ] || $PY cover.py desk 2400 1000 30 cover_desk.npz
+[ -f cover_mob.npz ] || $PY cover.py mob 1170 900 30 cover_mob.npz
+[ -f final_wheel.png ] || $PY closeup.py wheel 1920 1080 36
+# from frame 67 on the car stands still: cut.py takes those frames from the finished picture
+$PY film.py desk 1440 720 11 film_desk 0 66
+$PY film.py mob 702 972 11 film_mob 0 66
+
+# mix, grade, PNG
+$PY export_still.py desk $PAINTS,empty masters
+$PY export_still.py mob $PAINTS,empty masters
+$PY export_scenes.py masters stand import cover-desk cover-mob wheel
+
+# film
+for v in desk mob; do
+  $PY cut.py $v film_$v film_${v}_png
+  ffmpeg -y -loglevel error -framerate 30 -i film_${v}_png/%03d.png -an -c:v libx264 -preset veryslow -crf 21 -pix_fmt yuv420p \
+    -vf "scale=out_color_matrix=bt709:out_range=tv" -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv \
+    -movflags +faststart ../../public/media/drive-in-$v.mp4
+done

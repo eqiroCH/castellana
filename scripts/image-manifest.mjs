@@ -4,9 +4,12 @@
  *
  * Each entry becomes public/images/opt/<slug>-<width>.webp plus a typed record in src/content/media.ts.
  * Use the slug with <Photo media="…" />. Widths larger than the original are skipped.
+ *
+ * `grade` evens out the light between photos taken in different years: white balance as RGB gain, then saturation.
+ * Nothing else is retouched.
  */
 
-/** @type {Array<{ slug: string; alt: string; widths: number[]; source: string }>} */
+/** @type {Array<{ slug: string; alt: string; widths: number[]; source: string; grade?: { gain?: [number, number, number]; saturation?: number } }>} */
 export const images = [
   {
     slug: "fassade-schild",
@@ -37,6 +40,7 @@ export const images = [
     alt: "Aston Martin Vantage im Showroom, dahinter McLaren und Ferrari",
     widths: [640, 1024],
     source: "assets/photos/showroom/13-showroom.jpg",
+    grade: { gain: [0.86, 0.985, 1.36], saturation: 0.9 }, // hall lamps: the grey floor was brown
   },
   {
     slug: "showroom-cockpit",
@@ -55,11 +59,13 @@ export const images = [
     alt: "Rückleuchte und Lüftungsgitter eines Ferrari in Nahaufnahme",
     widths: [640, 1024],
     source: "assets/photos/showroom/16-showroom.jpg",
+    grade: { saturation: 0.82 },
   },
   {
     slug: "showroom-maserati",
     alt: "Zwei blaue Maserati GranCabrio im Showroom unter dem Castellana-Schriftzug",
     widths: [640, 1024],
     source: "assets/photos/showroom/17-showroom.jpg",
+    grade: { saturation: 0.88 },
   },
 ];

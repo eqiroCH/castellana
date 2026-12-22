@@ -44,7 +44,7 @@ export default function ImpressumPage() {
                 {
                   label: "Telefon",
                   value: (
-                    <a href={site.phone.href} className="tabular">
+                    <a href={site.phone.href} className="whitespace-nowrap">
                       {site.phone.display}
                     </a>
                   ),
@@ -66,7 +66,14 @@ export default function ImpressumPage() {
               rows={[
                 { label: "Rechtsform", value: site.legal.form },
                 { label: "Sitz", value: site.legal.seat },
-                { label: "Eintrag", value: site.legal.commercialRegister },
+                {
+                  label: "Eintrag",
+                  value: (
+                    <>
+                      {site.legal.commercialRegister.office}, <span className="whitespace-nowrap">{site.legal.commercialRegister.number}</span>
+                    </>
+                  ),
+                },
                 { label: "UID", value: <span className="tabular">{site.legal.uid}</span> },
               ]}
             />

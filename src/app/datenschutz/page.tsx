@@ -39,7 +39,7 @@ const sections: Array<{ id: string; title: string; body: ReactNode }> = [
           {site.address.street}, {site.address.zip} {site.address.city}, {site.address.country}
           <br />
           E-Mail <Mail />, Telefon{" "}
-          <a href={site.phone.href} className="tabular">
+          <a href={site.phone.href} className="whitespace-nowrap">
             {site.phone.display}
           </a>
         </address>

@@ -35,11 +35,11 @@ export default function PartnerPage() {
         </div>
         <Render
           name="wheel"
-          alt="3D-Visualisierung: Vorderrad eines grünen Porsche 911 GT3 RS mit rotem Bremssattel"
+          alt="3D-Visualisierung: Vorderrad eines silbergrauen Porsche 911 GT3 RS mit rotem Bremssattel"
           sizes="(min-width: 1024px) 50vw, 100vw"
           priority
           pictureClassName="block max-lg:order-first"
-          className="size-full object-cover max-lg:aspect-[5/4]"
+          className="size-full object-cover object-[74%_50%] max-lg:aspect-square"
         />
       </section>
 
@@ -67,7 +67,7 @@ export default function PartnerPage() {
                     <th scope="col" className="pb-3 font-[420]">
                       Fahrzeug
                     </th>
-                    <th scope="col" className="pb-3 text-right font-[420] max-sm:hidden">
+                    <th scope="col" className="pr-4 pb-3 text-right font-[420] max-sm:hidden">
                       Kaufpreis
                     </th>
                     <th scope="col" className="pb-3 text-right font-[420]">
@@ -77,7 +77,7 @@ export default function PartnerPage() {
                 </thead>
                 <tbody>
                   {leasingExamples.map((v) => (
-                    <tr key={v.id} className="border-b border-line align-baseline">
+                    <tr key={v.id} className="border-b border-line align-middle">
                       <th scope="row" className="py-5 pr-4 font-[420]">
                         <span className="block text-small text-muted">{v.make}</span>
                         <span className="text-d4 font-[560]">{v.model}</span>
@@ -89,7 +89,7 @@ export default function PartnerPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="mt-6 max-w-[48em] text-small text-muted">* {leasingNotice}</p>
+              <p className="mt-6 max-w-[40em] text-small text-muted">* {leasingNotice}</p>
             </div>
           </div>
         </Container>

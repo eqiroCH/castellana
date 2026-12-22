@@ -75,7 +75,7 @@ export function Stock() {
         <div className="grid gap-x-6 gap-y-10 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-10 lg:col-span-5 lg:pr-6">
             <h2 id="bestand-title" className="display text-d2">
-              <span className="tabular">{total}</span> Fahrzeuge. {dated ? "Das ist neu eingetroffen." : `Hier sind ${numberWord(vehicles.length)} davon.`}
+              {total} Fahrzeuge. {dated ? "Das ist neu eingetroffen." : `Hier sind ${numberWord(vehicles.length)} davon.`}
             </h2>
             <nav aria-label="Bestand nach Marke">
               <ul className="border-t border-line">

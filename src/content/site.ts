@@ -42,12 +42,14 @@ export const site = {
   url: "https://castellana.ch",
   description:
     "Sportwagen von Porsche, Ferrari, Lamborghini, Aston Martin und Mercedes-AMG in Thalwil am Zürichsee. Dazu Direktimport aus der EU und den USA, Verkauf in Kommission und Leasing. Familie Castellana, seit 1983.",
+  /** Headline of the home page, also printed on the share image (`npm run icons`) */
+  shareHeadline: "Ihr nächster Sportwagen steht schon in Thalwil.",
   legal: {
     company: "Castellana Automobile AG",
     form: "Aktiengesellschaft",
     seat: "Thalwil ZH",
     uid: "CHE-201.688.026",
-    commercialRegister: "Handelsregister des Kantons Zürich, CH-020.3.044.756-1",
+    commercialRegister: { office: "Handelsregister des Kantons Zürich", number: "CH-020.3.044.756-1" },
   },
   history: {
     /** Antonio Castellana has been in the car business since */

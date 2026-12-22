@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { getStock, stockHref } from "@/content/vehicles";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroStage } from "./HeroStage";
@@ -10,7 +11,7 @@ export function Hero() {
   const { total } = getStock();
   const lead = (
     <p className="max-w-[26em] text-lead text-fg">
-      {total} Fahrzeuge von Porsche bis Ferrari, ausgesucht von Familie Castellana.
+      Familie Castellana verkauft seit {site.history.since} Sportwagen, von Porsche bis Ferrari.
     </p>
   );
   return (

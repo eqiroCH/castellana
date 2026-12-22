@@ -17,11 +17,18 @@ export function Visit() {
           </h2>
           <OpenStatus className="text-d4 font-[560]" />
         </div>
+        {/* The façade is a panorama. Phones get the view into the lit showroom instead of half a sign. */}
+        <Photo
+          media="showroom-nacht"
+          alt="Blick von der Strasse in den beleuchteten Showroom bei Nacht"
+          sizes="150vw"
+          className="mt-10 aspect-[3/2] w-full object-cover sm:hidden"
+        />
         <Photo
           media="fassade-schild"
           alt="Fassade der Castellana Automobile AG an der Schützenstrasse in Thalwil"
           sizes="(min-width: 1600px) 1440px, 90vw"
-          className="mt-10 aspect-[3/2] w-full object-cover sm:aspect-[1170/441] lg:mt-12"
+          className="mt-10 aspect-[1170/441] w-full object-cover max-sm:hidden lg:mt-12"
         />
         <div className="mt-10 grid gap-x-6 gap-y-10 lg:mt-12 lg:grid-cols-12">
           <address className="text-lead not-italic lg:col-span-4">

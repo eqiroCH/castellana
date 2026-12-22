@@ -35,6 +35,7 @@ export default function ImportPage() {
           alt="3D-Visualisierung: grüner Porsche 911 GT3 RS von der Seite, unter sechs Lampen im Showroom"
           sizes="100vw"
           priority
+          pictureClassName="ceiling"
           className="aspect-[5/2] w-full object-cover object-bottom lg:aspect-auto lg:h-[min(56svh,40vw)]"
         />
         <Container className="grid gap-x-6 gap-y-7 pt-4 pb-16 lg:grid-cols-12 lg:items-end lg:pb-24">

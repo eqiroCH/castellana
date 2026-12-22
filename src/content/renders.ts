@@ -3,10 +3,12 @@
 
 export const renders = {
   "cover-desk": {
-    "width": 1280,
-    "height": 533,
+    "width": 2400,
+    "height": 1000,
     "widths": [
-      1280
+      1280,
+      1920,
+      2400
     ]
   },
   "cover-mob": {
@@ -15,6 +17,42 @@ export const renders = {
     "widths": [
       780,
       1170
+    ]
+  },
+  "desk-castellana-rot-nacht": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-castellana-rot-tag": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-dunkelblau-nacht": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-dunkelblau-tag": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
     ]
   },
   "desk-gruen-nacht": {
@@ -36,59 +74,161 @@ export const renders = {
     ]
   },
   "desk-leer-nacht": {
-    "width": 1280,
-    "height": 640,
+    "width": 2560,
+    "height": 1280,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "desk-leer-tag": {
-    "width": 1280,
-    "height": 640,
+    "width": 2560,
+    "height": 1280,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-schwarz-nacht": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-schwarz-tag": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-silbergrau-nacht": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-silbergrau-tag": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-weiss-nacht": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "desk-weiss-tag": {
+    "width": 2560,
+    "height": 1280,
+    "widths": [
+      1280,
+      1920,
+      2560
     ]
   },
   "import-1": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "import-2": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "import-3": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "import-4": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "import-5": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
     ]
   },
   "import-6": {
-    "width": 1280,
-    "height": 512,
+    "width": 2560,
+    "height": 1024,
     "widths": [
-      1280
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "mob-castellana-rot-nacht": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-castellana-rot-tag": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-dunkelblau-nacht": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-dunkelblau-tag": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
     ]
   },
   "mob-gruen-nacht": {
@@ -108,14 +248,68 @@ export const renders = {
     ]
   },
   "mob-leer-nacht": {
-    "width": 585,
-    "height": 810,
-    "widths": []
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
   },
   "mob-leer-tag": {
-    "width": 585,
-    "height": 810,
-    "widths": []
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-schwarz-nacht": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-schwarz-tag": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-silbergrau-nacht": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-silbergrau-tag": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-weiss-nacht": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
+  },
+  "mob-weiss-tag": {
+    "width": 1170,
+    "height": 1620,
+    "widths": [
+      780,
+      1170
+    ]
   },
   "stand": {
     "width": 1440,
@@ -126,10 +320,11 @@ export const renders = {
     ]
   },
   "wheel": {
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "widths": [
-      960
+      960,
+      1920
     ]
   }
 } as const;

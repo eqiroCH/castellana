@@ -140,6 +140,9 @@ Neu zusätzlich: Telefon (optional), Fahrzeug/Link (optional, vorbefüllbar), Da
 
 ## 4. Marke & Designrichtung
 
+> **Überholt.** Dieser Abschnitt beschreibt die erste Fassung. Für die Gestaltung gilt `DESIGN.md`: Markenrot `#D9231E`,
+> keine Stockfotos, keine Serifenschrift. Verbindlich bleiben hier nur die Fakten (Abschnitte 1 bis 3).
+
 **Bestehende Marke:** Wortmarke «CASTELLANA.CH» in schwarzer, kursiver, fetter Grotesk + rotes Quadrat links
 (Logo-Rot ≈ #E30613; auf der Fassade als beleuchtetes rotes Quadrat). Das Rot ist DER Markenanker.
 

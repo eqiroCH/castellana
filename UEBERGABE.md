@@ -1,48 +1,41 @@
-# Übergabe Redesign Startseite
+# Übergabe Redesign castellana.ch (Runde 3, ganze Website)
 
-Branch `claude/serene-cannon-7lozqm`. Hero umschaltbar: `/?hero=a` (ruhig, Standard) und `/?hero=b` (mutig).
-Intro erzwingen: `/?intro=1`, Intro aus: `/?intro=0`. Marker ausblenden für den Livegang: `NEXT_PUBLIC_HIDE_TODOS=1`.
+Branch `claude/serene-cannon-7lozqm`. Startbild: `/?hero=b` (Nacht, Standard) oder `/?hero=a` (Tag).
+Einfahrt nochmal zeigen: `/?intro=1`. Offene Stellen auf der Seite einblenden: `?pruefen=1` an jede Adresse hängen.
 
 ## Offen: [PRÜFEN]
 
 | # | Was | Wo |
 | --- | --- | --- |
-| 1 | Feed-Anbindung (AutoScout24-Export oder API): Fotos, Eingangsdatum, Lackfarbe, Anzahl pro Marke. Bis dahin zeigt die Startseite die 3 echten Inserate vom 19.11.2026 ohne Foto, sortiert ohne Datum. | `src/content/vehicles.ts`, Bestand |
-| 2 | Versteht `/fahrzeuge/?marke=porsche` das AutoScout-Widget? Sonst führen die Markenfilter nur auf den ganzen Bestand. | Bestand, Markenfilter |
-| 3 | Link «Fahrzeuge in [Farbe] ansehen (n)» unter den Swatches: weggelassen, solange die Lackfarbe nicht im Feed steckt. | Hero |
-| 4 | Bestandszahl 175 und Google 4.6 / 391 sind Stand 19.11.2026 und stehen mit Datum. Live ziehen, sobald Feed bzw. Places-API da sind. | `site.stock`, `site.rating` |
-| 5 | «Garantiert unfallfrei» auch für Importfahrzeuge? | Bestand, Qualitätszeile |
-| 6 | Wer führt heute: Antonio Castellana als Inhaber oder 2. Generation (Nino Castellana, Stv. GF)? Geschichte freigeben. | Familie |
-| 7 | Zitat «nicht ein Kunde, sondern ein Freund» ist von der Startseite entfernt. Nur wieder rein, wenn es wörtlich vom Kunden stammt. | Familie |
-| 8 | 2 bis 3 echte Google-Rezensionen wörtlich mit Vorname + Initiale, Datum und Link. Bis dahin keine Rezensionen, nur Bewertung + Link. | `src/components/home/Family.tsx` (`reviews`) |
-| 9 | Kommission: Ablauf der Bewertung, Mindestdauer, Kommissionssatz. | Kommission |
-| 10 | Newsletter «Neu eingetroffen»: Double Opt-in beim Anbieter einrichten, Endpoint setzen. | Footer, `NewsletterForm.tsx` |
-| 11 | Unterseiten (nicht Teil dieses Auftrags) enthalten noch «A · B»-Zeilen (/kontakt, /ueber-uns, /datenschutz) und alte Texte. | Unterseiten |
+| 1 | **Bestandsfeed.** AutoScout24-Export oder API mit Fotos, Eingangsdatum, Lackfarbe und Anzahl pro Marke. Bis dahin zeigt die Startseite die 3 echten Inserate vom 19.11.2026 ohne Foto und ohne «neu eingetroffen». Struktur steht bereit, 6 bis 8 Zeilen. | Startseite, `src/content/vehicles.ts` |
+| 2 | **AutoScout24-Suche** auf `/fahrzeuge/`: konnte ich hier nicht laden (Host gesperrt). Konfiguration `2054` prüfen und für die neue Domain freischalten lassen. Lässt sich die Marke vorwählen? Sonst bleibt der Hinweis «Nur Porsche? …». | `/fahrzeuge/` |
+| 3 | «Fahrzeuge in [Farbe] ansehen (n)» unter der Farbwahl: weggelassen, solange die Lackfarbe nicht im Feed steht. | Startseite |
+| 4 | Bestand 175 und Google 4.6 / 391 sind Stand 19.11.2026 und stehen mit Datum. | `src/content/site.ts` |
+| 5 | «unfallfrei» auch bei Importen? | Startseite, `/fahrzeuge/` |
+| 6 | Wer führt heute: Antonio Castellana oder die nächste Generation? Texte zur Geschichte freigeben (1983, 2017). | Startseite, `/ueber-uns/` |
+| 7 | 2 bis 3 echte Google-Rezensionen, wörtlich, mit Vorname, Initiale, Datum, Link. Bis dahin steht dort nur die Bewertung. | `src/components/home/Family.tsx` |
+| 8 | Kommission: Ablauf der Bewertung, Mindestdauer, Kommissionssatz, Zeitpunkt der Auszahlung. | Startseite, `/kommission/` |
+| 9 | Import: Lieferfristen (USA 6 bis 8 Wochen, Deutschland 2 Wochen) und Garantiezeiten stammen von der alten Website. | `/import/` |
+| 10 | «Über 100 weitere in der Halle»: Sind die in den 175 enthalten? | `/showroom/` |
+| 11 | Teamliste aktuell? 10 Personen, 3 offene Stellen. Portugiesisch steht als Beratungssprache, aber bei niemandem im Team. | `/ueber-uns/` |
+| 12 | Parkplätze direkt vor Ort? | `/kontakt/` |
+| 13 | «Neu eingetroffen»: Anbieter wählen, Double Opt-in einschalten, `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` setzen. Ohne Endpoint öffnet sich eine E-Mail. | Footer |
+| 14 | Formular: Empfänger bestätigen, Netlify Forms oder Formspree festlegen (`DEPLOY.md`). | `/kontakt/` |
+| 15 | Impressum: vertretungsberechtigte Person laut Handelsregister. Datenschutz: Hosting und Formulardienst mit Namen nennen, juristisch prüfen lassen. | Rechtstexte |
+| 16 | Porsche im Hero: Das 3D-Auto trägt Form und Marke eines echten Porsche. Für Werbung kurz klären, ob das für Castellana als freien Händler in Ordnung ist. | Startseite |
 
 ## Offen: [BILD FEHLT]
 
 | # | Was | Wo |
 | --- | --- | --- |
-| 1 | Originalfoto pro Fahrzeug aus dem Bestandsfeed, 4:3. Nie ein Symbolbild. Bis dahin zeigt der Bestand ein Datenblatt ohne Fotospalte. | Bestand |
-| 2 | Familienfoto im Showroom, mind. 2400 px breit. Vorläufig das Teamfoto (1170 px). | Familie |
-| 3 | Eigenes Foto für Import (das GT3-Heckfoto ist von Unsplash und wird nicht verwendet). Die Sektion kommt vorerst ohne Foto aus. | Import |
-| 4 | Fassadenfoto in höherer Auflösung (aktuell 1170 px), alternativ statische Karte. | Besuch |
+| 1 | Originalfoto pro Fahrzeug, 3:2. Nie ein Symbolbild. | Bestand |
+| 2 | Foto der Familie im Showroom, mind. 2400 px breit. Vorläufig das Teamfoto mit 1170 px. | Startseite, `/ueber-uns/` |
+| 3 | Porträts von allen Mitarbeitenden, mind. 800 px. Vorhanden sind 4 von 10, je 180 px. | `/ueber-uns/` |
+| 4 | Fassade und Showroom in höherer Auflösung. Die Originale haben 1024 bis 1170 px. | Startseite, `/showroom/` |
+| 5 | Statische Karte oder Foto der Einfahrt. | `/kontakt/` |
+| 6 | Partnerlogos als Vektordatei, falls sie wieder gezeigt werden sollen. Jetzt stehen die Namen als Text. | `/partner/` |
 
-## Runde 2 (Feedback «zu langweilig»)
-- Palette kühl statt warm: Runde 1 las sich als Creme.
-- Hero als Raum mit Betonboden, Auto nicht mehr angeschnitten.
-- Neue Bildreihe aus dem eigenen Showroom (Aston Martin, Maserati): Farbe kommt von den Autos.
-- Import ist jetzt das dunkle Band mit grossen Schrittnummern, Footer hell.
-- Grössere, breitere Überschriften; Bestand als Datenblatt ohne graue Platzhalter-Kästen.
-
-## Korrigiert gegenüber der alten Startseite
-- «rund 200 Fahrzeuge» und «seit über 30 Jahren» entfernt (auch auf /showroom und /ueber-uns), Bestandszahl kommt aus `getStock()`.
-- C-63-Karte zeigte einen AMG GT: Bestand zeigt jetzt nie ein fremdes Foto.
-- Platzhalter-Rezensionen und unbelegtes Zitat entfernt.
-- Kennzahlen- und USP-Reihen, Akkordeon, Outline-Wortmarke, Pfeile an allen Links entfernt.
-
-## QA (eigener Audit, Desktop 1440 und Mobil 390, Hero A und B)
-- 0 FAIL: Kontrast WCAG AA für jeden sichtbaren Text, Klickflächen ≥ 24 px, mobile Buttons und Swatches ≥ 44 px, Inputs ≥ 16 px, Bilder mit Massen, Hero-Poster nicht lazy und `fetchpriority="high"`, kein horizontaler Overflow, keine verbotenen Floskeln, keine #000/#fff/#111-Flächen.
-- Ein rotes Element pro Ansicht (Haupt-CTA), ein Pfeil (Haupt-CTA), ein dunkles Band (Import).
-- `npm run lint` ohne Fehler, `npm run build` ok, keine Konsolenfehler auf der Startseite.
-- Die Skripte des eqiro-Skills (`audit.mjs`, `shot.mjs`, `palette.mjs`, `photos.mjs`) lagen nicht bei, die Prüfungen sind nachgebaut.
+## Weggelassen, weil nicht belegt
+- «rund 200 Fahrzeuge», «seit über 30 Jahren», «höherer Preis», «Risiken: keine für Sie», «15 Minuten von Zürich».
+- Zitat «nicht ein Kunde, sondern ein Freund» und alle Platzhalter-Rezensionen.
+- Alle Stockfotos. Die C-63-Karte zeigte einen AMG GT.

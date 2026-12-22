@@ -18,7 +18,7 @@ export function Import() {
             <ButtonLink href="/kontakt/?anliegen=import" variant="solid">
               Import anfragen
             </ButtonLink>
-            <TextLink href="/import/">Preise, Fristen und Garantie</TextLink>
+            <TextLink href="/import/">Ablauf, Fristen und Garantie</TextLink>
           </div>
         </div>
       </Container>
