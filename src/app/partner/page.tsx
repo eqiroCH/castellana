@@ -84,7 +84,7 @@ export default function PartnerPage() {
                         <span className="mt-1 block text-small text-muted tabular sm:hidden">Kaufpreis {formatChf(v.priceChf)}</span>
                       </th>
                       <td className="py-5 pr-4 text-right whitespace-nowrap tabular max-sm:hidden">{formatChf(v.priceChf)}</td>
-                      <td className="display py-5 text-right text-d3 whitespace-nowrap tabular">ab {formatChf(v.leasingFromChf)}</td>
+                      <td className="display py-5 text-right text-d3 whitespace-nowrap tabular">{formatChf(v.leasingChf)}</td>
                     </tr>
                   ))}
                 </tbody>

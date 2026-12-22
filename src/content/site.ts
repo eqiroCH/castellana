@@ -103,8 +103,9 @@ export const site = {
   autoscoutWidget: {
     configId: "2054",
     language: "de",
-    entryPoint: "search",
     script: "https://www.autoscout24.ch/assets/hci/v2/hci.current.js",
+    /** The only host AutoScout24 lets us embed the search on: no www, no preview address, no localhost. */
+    host: "castellana.ch",
   },
 
   /** Google rating. Not pulled live yet, therefore always shown with its date. */
@@ -112,9 +113,9 @@ export const site = {
 
   stock: {
     /** Live count on AutoScout24. Read it through `getStock()` (src/content/vehicles.ts), never hard-code it. */
-    cars: 175,
-    asOf: "19.11.2026",
-    /** Prepared cars in the hall next to the showroom, «über 100» on the old site. [PRÜFEN] part of the 175? */
+    cars: 176,
+    asOf: "22.12.2026",
+    /** Prepared cars in the hall next to the showroom, «über 100» on the old site. [PRÜFEN] part of the total? */
     hall: 100,
   },
 

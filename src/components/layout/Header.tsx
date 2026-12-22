@@ -21,7 +21,8 @@ const isActive = (pathname: string, href: string) => pathname === href.replace(/
 
 /**
  * Transparent over the first screen, solid wall colour once the page moves, hidden while scrolling down.
- * «Fahrzeuge» is the primary item: a solid block over the full header height with the live stock count.
+ * «Fahrzeuge» is the primary item: a solid block over the full header height with the stock count. On /fahrzeuge/ the count
+ * is left out, because the search there shows the live one.
  */
 export function Header() {
   const pathname = usePathname();
@@ -88,10 +89,13 @@ export function Header() {
           <Link
             href={vehicles.href}
             aria-current={vehiclesActive ? "page" : undefined}
-            className={cn("nav-stock ml-4 inline-flex h-full items-center gap-3 px-6 text-[1.0625rem] font-[600] xl:ml-6", vehiclesActive && "nav-stock-active")}
+            className={cn(
+              "nav-stock ml-4 inline-flex h-full min-w-[10.75rem] items-center justify-center gap-3 px-6 text-[1.0625rem] font-[600] xl:ml-6",
+              vehiclesActive && "nav-stock-active",
+            )}
           >
             {vehicles.label}
-            <span className="font-[420]">{total}</span>
+            {!vehiclesActive && <span className="font-[420]">{total}</span>}
           </Link>
         </nav>
 

@@ -1,7 +1,17 @@
 import { site } from "@/content/site";
-import { getStock, stockHref } from "@/content/vehicles";
+import { colourHref, colours, getStock, stockHref } from "@/content/vehicles";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroStage } from "./HeroStage";
+import type { PaintStock } from "./PaintPicker";
+import { paints } from "./paints";
+
+/** «6 im Bestand» next to the paint name: only for paints that are in stock. */
+const paintStock: PaintStock = Object.fromEntries(
+  paints.flatMap(({ id, colour }) => {
+    const group = colours.find((c) => c.slug === colour);
+    return group && group.count > 0 ? [[id, { count: group.count, label: group.adjective, href: colourHref(group.slug) }]] : [];
+  }),
+);
 
 /**
  * Hero: the showroom in Thalwil, rebuilt in 3D, with one car in it. Two lights for the client's choice:
@@ -17,6 +27,7 @@ export function Hero() {
   return (
     <section data-surface="dark" data-hero-surface="dark" data-hero-switch="" aria-labelledby="hero-title" className="relative overflow-clip">
       <HeroStage
+        stock={paintStock}
         lead={lead}
         copy={
           <div className="hero-copy pointer-events-none absolute inset-x-0 top-0">

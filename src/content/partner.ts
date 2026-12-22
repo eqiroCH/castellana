@@ -19,5 +19,5 @@ export const financePoints: { title: string; text: string }[] = [
 
 /** Real listings with a published leasing rate, cheapest first. */
 export const leasingExamples = getLatestVehicles(50)
-  .filter((v): v is typeof v & { leasingFromChf: number; priceChf: number } => v.leasingFromChf !== null && v.priceChf !== null)
-  .sort((a, b) => a.leasingFromChf - b.leasingFromChf);
+  .filter((v): v is typeof v & { leasingChf: number; priceChf: number } => v.leasingChf !== null && v.priceChf !== null)
+  .sort((a, b) => a.leasingChf - b.leasingChf);

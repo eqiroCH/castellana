@@ -67,7 +67,8 @@ Vorbefüllen per Link: `/kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20G
 | Was | Wo |
 | --- | --- |
 | Adresse, Telefon, Öffnungszeiten, Feiertagshinweis (`hoursNote`), Promo-Leiste, Team, Partner, FAQ | `src/content/site.ts` |
-| Fahrzeuge der Startseite, Bestandszahl pro Marke | `src/content/vehicles.ts` |
+| Die acht Autos der Startseite (Daten, Foto, Nummer des Inserats) | `src/content/vehicles.ts`, Anleitung im Dateikopf |
+| Bestandszahl mit Stand-Datum (`stock`) | `src/content/site.ts` |
 | Texte einzelner Seiten | `src/content/*.ts` bzw. die jeweilige `src/app/<seite>/page.tsx` |
 | Fotos | in `scripts/image-manifest.mjs` eintragen, dann `npm run images` |
 | Favicons und Vorschaubild | `npm run icons` |
@@ -75,8 +76,11 @@ Vorbefüllen per Link: `/kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20G
 
 ## 6. Domain & DNS (castellana.ch)
 
-- Im Hosting die Domains `castellana.ch` und `www.castellana.ch` hinzufügen; eine davon als primäre
-  Domain festlegen (die andere leitet automatisch weiter).
+- Im Hosting die Domains `castellana.ch` und `www.castellana.ch` hinzufügen und **`castellana.ch` (ohne www)
+  als primäre Domain** festlegen. Das ist Pflicht: AutoScout24 erlaubt die eingebettete Suche auf `/fahrzeuge/`
+  nur auf `castellana.ch`. Auf `www`, auf Vorschau-Adressen (`*.netlify.app`) und auf `localhost` bleibt sie leer,
+  dort zeigt die Seite einen Hinweis. Die Weiterleitung von `www` steht zusätzlich in `public/_redirects` und
+  `vercel.json`.
 - DNS beim bisherigen Registrar/Provider:
   - Netlify: `A  castellana.ch → 75.2.60.5`, `CNAME  www → <site>.netlify.app` (oder Netlify DNS nutzen)
   - Vercel: `A  castellana.ch → 76.76.21.21`, `CNAME  www → cname.vercel-dns.com`
@@ -88,16 +92,19 @@ Vorbefüllen per Link: `/kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20G
 ## 7. Nach dem Go-live
 
 - Testanfrage über `/kontakt/` senden und Zustellung an info@castellana.ch prüfen.
-- Alte URLs prüfen, z. B. `curl -I https://castellana.ch/about.php` → `301` auf `/ueber-uns/`.
+- Alte URLs prüfen, z. B. `curl -I https://castellana.ch/about.php` → `301` auf `/ueber-uns/`,
+  und `curl -I https://www.castellana.ch/fahrzeuge/` → `301` auf die Adresse ohne www.
+- `/fahrzeuge/` öffnen: Die Suche muss nach wenigen Sekunden erscheinen. Dann `/fahrzeuge/?marke=ferrari` und ein
+  Auto von der Startseite.
 - Google Search Console: Domain bestätigen, `https://castellana.ch/sitemap.xml` einreichen.
 - Google-Unternehmensprofil: Website-Link auf `https://castellana.ch/` setzen.
 
 ## 8. Offene Punkte für die Kundin
 
-- **Fotoshooting:** eigene Fotos von Showroom, Halle und Team (aktuelle Porträts nur 180×249 px) und von jedem Fahrzeug.
+- **Fotoshooting:** eigene Fotos von Showroom, Halle und Team (aktuelle Porträts nur 180×249 px).
 - **Formular:** Empfängeradresse bestätigen; Netlify Forms oder Formspree festlegen (siehe 4.).
-- **AutoScout24:** prüfen, ob die HCI-Konfiguration `data-config-id="2054"` noch gilt und für die neue
-  Domain bzw. das neue Hosting freigeschaltet ist.
+- **AutoScout24:** Die HCI-Konfiguration `2054` läuft (geprüft am 22.12.2026) und ist auf `castellana.ch`
+  freigeschaltet. Offen ist der Bestandsexport oder die API für die Startseite.
 - **Google-Profil:** direkten Link zum Google-Unternehmensprofil bzw. zu den Bewertungen liefern
   (heute eine Google-Maps-Suche).
 - **Anfahrt:** Angaben auf `/kontakt/` bestätigen: Fussweg ab Bahnhof Thalwil rund 1,6 km bzw. gut

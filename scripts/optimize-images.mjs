@@ -18,16 +18,20 @@ const QUALITY = 82;
 
 const toHex = (n) => n.toString(16).padStart(2, "0");
 
-/** The original, upright and with the white balance of the manifest. */
-async function load(source, grade = {}) {
+/** The original, upright, cropped and with the white balance of the manifest. */
+async function load(source, crop, grade = {}) {
   let photo = await sharp(path.join(root, source)).rotate().toColourspace("srgb").png({ compressionLevel: 1 }).toBuffer();
+  if (crop) {
+    const [left, top, width, height] = crop;
+    photo = await sharp(photo).extract({ left, top, width, height }).png({ compressionLevel: 1 }).toBuffer();
+  }
   if (grade.gain) photo = await sharp(photo).linear(grade.gain, [0, 0, 0]).png({ compressionLevel: 1 }).toBuffer();
   if (grade.saturation) photo = await sharp(photo).modulate({ saturation: grade.saturation }).png({ compressionLevel: 1 }).toBuffer();
   return photo;
 }
 
-async function processEntry({ slug, alt, widths: wanted, source, grade }) {
-  const file = await load(source, grade);
+async function processEntry({ slug, alt, widths: wanted, source, crop, grade }) {
+  const file = await load(source, crop, grade);
   const { width, height } = await sharp(file).metadata();
   const widths = wanted.filter((w) => w <= width);
   if (widths.length === 0) widths.push(width);

@@ -5,7 +5,7 @@ import { renders, type RenderName } from "@/content/renders";
 import { Render, renderSet } from "@/components/ui/Render";
 import { TALL, WIDE, WIDE_SIZES } from "@/lib/views";
 import { filmScript } from "./gate";
-import { PaintPicker } from "./PaintPicker";
+import { PaintPicker, type PaintStock } from "./PaintPicker";
 import { DEFAULT_PAINT, paintName, paints, type PaintId } from "./paints";
 
 type Light = "nacht" | "tag";
@@ -58,7 +58,7 @@ function Layer({ paint, light, onShown }: { paint: PaintId; light: Light; onShow
  * The showroom with the car: film on the first visit, then pictures. Night is part of the static HTML (LCP);
  * the day light (?hero=a) and other paints are layered on top and cross-fade in 400 ms.
  */
-export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: ReactNode; lead: ReactNode }) {
+export function HeroStage({ copy, actions, lead, stock }: { copy: ReactNode; actions: ReactNode; lead: ReactNode; stock: PaintStock }) {
   const light = useSyncExternalStore(never, readLight, () => "nacht" as Light);
   const [paint, setPaint] = useState<PaintId>(DEFAULT_PAINT);
   const [stack, setStack] = useState<{ paint: PaintId; id: number }[]>([]);
@@ -106,7 +106,7 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
       {copy}
       <div className="hero-floor inset-x-0 bottom-0">
         <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pt-8 pb-10 tall:pt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-0 lg:pb-9">
-          <PaintPicker value={paint} onChange={choose} onIntent={warm} className="hero-paints tall:-mt-14 tall:flex-col tall:items-start wide:max-lg:flex-row-reverse wide:max-lg:justify-end lg:order-2" />
+          <PaintPicker value={paint} onChange={choose} onIntent={warm} stock={stock} className="hero-paints tall:-mt-14 tall:flex-col tall:items-start wide:max-lg:flex-row-reverse wide:max-lg:justify-end lg:order-2" />
           <div className="lg:hidden">{lead}</div>
           {actions}
         </div>

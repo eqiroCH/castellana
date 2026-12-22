@@ -14,6 +14,62 @@ export type MediaEntry = {
 };
 
 export const media = {
+  "auto-21038651": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#a8a8a8",
+    alt: "Weisser Porsche 911 GT3 Touring, schräg von vorn",
+  },
+  "auto-20799277": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#080808",
+    alt: "Schwarzer Ferrari 488 GTB, schräg von vorn",
+  },
+  "auto-20973159": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#c8c8c8",
+    alt: "Mattblauer Mercedes-AMG GT 63 S, schräg von vorn",
+  },
+  "auto-20964694": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#b8b8b8",
+    alt: "Silberner Porsche 718 Cayman GT4 RS mit Heckflügel, schräg von vorn",
+  },
+  "auto-20546699": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#080808",
+    alt: "Schwarzes Aston Martin V8 Vantage Cabriolet, offen, schräg von vorn",
+  },
+  "auto-11986512": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#a8a8a8",
+    alt: "Silberner Ferrari 599 GTB, schräg von vorn",
+  },
+  "auto-20575836": {
+    width: 840,
+    height: 631,
+    widths: [400, 600, 840],
+    color: "#b8b8b8",
+    alt: "Oranger Porsche 911 E Targa von 1969, schräg von vorn",
+  },
+  "auto-20244590": {
+    width: 840,
+    height: 630,
+    widths: [400, 600, 840],
+    color: "#080808",
+    alt: "Mattschwarzer Lamborghini Urus Performante, schräg von vorn",
+  },
   "fassade-schild": {
     width: 1170,
     height: 441,

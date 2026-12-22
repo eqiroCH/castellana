@@ -25,6 +25,9 @@
   --c-brand-hover: #b81c18;
   --c-on-brand: #ffffff;
 
+  /* Fixed background of the embedded AutoScout24 search. Only the band around it uses it, so the frame has no edge. */
+  --c-autoscout: #ffffff;
+
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -41,6 +44,7 @@
   --color-brand: var(--c-brand);
   --color-brand-hover: var(--c-brand-hover);
   --color-on-brand: var(--c-on-brand);
+  --color-autoscout: var(--c-autoscout);
 
   --breakpoint-xs: 26rem;
   --breakpoint-lg: 70rem; /* 1120px: below that the navigation does not fit on one line */
@@ -716,6 +720,15 @@ html[data-day] .hero-copy {
     box-shadow: inset 0 0 0 1px var(--c-slate-line-strong);
   }
 }
+.hero-paint-stock {
+  display: block;
+}
+@media (max-width: 69.99rem) {
+  .hero-paint-stock {
+    margin-top: -1.35rem;
+    padding-top: 1.35rem;
+  }
+}
 /* Small laptops: both buttons and the picker share one line, so everything sits a little tighter. */
 @media (min-width: 70rem) and (max-width: 79.99rem) {
   .hero-floor .btn {
@@ -761,69 +774,120 @@ html:not([data-review]) [data-todo] {
 }
 
 /* ==========================================================================
-   Bestand: rows invert to slate over the full width, the red square marks the current one
+   Bestand: eight bays of the same room, photo over data, no gaps. The parts of a row share their lines (subgrid), so the
+   prices of four cars stand on one line. Hover: the data turns to slate like a shutter, the red square marks the car.
    ========================================================================== */
 
-.stock-row {
-  isolation: isolate;
+.bays {
+  --bay-pad: var(--spacing-gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: var(--container-site);
+  margin-inline: auto;
 }
-.stock-row::before {
+.bay {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+}
+.bay::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: -1px;
-  bottom: -1px;
-  left: calc(50% - 50vw);
-  right: calc(50% - 50vw);
+  inset: 0;
   background: var(--c-slate);
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 200ms var(--ease-out);
+  transition: clip-path 220ms var(--ease-out);
 }
-.stock-row::after {
+.bay-data {
+  grid-row: 2 / span 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  padding: 1.125rem 0.75rem 2.25rem var(--bay-pad);
+}
+/* The line between two bays belongs to the data only, the photos stay seamless. */
+.bay:not(:nth-child(2n + 1)) .bay-data {
+  box-shadow: inset 1px 0 0 var(--tone-line);
+}
+.bay-price {
+  font-size: clamp(1rem, 5vw, 1.375rem);
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+}
+/* No top and left: the square stays where the name starts, moved into the margin. */
+.bay-link::before {
   content: "";
   position: absolute;
-  top: calc(50% - 0.375rem);
-  left: -2rem;
+  margin-top: 0.375rem;
+  margin-left: max(-1.625rem, 0.25rem - var(--bay-pad));
   width: 0.75rem;
   height: 0.75rem;
   background: var(--c-brand);
   transform: scale(0);
   transition: transform 200ms var(--ease-out);
 }
-.stock-link::after {
+.bay-link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.stock-link:focus-visible {
+@media (min-width: 37.5rem) {
+  .bay-data {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+  }
+  .bay-price {
+    font-size: 1.75rem;
+  }
+}
+@media (min-width: 56.25rem) {
+  .bays {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .bay-data {
+    padding-right: 1rem;
+  }
+  .bay-price {
+    font-size: clamp(1.1875rem, 1.95vw, 2rem);
+  }
+  .bay:not(:nth-child(4n + 1)) .bay-data {
+    box-shadow: inset 1px 0 0 var(--tone-line);
+  }
+}
+.bay-link:focus-visible {
   outline: none;
 }
-.stock-link:focus-visible::after {
-  outline: 2px solid var(--tone-fg);
-  outline-offset: -4px;
-}
-.stock-row:has(.stock-link:focus-visible) {
+.bay:has(.bay-link:focus-visible) {
   --tone-fg: var(--c-on-slate);
   --tone-muted: var(--c-on-slate-muted);
+  outline: 3px solid var(--c-slate);
+  outline-offset: 0;
+  z-index: 1;
   color: var(--tone-fg);
 }
-.stock-row:has(.stock-link:focus-visible)::before {
+.bay:has(.bay-link:focus-visible)::before {
   clip-path: inset(0);
 }
+.bay:has(.bay-link:focus-visible) .bay-link::before {
+  transform: none;
+}
 @media (hover: hover) {
-  .stock-row:hover {
+  .bay:hover {
     --tone-fg: var(--c-on-slate);
     --tone-muted: var(--c-on-slate-muted);
     color: var(--tone-fg);
   }
-  .stock-row:hover::before {
+  .bay:hover::before {
     clip-path: inset(0);
   }
-  .stock-row:hover::after {
+  .bay:hover .bay-link::before {
     transform: none;
   }
 }
 
+/* Brand names above the series: the red square pushes in from the left. */
 .brand-link {
   position: relative;
 }
@@ -840,12 +904,39 @@ html:not([data-review]) [data-todo] {
 .brand-label {
   transition: transform 200ms var(--ease-out);
 }
+/* One line of names on desktop: underlined, so they read as links. On phones they are rows with lines. */
+@media (min-width: 70rem) {
+  .brand-label {
+    text-decoration: underline 1px var(--tone-line-strong);
+    text-underline-offset: 0.32em;
+  }
+}
 @media (hover: hover) {
   .brand-link:hover::before {
     transform: none;
   }
   .brand-link:hover .brand-label {
-    transform: translateX(1.375rem);
+    transform: translateX(1.25rem);
+  }
+}
+
+/* /fahrzeuge/: the search fills 1008px at most, from 1400px on the contact column stands next to it and follows. */
+.search-aside {
+  display: none;
+}
+@media (min-width: 87.5rem) {
+  .search-layout {
+    display: grid;
+    grid-template-columns: 63rem minmax(0, 20rem);
+    justify-content: space-between;
+    column-gap: 3rem;
+  }
+  .search-aside {
+    display: block;
+    position: sticky;
+    top: calc(var(--spacing-header) + 0.5rem);
+    align-self: start;
+    padding-top: 1.625rem; /* first line level with the headline of the search */
   }
 }
 
