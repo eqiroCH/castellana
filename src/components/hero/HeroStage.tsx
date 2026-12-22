@@ -88,7 +88,7 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
 
   return (
     <>
-      <div className="stage w-full aspect-[1170/1620] md:aspect-[16/9] md:max-h-[calc(100svh-3.5rem)] md:min-h-80 lg:max-h-none lg:aspect-auto lg:h-[min(100svh,56vw)] lg:min-h-[35rem]">
+      <div className="stage w-full aspect-[1170/1620] md:aspect-[16/9] md:max-h-[calc(100svh-3.5rem)] md:min-h-80 lg:max-h-none lg:aspect-auto lg:h-[min(100svh,56vw)] xl:[@media(min-aspect-ratio:5/3)]:h-svh lg:min-h-[35rem]">
         <video id="hero-film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: filmScript }} />
         <div className="stage-layer stage-still">
@@ -104,7 +104,7 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
       </div>
       {copy}
       <div className="hero-floor inset-x-0 bottom-0">
-        <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pb-10 md:pt-8 lg:flex-row lg:items-center lg:justify-between lg:pt-0 lg:pb-9">
+        <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pb-10 md:pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-0 lg:pb-9">
           <PaintPicker value={paint} onChange={choose} onIntent={warm} className="hero-paints max-md:-mt-8 max-md:justify-between lg:order-2" />
           <div className="lg:hidden">{lead}</div>
           {actions}

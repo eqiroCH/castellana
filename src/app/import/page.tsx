@@ -36,7 +36,7 @@ export default function ImportPage() {
           sizes="100vw"
           priority
           pictureClassName="ceiling"
-          className="aspect-[5/2] w-full object-cover object-bottom lg:aspect-auto lg:h-[min(56svh,40vw)]"
+          className="aspect-[5/2] w-full object-cover object-bottom lg:aspect-auto lg:h-[min(max(56svh,31vw),40vw,70svh)]"
         />
         <Container className="grid gap-x-6 gap-y-7 pt-4 pb-16 lg:grid-cols-12 lg:items-end lg:pb-24">
           <h1 id="page-title" className="display text-d1 lg:col-span-7">

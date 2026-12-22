@@ -19,3 +19,6 @@ Das Auto darin ist abgeleitet aus:
 ## Schrift
 Castellana Sans (`src/fonts/castellana-sans.woff2`) ist ein Schnitt der [Mona Sans](https://github.com/github/mona-sans)
 von GitHub, [SIL Open Font License 1.1](https://openfontlicense.org), Lizenztext in `src/fonts/OFL.txt`, gebaut mit `scripts/build-font.py`.
+
+Schild und Autoschriftzug in den 3D-Bildern: [Archivo](https://github.com/Omnibus-Type/Archivo) SemiBold Italic von Omnibus-Type,
+SIL Open Font License 1.1, Lizenztext in `scripts/showroom-3d/sign-OFL.txt`. Auf der Website selbst wird sie nicht geladen.

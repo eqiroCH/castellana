@@ -35,6 +35,11 @@ Einfahrt nochmal zeigen: `/?intro=1`. Offene Stellen auf der Seite einblenden: `
 | 5 | Statische Karte oder Foto der Einfahrt. | `/kontakt/` |
 | 6 | Partnerlogos als Vektordatei, falls sie wieder gezeigt werden sollen. Jetzt stehen die Namen als Text. | `/partner/` |
 
+## Geprüft und nicht geprüft
+- Geprüft in Chromium auf allen Seiten, 13 Breiten von 320 bis 2560 px: Kontrast, Klickflächen, Tastatur, Überlauf, reduzierte Bewegung, ohne JavaScript, Einfahrt mit schnellem, langsamem und fehlendem Film.
+- **Nicht geprüft: Safari** auf iPhone, iPad und Mac. Vor dem Livegang dort einmal durchklicken, vor allem Einfahrt, Farbwahl und die Lampen beim Import.
+- Nicht geprüft, weil der Host hier gesperrt war: die AutoScout24-Suche und die YouTube-Filme.
+
 ## Weggelassen, weil nicht belegt
 - «rund 200 Fahrzeuge», «seit über 30 Jahren», «höherer Preis», «Risiken: keine für Sie», «15 Minuten von Zürich».
 - Zitat «nicht ein Kunde, sondern ein Freund» und alle Platzhalter-Rezensionen.

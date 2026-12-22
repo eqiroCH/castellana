@@ -396,11 +396,20 @@ html[data-day] body:has([data-hero-surface="dark"]:not([data-hero-switch])) .sit
 }
 
 /* Active item: the red square of the logo. Hover: a line that wipes in from the left. */
+.nav-item {
+  --pad: 0.625rem;
+  padding-inline: var(--pad);
+}
+@media (min-width: 76rem) {
+  .nav-item {
+    --pad: 0.875rem;
+  }
+}
 .nav-item::after {
   content: "";
   position: absolute;
-  left: 0.875rem;
-  right: 0.875rem;
+  left: var(--pad);
+  right: var(--pad);
   bottom: 0.5rem;
   height: 1px;
   background: currentColor;
@@ -412,7 +421,7 @@ html[data-day] body:has([data-hero-surface="dark"]:not([data-hero-switch])) .sit
 }
 .nav-item[aria-current="page"]::after {
   right: auto;
-  bottom: 0.375rem;
+  bottom: 0.125rem;
   width: 0.5rem;
   height: 0.5rem;
   background: var(--c-brand);

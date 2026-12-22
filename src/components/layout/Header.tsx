@@ -74,21 +74,21 @@ export function Header() {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.href}>
-                  <Link href={item.href} aria-current={active ? "page" : undefined} className="nav-item relative inline-flex min-h-11 items-center px-3.5 text-small font-[520]">
+                  <Link href={item.href} aria-current={active ? "page" : undefined} className="nav-item relative inline-flex min-h-11 items-center text-small font-[520]">
                     {item.label}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <a href={site.phone.href} className="link ml-3.5 inline-flex min-h-11 items-center px-2 text-small font-[520] decoration-transparent">
+          <a href={site.phone.href} className="link ml-2 inline-flex min-h-11 items-center px-2 text-small xl:ml-3.5 font-[520] decoration-transparent">
             <span className="sr-only">Anrufen: </span>
             {site.phone.display}
           </a>
           <Link
             href={vehicles.href}
             aria-current={vehiclesActive ? "page" : undefined}
-            className={cn("nav-stock ml-6 inline-flex h-full items-center gap-3 px-6 text-[1.0625rem] font-[600]", vehiclesActive && "nav-stock-active")}
+            className={cn("nav-stock ml-4 inline-flex h-full items-center gap-3 px-6 text-[1.0625rem] font-[600] xl:ml-6", vehiclesActive && "nav-stock-active")}
           >
             {vehicles.label}
             <span className="font-[420]">{total}</span>
