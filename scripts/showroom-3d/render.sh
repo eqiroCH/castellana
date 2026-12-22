@@ -26,7 +26,8 @@ $PY export_scenes.py masters stand import cover-desk cover-mob wheel
 # film
 for v in desk mob; do
   $PY cut.py $v film_$v film_${v}_png
-  ffmpeg -y -loglevel error -framerate 30 -i film_${v}_png/%03d.png -an -c:v libx264 -preset veryslow -crf 21 -pix_fmt yuv420p \
-    -vf "scale=out_color_matrix=bt709:out_range=tv" -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv \
-    -movflags +faststart ../../public/media/drive-in-$v.mp4
+  # level 4.0 and 4 reference frames: plays on old machines too; aq-mode 3 keeps the dark wall free of banding
+  ffmpeg -y -loglevel error -framerate 30 -i film_${v}_png/%03d.png -an -c:v libx264 -preset veryslow -crf 19 -refs 4 -level:v 4.0 -x264-params aq-mode=3 \
+    -pix_fmt yuv420p -vf "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp" \
+    -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -color_range tv -movflags +faststart ../../public/media/drive-in-$v.mp4
 done

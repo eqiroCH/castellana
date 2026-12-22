@@ -542,11 +542,28 @@ html[data-intro="running"] .stage video,
 html[data-intro="done"] .stage video {
   opacity: 1;
 }
+/* The headlights sweep across the wall behind the small line: it comes in when they have passed. */
+html[data-intro="play"] .hero-lead,
+html[data-intro="running"] .hero-lead {
+  opacity: 0;
+}
+html[data-intro="play"] .hero-lead {
+  animation: show 0s linear 2.4s forwards;
+}
+/* Own keyframe name: with a shared one the browser would count the delay from the page load, not from the film. */
+html[data-intro="running"] .hero-lead {
+  animation: show-lead 240ms var(--ease-out) 900ms forwards;
+}
 /* Safety net if the film script never runs. */
 html[data-intro="play"] .stage-still {
   animation: show 0s linear 2.4s forwards;
 }
 @keyframes show {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes show-lead {
   to {
     opacity: 1;
   }

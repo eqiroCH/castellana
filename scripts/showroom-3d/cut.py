@@ -4,7 +4,8 @@ from grade import *
 from drive import FPS, FRAMES
 from faders import NIGHT, CUE
 
-REST = 67      # from here on the body moves less than a pixel: these frames come from the still, so film and picture match
+REST = 67      # from here on the body moves about a pixel: these frames come from the still, so film and picture match
+SETTLE = {64: .25, 65: .5, 66: .75}      # share of the still in the frames before, so neither the nose nor the sharpness jumps
 
 
 def ramp(t, a, b, lo=0.0, hi=1.0):
@@ -37,9 +38,10 @@ if __name__ == "__main__":
     for f in range(0, FRAMES, step):
         p = os.path.join(src, f"{min(f, REST - 1):03d}.npz"); dst = os.path.abspath(os.path.join(out, f"{f:03d}.png"))
         if not os.path.exists(p) or os.path.exists(dst): continue
-        if f < REST: L = load(p)
-        else: L = rest = rest or still_layers(view, *load(p)["_alb"].shape[1::-1])
-        lin = boost_square(np.maximum(finish(L, cues(f / FPS if f < FRAMES - 1 else 9)), 0), view, (2.9, 2.6, 2.6)); t = None
+        cue = cues(f / FPS if f < FRAMES - 1 else 9); share = 1.0 if f >= REST else SETTLE.get(f, 0.0); lin = 0
+        if share < 1: lin = (1 - share) * np.maximum(finish(load(p), cue), 0)
+        if share > 0: rest = rest or still_layers(view, *load(p)["_alb"].shape[1::-1]); lin = lin + share * np.maximum(finish(rest, cue), 0)
+        lin = boost_square(lin, view, (2.9, 2.6, 2.6)); t = None
         if view == "mob": lin, t = falloff(lin)
         finish_png(lin, dst, seed=f, t=t, grain=.35)
     print("CUT", view, len([n for n in os.listdir(out) if n.endswith(".png")]), "of", FRAMES, flush=True)
