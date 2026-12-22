@@ -388,8 +388,8 @@
   transform: translate3d(0, -100%, 0);
 }
 /* Page starts on a dark picture: white header until it scrolls. */
-html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]),
-html[data-hero="a"] body:has([data-hero-surface="dark"]:not([data-hero-switch])) .site-header:not([data-scrolled="true"]) {
+html:not([data-day]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]),
+html[data-day] body:has([data-hero-surface="dark"]:not([data-hero-switch])) .site-header:not([data-scrolled="true"]) {
   --tone-fg: var(--c-on-slate);
   --tone-muted: var(--c-on-slate);
   --tone-line: var(--c-slate-line);
@@ -445,10 +445,10 @@ html[data-hero="a"] body:has([data-hero-surface="dark"]:not([data-hero-switch]))
   clip-path: inset(0);
 }
 /* On a dark first screen the block is the light one. */
-html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock:not(:hover, .nav-stock-active) {
+html:not([data-day]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock:not(:hover, .nav-stock-active) {
   color: var(--c-slate);
 }
-html:not([data-hero="a"]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock::before {
+html:not([data-day]) body:has([data-hero-surface="dark"]) .site-header:not([data-scrolled="true"]) .nav-stock::before {
   background: var(--c-wall);
 }
 
@@ -532,6 +532,9 @@ html[data-intro="running"] .stage-still {
 html[data-intro="done"] .stage-still {
   transition-duration: 260ms;
 }
+html[data-intro="done"][data-hero="a"] .stage-still {
+  transition-duration: 800ms;
+}
 .stage video {
   opacity: 0;
 }
@@ -558,13 +561,13 @@ html:not([data-js]) .hero-paints {
   font-size: clamp(1.125rem, 1.5vw, 1.5rem);
 }
 /* By day the wall is light: ink on it. The floor stays dark, so the controls keep the light text. */
-html[data-hero="a"] .hero-copy {
+html[data-day] .hero-copy {
   --tone-fg: var(--c-fg);
   --tone-muted: var(--c-fg);
 }
 /* Daylight from the window front on the left: keeps the small text on the wall above 4.5:1, joints included. */
 @media (min-width: 70rem) {
-  html[data-hero="a"] .stage::after {
+  html[data-day] .stage::after {
     content: "";
     position: absolute;
     inset: 0 58% 26% 0;

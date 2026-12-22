@@ -50,11 +50,11 @@ export default function KommissionPage() {
           <h2 id="vergleich-title" className="display max-w-[16em] text-d2">
             Privat verkaufen oder über uns?
           </h2>
-          <table className="mt-10 w-full border-collapse text-left max-[22.5rem]:text-small lg:mt-14">
+          <table className="mt-10 w-full border-collapse text-left max-sm:text-[1rem] max-[22.5rem]:text-small lg:mt-14">
             <thead>
               <tr className="align-bottom">
-                <td className="w-[40%] border-b border-fg lg:w-[44%]" />
-                <th scope="col" className="w-[28%] border-b border-fg px-2 pb-4 max-[22.5rem]:px-1 font-[420] sm:px-6">
+                <td className="w-[43%] border-b border-fg sm:w-[40%] lg:w-[44%]" />
+                <th scope="col" className="w-[26%] border-b border-fg px-2 pb-4 max-[22.5rem]:px-1 font-[420] sm:w-[28%] sm:px-6">
                   Privat
                 </th>
                 <th scope="col" className="border-b border-slate-line bg-slate px-3 pt-5 pb-4 max-[22.5rem]:px-2 font-[560] text-on-slate sm:px-6">
