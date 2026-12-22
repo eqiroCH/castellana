@@ -39,7 +39,7 @@ export default function PartnerPage() {
           sizes="(min-width: 1120px) 50vw, 100vw"
           priority
           pictureClassName="block max-lg:order-first"
-          className="size-full object-cover object-[74%_50%] max-lg:aspect-square"
+          className="size-full object-cover object-[74%_50%] max-lg:aspect-square sm:max-lg:aspect-[16/9]"
         />
       </section>
 

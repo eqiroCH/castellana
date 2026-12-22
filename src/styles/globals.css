@@ -151,7 +151,9 @@
     text-wrap: balance;
   }
 
+  /* 36em is about 74 characters of this typeface. */
   p {
+    max-width: 36em;
     text-wrap: pretty;
   }
 
@@ -579,6 +581,13 @@ dialog.menu-dialog::backdrop {
   }
   .hero-floor > * {
     padding-top: 1rem;
+  }
+  /* By day the ink needs the light wall behind it: the headline ends above the dark floor. */
+  html[data-hero="a"] .stage-copy {
+    padding-top: calc(var(--spacing-header) - 0.75rem);
+  }
+  html[data-hero="a"] .stage-title {
+    font-size: 3.3vw;
   }
 }
 @media (min-width: 70rem) {

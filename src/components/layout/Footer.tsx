@@ -23,20 +23,23 @@ export function Footer() {
         <Render
           name="cover-desk"
           mobile="cover-mob"
+          mobileMedia="(max-width: 1119px)"
           alt="3D-Visualisierung: ein Sportwagen unter einem Abdecktuch im dunklen Showroom"
           sizes="100vw"
-          className="aspect-[1170/900] w-full object-cover md:aspect-[2400/1000] md:min-h-[34rem] md:object-left"
+          className="aspect-[1170/900] w-full object-cover object-bottom sm:aspect-[2/1] lg:aspect-[2400/1000] lg:object-left"
         />
-        <Container className="md:absolute md:inset-0 md:grid md:grid-cols-12 md:items-center md:gap-x-6">
-          <div className="max-md:-mt-2 md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
-            <h3 className="display text-d3">Was neu eintrifft, erfahren Sie zuerst.</h3>
-            <p className="mt-4 mb-7 max-w-[32em] text-fg">Wir schreiben Ihnen, sobald ein neues Fahrzeug im Showroom steht.</p>
+        <Container className="lg:absolute lg:inset-0 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6">
+          <div className="max-lg:-mt-2 md:max-lg:grid md:max-lg:grid-cols-[5fr_7fr] md:max-lg:gap-x-6 lg:col-span-5 lg:col-start-8">
+            <div className="mb-7">
+              <h3 className="display text-d3">Was neu eintrifft, erfahren Sie zuerst.</h3>
+              <p className="mt-4 max-w-[32em] text-fg">Wir schreiben Ihnen, sobald ein neues Fahrzeug im Showroom steht.</p>
+            </div>
             <NewsletterForm />
           </div>
         </Container>
       </div>
 
-      <Container className="mt-14 grid gap-x-6 gap-y-10 border-line pb-12 md:mt-0 md:grid-cols-12 md:pt-16 lg:pb-16">
+      <Container className="mt-14 grid gap-x-6 gap-y-10 pb-12 md:mt-16 md:grid-cols-12 lg:mt-0 lg:pt-16 lg:pb-16">
         <div className="md:col-span-5">
           <Link href="/" className="-m-2 inline-flex min-h-11 items-center p-2" aria-label="Castellana Automobile AG, zur Startseite">
             <Logo className="h-5 w-auto" />

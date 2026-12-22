@@ -84,7 +84,7 @@ export default function KommissionPage() {
           alt="3D-Visualisierung: Ständer mit einem unausgefüllten Datenblatt für «Ihr Auto», dahinter der leere Platz im Showroom"
           sizes="(min-width: 1120px) 50vw, 100vw"
           pictureClassName="block"
-          className="w-full object-cover max-lg:aspect-[4/5] lg:sticky lg:top-0 lg:h-svh"
+          className="w-full object-cover max-lg:aspect-[4/5] sm:max-lg:aspect-[16/9] lg:sticky lg:top-0 lg:h-svh"
         />
         <div className="px-gutter py-section lg:pl-16 xl:pl-24 2xl:pr-[max(var(--spacing-gutter),calc((100vw-100rem)/2+var(--spacing-gutter)))]">
           <h2 id="ablauf-title" className="display text-d2">
