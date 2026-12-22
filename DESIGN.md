@@ -77,7 +77,7 @@ Unterseiten: jede hat eine eigene Eröffnung (Fahrzeuge: Zahl und Suche, Import:
 Das Auto fährt in den echten Showroom ein, das Licht folgt. Quelle: Kundenwunsch, Fotos `assets/photos/showroom`. Echo: die Lampen in der Import-Sektion.
 
 ## Hero A und B
-**B, Nacht (Standard):** dunkler Raum, das Schild leuchtet, Auto rechts mit Spiegelung im Boden. **A, Tag:** derselbe Raum bei Tageslicht, dunkler Text auf weisser Wand. Umschalten mit `?hero=a` und `?hero=b`, Einfahrt nochmal mit `?intro=1`, ohne mit `?intro=0`.
+**B, Nacht (Standard):** dunkler Raum, das Schild leuchtet, Auto rechts mit Spiegelung im Boden. **A, Tag:** derselbe Raum bei Tageslicht, dunkler Text auf weisser Wand. Umschalten mit `?hero=a` und `?hero=b`, Einfahrt nochmal mit `?intro=1`, ohne mit `?intro=0`. Der Hero füllt das Fenster, solange es breiter ist als 5:3, sonst ist er 56vw hoch: So bleibt nie ein schmaler Rest der nächsten Sektion stehen. Hochkant gibt es das hohe Bild, quer gehaltene Handys bekommen das breite, damit das Auto immer im ersten Fenster steht (`src/lib/views.ts`).
 
 ## 5 NEVER-Regeln
 1. Nie ein Auto zeigen, das man für ein Inserat halten könnte, ausser es ist genau dieses Inserat. Kein Stockfoto.

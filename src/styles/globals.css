@@ -171,6 +171,19 @@
   }
 }
 
+/* The showroom stage has a tall picture (phones held upright) and a wide one (everything else, phones held sideways
+   included). Same queries in src/lib/views.ts for <picture> and the film. */
+@custom-variant tall {
+  @media (max-width: 559px), (max-width: 767px) and (orientation: portrait) {
+    @slot;
+  }
+}
+@custom-variant wide {
+  @media (min-width: 768px), (min-width: 560px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 @layer components {
   /* Display cut: extended like the letters of the sign on the façade. */
   .display {
@@ -505,6 +518,15 @@ dialog.menu-dialog::backdrop {
     padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 }
+/* Phone held sideways: height is scarce. */
+@media (max-width: 69.99rem) and (max-height: 30rem) and (orientation: landscape) {
+  body {
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+  }
+  .action-bar > a {
+    min-height: 3rem;
+  }
+}
 
 /* ==========================================================================
    Hero (src/components/hero): the showroom at night (b) or by day (a)
@@ -513,7 +535,68 @@ dialog.menu-dialog::backdrop {
 .stage {
   position: relative;
   overflow: hidden;
+  aspect-ratio: 1170 / 1620;
   background: #0e1011;
+}
+.stage-copy {
+  padding-top: calc(var(--spacing-header) + 0.25rem);
+}
+.stage-title {
+  font-size: 8.3vw;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 22rem) {
+  .stage-copy {
+    padding-top: calc(var(--spacing-header) - 0.5rem);
+  }
+}
+@media (min-width: 768px), (min-width: 560px) and (orientation: landscape) {
+  .stage {
+    aspect-ratio: 16 / 9;
+    min-height: 20rem;
+    max-height: calc(100svh - 3.5rem);
+  }
+  .stage-copy {
+    padding-top: calc(var(--spacing-header) + 1.5rem);
+  }
+  .stage-title {
+    font-size: var(--text-hero);
+    line-height: 1.04;
+  }
+}
+/* Phone held sideways: car and headline fill the window. The crop starts below the sign, so it does not collide with
+   the menu, and the action bar gets lower. */
+@media (min-width: 560px) and (max-width: 69.99rem) and (max-height: 30rem) and (orientation: landscape) {
+  .stage {
+    --stage-y: 100%;
+    aspect-ratio: auto;
+    height: min(36.5vw, calc(100svh - 3rem));
+    min-height: 0;
+  }
+  .stage-copy {
+    padding-top: calc(var(--spacing-header) + 0.25rem);
+  }
+  .hero-floor > * {
+    padding-top: 1rem;
+  }
+}
+@media (min-width: 70rem) {
+  .stage {
+    aspect-ratio: auto;
+    height: min(100svh, 56vw);
+    min-height: 35rem;
+    max-height: none;
+  }
+  .stage-copy {
+    padding-top: calc(var(--spacing-header) + clamp(1.5rem, 8vh, 5.5rem));
+  }
+}
+/* From 5:3 on the stage fills the window, so no thin strip of the next section stands below it. */
+@media (min-width: 80rem) and (min-aspect-ratio: 5/3) {
+  .stage {
+    height: 100svh;
+  }
 }
 .stage-layer,
 .stage-layer img,
@@ -526,7 +609,7 @@ dialog.menu-dialog::backdrop {
 .stage-layer img,
 .stage video {
   object-fit: cover;
-  object-position: var(--stage-x, 100%) 50%;
+  object-position: var(--stage-x, 100%) var(--stage-y, 50%);
 }
 .stage-layer {
   transition: opacity 400ms var(--ease-out);
@@ -922,10 +1005,10 @@ html[data-live] .import-scene[data-step="5"] .import-step:nth-child(6) .import-m
     background: var(--c-slate);
   }
   html[data-live] .lamps {
-    --h: clamp(17rem, 46svh, 30rem);
+    --h: max(clamp(17rem, 46svh, 30rem), 40vw); /* 2.5 : 1, so never narrower than the window */
     height: var(--h);
     width: calc(var(--h) * 2.5);
-    transform: translate3d(calc(var(--pan, 0) * (100vw - 100%)), 0, 0);
+    transform: translate3d(calc(var(--pan, 0) * (var(--view, 100vw) - 100%)), 0, 0);
   }
   html[data-live] .import-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -934,5 +1017,25 @@ html[data-live] .import-scene[data-step="5"] .import-step:nth-child(6) .import-m
   }
   html[data-live] .import-step {
     min-height: 30svh;
+  }
+}
+/* Phone held sideways: the car on the left, the steps pass by on the right. */
+@media (max-width: 69.99rem) and (max-height: 30rem) and (orientation: landscape) {
+  html[data-live] .import-pin {
+    display: grid;
+    grid-template-columns: 58vw minmax(0, 1fr);
+  }
+  html[data-live] .import-picture {
+    --view: 58vw;
+    align-self: start;
+  }
+  html[data-live] .lamps {
+    --h: calc(100svh - 3rem);
+  }
+  html[data-live] .import-steps {
+    padding: 4.5rem var(--spacing-gutter) 0 1.5rem;
+  }
+  html[data-live] .import-step {
+    min-height: 62svh;
   }
 }

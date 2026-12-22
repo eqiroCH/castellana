@@ -33,14 +33,16 @@ export function ImportScene() {
       const vh = window.innerHeight;
       if (rect.top > vh * 1.5 || rect.bottom < -vh * 0.5) return;
       let p: number;
+      // The first lamp is already on when the car comes into view.
+      const start = rect.top > vh * 0.8 ? -1 : 0;
       if (wide.matches) {
-        // The first lamp is already on when the car comes into view, the last one a little before the scene lets go.
+        // The last one switches on a little before the scene lets go.
         p = -rect.top / Math.max(1, rect.height - vh);
-        set(rect.top > vh * 0.8 ? -1 : Math.min(last, Math.max(0, Math.floor(p * (last + 1.35)))));
+        set(Math.min(last, Math.max(start, Math.floor(p * (last + 1.35)))));
       } else {
         const items = list.current?.children;
         if (!items) return;
-        let current = -1;
+        let current = start;
         for (let i = 0; i < items.length; i++) if (items[i].getBoundingClientRect().top < vh * 0.72) current = i;
         set(current);
         const first = items[0].getBoundingClientRect().top;
@@ -58,7 +60,7 @@ export function ImportScene() {
           <div className="lamps">
             {stages.map((name) => (
               <div key={name} className="lamp">
-                <Render name={name} alt="" sizes="(min-width: 1120px) 100vw, 250vw" />
+                <Render name={name} alt="" sizes="(min-width: 1120px) 100vw, max(100vw, 115vh)" />
               </div>
             ))}
           </div>

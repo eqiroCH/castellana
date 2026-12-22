@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { renders, type RenderName } from "@/content/renders";
 import { Render, renderSet } from "@/components/ui/Render";
+import { TALL, WIDE, WIDE_SIZES } from "@/lib/views";
 import { filmScript } from "./gate";
 import { PaintPicker } from "./PaintPicker";
 import { DEFAULT_PAINT, paintName, paints, type PaintId } from "./paints";
@@ -32,7 +33,7 @@ function Picture({ paint, light, priority, onLoad }: { paint: PaintId; light: Li
   }, [onLoad]);
   return (
     <div ref={ref} className="absolute inset-0">
-      <Render name={pictureName("desk", paint, light)} mobile={pictureName("mob", paint, light)} alt="" sizes="(min-width: 768px) max(100vw, 200vh), 100vw" priority={priority} />
+      <Render name={pictureName("desk", paint, light)} mobile={pictureName("mob", paint, light)} mobileMedia={TALL} alt="" sizes={WIDE_SIZES} priority={priority} />
     </div>
   );
 }
@@ -77,18 +78,18 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
   const warm = () => {
     if (warmed.current) return;
     warmed.current = true;
-    const view = window.matchMedia("(min-width: 768px)").matches ? "desk" : "mob";
+    const view = window.matchMedia(WIDE).matches ? "desk" : "mob";
     for (const p of paints) {
       if (p.id === paint || !available(p.id, light)) continue;
       const img = new Image();
-      img.sizes = "(min-width: 768px) max(100vw, 200vh), 100vw";
+      img.sizes = view === "desk" ? WIDE_SIZES : "100vw";
       img.srcset = renderSet(pictureName(view, p.id, light), "avif");
     }
   };
 
   return (
     <>
-      <div className="stage w-full aspect-[1170/1620] md:aspect-[16/9] md:max-h-[calc(100svh-3.5rem)] md:min-h-80 lg:max-h-none lg:aspect-auto lg:h-[min(100svh,56vw)] xl:[@media(min-aspect-ratio:5/3)]:h-svh lg:min-h-[35rem]">
+      <div className="stage">
         <video id="hero-film" muted playsInline preload="none" aria-hidden="true" tabIndex={-1} suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: filmScript }} />
         <div className="stage-layer stage-still">
@@ -104,8 +105,8 @@ export function HeroStage({ copy, actions, lead }: { copy: ReactNode; actions: R
       </div>
       {copy}
       <div className="hero-floor inset-x-0 bottom-0">
-        <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pb-10 md:pt-8 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-0 lg:pb-9">
-          <PaintPicker value={paint} onChange={choose} onIntent={warm} className="hero-paints max-md:-mt-8 max-md:justify-between lg:order-2" />
+        <div className="mx-auto flex w-full max-w-site flex-col gap-6 px-gutter pt-8 pb-10 tall:pt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:pt-0 lg:pb-9">
+          <PaintPicker value={paint} onChange={choose} onIntent={warm} className="hero-paints tall:-mt-8 tall:justify-between lg:order-2" />
           <div className="lg:hidden">{lead}</div>
           {actions}
         </div>

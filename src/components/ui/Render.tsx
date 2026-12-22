@@ -8,9 +8,9 @@ export const renderSet = (name: RenderName, ext: "avif" | "webp") =>
 
 type RenderProps = {
   name: RenderName;
-  /** Portrait or tighter picture for screens below `mobileMax`. */
+  /** Portrait or tighter picture, used where `mobileMedia` matches. */
   mobile?: RenderName;
-  mobileMax?: number;
+  mobileMedia?: string;
   alt: string;
   sizes: string;
   mobileSizes?: string;
@@ -21,13 +21,12 @@ type RenderProps = {
 };
 
 /** Picture from the 3D showroom (AVIF with WebP fallback, art-directed for phones). */
-export function Render({ name, mobile, mobileMax = 767, alt, sizes, mobileSizes = "100vw", priority = false, className, pictureClassName, style }: RenderProps) {
+export function Render({ name, mobile, mobileMedia = "(max-width: 767px)", alt, sizes, mobileSizes = "100vw", priority = false, className, pictureClassName, style }: RenderProps) {
   const r = renders[name];
-  const media = `(max-width: ${mobileMax}px)`;
   return (
     <picture className={pictureClassName}>
-      {mobile && <source media={media} type="image/avif" srcSet={renderSet(mobile, "avif")} sizes={mobileSizes} />}
-      {mobile && <source media={media} type="image/webp" srcSet={renderSet(mobile, "webp")} sizes={mobileSizes} />}
+      {mobile && <source media={mobileMedia} type="image/avif" srcSet={renderSet(mobile, "avif")} sizes={mobileSizes} />}
+      {mobile && <source media={mobileMedia} type="image/webp" srcSet={renderSet(mobile, "webp")} sizes={mobileSizes} />}
       <source type="image/avif" srcSet={renderSet(name, "avif")} sizes={sizes} />
       <img
         src={`${dir}/${name}-${r.widths[Math.min(1, r.widths.length - 1)]}.webp`}

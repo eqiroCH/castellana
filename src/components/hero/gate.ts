@@ -1,3 +1,5 @@
+import { WIDE } from "@/lib/views";
+
 /**
  * Inline <head> script, runs before first paint on every page load. Sets attributes on <html>:
  *
@@ -34,5 +36,5 @@ setTimeout(function(){v.removeAttribute("src");v.load()},1000)}
 t=setTimeout(done,1600);
 v.addEventListener("playing",function(){if(over)return;clearTimeout(t);d.dataset.intro="running";t=setTimeout(done,3000)},{once:true});
 v.addEventListener("ended",done);v.addEventListener("error",done);
-v.muted=true;v.src="/media/drive-in-"+(matchMedia("(min-width: 768px)").matches?"desk":"mob")+".mp4";
+v.muted=true;v.src="/media/drive-in-"+(matchMedia("${WIDE}").matches?"desk":"mob")+".mp4";
 var p=v.play();if(p&&p.catch)p.catch(done);})();`;
