@@ -2,7 +2,7 @@
 
 import { useRef, type KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
-import { paintName, paints, type PaintId } from "./paints";
+import { paints, type PaintId } from "./paints";
 
 type PaintPickerProps = { value: PaintId; onChange: (id: PaintId) => void; onIntent: () => void; className?: string };
 
@@ -21,9 +21,15 @@ export function PaintPicker({ value, onChange, onIntent, className }: PaintPicke
   };
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-1", className)} onPointerEnter={onIntent} onFocus={onIntent}>
-      <p id="paint-label" className="text-small text-fg">
-        Lack: <span className="font-[560]">{paintName(value)}</span>
+    <div className={cn("flex items-center gap-x-5 gap-y-1", className)} onPointerEnter={onIntent} onFocus={onIntent}>
+      {/* All names share one cell, so the label is always as wide as the longest and no swatch moves under the finger. */}
+      <p id="paint-label" className="grid shrink-0 text-small whitespace-nowrap text-fg">
+        {paints.map((paint) => (
+          <span key={paint.id} className={cn("[grid-area:1/1]", paint.id !== value && "invisible")}>
+            <span className="lg:max-xl:sr-only">Lack: </span>
+            <span className="font-[560]">{paint.name}</span>
+          </span>
+        ))}
       </p>
       <div role="radiogroup" aria-labelledby="paint-label" className="-mx-1.5 flex">
         {paints.map((paint, index) => {

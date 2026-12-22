@@ -36,7 +36,8 @@ Einfahrt nochmal zeigen: `/?intro=1`. Offene Stellen auf der Seite einblenden: `
 | 6 | Partnerlogos als Vektordatei, falls sie wieder gezeigt werden sollen. Jetzt stehen die Namen als Text. | `/partner/` |
 
 ## Geprüft und nicht geprüft
-- Geprüft in Chromium auf allen Seiten, 13 Breiten von 320 bis 2560 px: Kontrast, Klickflächen, Tastatur, Überlauf, reduzierte Bewegung, ohne JavaScript, Einfahrt mit schnellem, langsamem und fehlendem Film.
+- Geprüft in Chromium: alle Seiten in 13 Breiten von 320 bis 2560 px auf Überlauf und in 7 Fenstern (Desktop, Tablet hoch und quer, Handy hoch und quer) auf Kontrast, Klickflächen und Zeilenlänge. Dazu Tastatur, reduzierte Bewegung und die Seite ohne JavaScript.
+- Einfahrt: eigener Film für Handy und Desktop, geprüft mit schnellem, langsamem und fehlendem Film.
 - **Nicht geprüft: Safari** auf iPhone, iPad und Mac. Vor dem Livegang dort einmal durchklicken, vor allem Einfahrt, Farbwahl und die Lampen beim Import.
 - Nicht geprüft, weil der Host hier gesperrt war: die AutoScout24-Suche und die YouTube-Filme.
 
