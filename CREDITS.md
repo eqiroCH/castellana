@@ -4,9 +4,16 @@
 Alle Fotos unter `assets/photos/`, `assets/partners/` und `public/images/team/` stammen von der Castellana Automobile AG
 (bisherige Website castellana.ch) bzw. von den jeweiligen Partnern. Es gibt keine Stockfotos.
 
+`assets/photos/bestand/`: acht Fotos aus den eigenen Inseraten von Castellana auf AutoScout24, Stand 23.12.2026.
+[PRÜFEN] Freigabe von Castellana für die Verwendung auf der Website.
+
+`public/images/autos/`: dieselben Fotos ohne Hintergrund, dazu der McLaren und das Team. Das Auto ist nur skaliert und
+leicht geschärft, Schatten und Spiegelung sind ergänzt. Das Teamfoto ist zusätzlich schwarzweiss. Freigestellt mit
+[BiRefNet](https://github.com/ZhengPeng7/BiRefNet) (MIT) und [PyMatting](https://github.com/pymatting/pymatting) (MIT), siehe `scripts/bestand/`.
+
 ## 3D-Visualisierungen
 Alle Bilder unter `public/images/studio/` und der Film unter `public/media/` sind gerendert, nicht fotografiert.
-Raum, Licht und Szenen: Eqiro, gebaut nach Fotos des Showrooms (`scripts/showroom-3d/`).
+Raum, Licht, Container und Szenen: Eqiro, der Raum gebaut nach Fotos des Showrooms (`scripts/showroom-3d/`).
 
 Das Auto darin ist abgeleitet aus:
 

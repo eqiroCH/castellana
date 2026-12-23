@@ -30,12 +30,6 @@ const cars = [
 export const images = [
   ...cars.map(([id, alt, crop]) => ({ slug: `auto-${id}`, alt, widths: [400, 600, 840], source: `assets/photos/bestand/${id}.jpg`, crop })),
   {
-    slug: "fassade-schild",
-    alt: "Beleuchtetes Castellana-Schild mit rotem Quadrat an der Fassade in Thalwil",
-    widths: [640, 1170],
-    source: "assets/photos/fassade-schild.jpg",
-  },
-  {
     slug: "showroom-nacht",
     alt: "Blick in den beleuchteten Castellana-Showroom bei Nacht",
     widths: [640, 1170],

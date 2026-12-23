@@ -8,7 +8,7 @@ export const dynamic = "force-static";
  * so search engines get a meaningful <lastmod>. (The live stock on /fahrzeuge/ comes from the
  * AutoScout24 widget and is not part of the HTML.)
  */
-const CONTENT_UPDATED = new Date("2026-12-22T00:00:00+01:00");
+const CONTENT_UPDATED = new Date("2026-12-23T00:00:00+01:00");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["/", ...navigation.map((n) => n.href), ...legalNavigation.map((n) => n.href)];

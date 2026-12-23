@@ -70,13 +70,6 @@ export const media = {
     color: "#080808",
     alt: "Mattschwarzer Lamborghini Urus Performante, schräg von vorn",
   },
-  "fassade-schild": {
-    width: 1170,
-    height: 441,
-    widths: [640, 1170],
-    color: "#a8a8a8",
-    alt: "Beleuchtetes Castellana-Schild mit rotem Quadrat an der Fassade in Thalwil",
-  },
   "showroom-nacht": {
     width: 1170,
     height: 441,

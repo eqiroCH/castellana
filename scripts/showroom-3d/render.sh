@@ -9,7 +9,13 @@ PAINTS=gruen,castellana-rot,schwarz,weiss,silbergrau,dunkelblau
 $PY still.py desk 2560 1280 36 stills $PAINTS,empty
 $PY still.py mob 1170 1620 36 stills $PAINTS,empty
 [ -f stand.npz ] || $PY stand.py 1440 1640 30 stand.npz
-[ -f imp.npz ] || $PY imp.py 2560 1024 30 imp.npz
+# empty bay for the listing photos
+[ -f stage.npz ] || $PY stage.py 3600 1350 72 stage.npz
+# container wall: painted figures first, then the wall, the open box alone and the closed ends as tiles
+[ -f yard/5.png ] || node yard/stencil.mjs
+[ -f yard_wall.npz ] || $PY yard.py wall 3600 1800 32 yard_wall.npz
+[ -f yard_box.npz ] || $PY yard.py box 1200 1448 48 yard_box.npz
+for p in a b c w; do [ -f yard_skin_$p.npz ] || $PY yard.py skin-$p 1170 1243 24 yard_skin_$p.npz; done
 [ -f cloth.npz ] || $PY cloth.py 60
 [ -f cover_desk.npz ] || $PY cover.py desk 2400 1000 30 cover_desk.npz
 [ -f cover_mob.npz ] || $PY cover.py mob 1170 900 30 cover_mob.npz
@@ -21,7 +27,7 @@ $PY film.py mob 702 972 11 film_mob 0 66
 # mix, grade, PNG
 $PY export_still.py desk $PAINTS,empty masters
 $PY export_still.py mob $PAINTS,empty masters
-$PY export_scenes.py masters stand import cover-desk cover-mob wheel
+$PY export_scenes.py masters bay yard yard-box skin-a skin-b skin-c skin-w stand cover-desk cover-mob wheel
 
 # film
 for v in desk mob; do

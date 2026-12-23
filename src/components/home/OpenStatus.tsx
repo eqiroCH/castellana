@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 export function OpenStatus({ className }: { className?: string }) {
   const [status, setStatus] = useState<Status | null>(null);
   useEffect(() => {
-    const update = () => setStatus(openStatus(site.hours));
+    const update = () => setStatus(openStatus(site.hours, site.specialDays));
     update();
     const id = window.setInterval(update, 60_000);
     return () => window.clearInterval(id);

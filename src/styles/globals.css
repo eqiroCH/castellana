@@ -132,8 +132,9 @@
     scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
   }
 
+  /* Smooth only on the way to an #anchor. Page changes and «Zurück» land at once (see data-scroll-behavior in layout.tsx). */
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:has(:target) {
       scroll-behavior: smooth;
     }
   }
@@ -725,6 +726,7 @@ html[data-day] .hero-copy {
 }
 .hero-paint-stock {
   display: block;
+  line-height: 1.625rem;
 }
 @media (max-width: 69.99rem) {
   .hero-paint-stock {
@@ -752,7 +754,7 @@ html[data-day] .hero-copy {
     position: absolute;
     inset: 0 0 auto;
     height: 10rem;
-    background: linear-gradient(color-mix(in oklab, var(--c-slate) 70%, transparent), transparent);
+    background: linear-gradient(color-mix(in oklab, var(--c-slate) 92%, transparent), color-mix(in oklab, var(--c-slate) 62%, transparent) 50%, transparent);
   }
 }
 .hero-floor {
@@ -952,8 +954,8 @@ html:not([data-review]) [data-todo] {
     white-space: nowrap;
   }
   .pick-rate {
-    font-size: 0.8125rem;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.45;
     color: var(--tone-muted);
     font-variant-numeric: tabular-nums lining-nums;
   }
@@ -1484,7 +1486,9 @@ html:not([data-review]) [data-todo] {
   .sell {
     --car: min(61vw, 943px);
   }
+  /* The open engine cover ends 0.3564 car widths above the floor line and always stays 3.25rem below the headline. */
   .sell-wall {
+    min-height: calc(var(--spacing-section) + 2 * var(--text-d1) * var(--text-d1--line-height) + 3.25rem + var(--car) * 0.3564);
     padding-bottom: 4.5rem;
   }
   .sell-text h2 {
@@ -1502,12 +1506,6 @@ html:not([data-review]) [data-todo] {
   }
   .sell-floor {
     padding: calc(var(--car) * 0.0848 + 4.5rem) 0 4.5rem;
-  }
-}
-/* From here on the headline reaches the open engine cover: lower the car. */
-@media (min-width: 92rem) {
-  .sell-wall {
-    padding-bottom: 7.5rem;
   }
 }
 

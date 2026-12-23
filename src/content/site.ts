@@ -6,12 +6,15 @@
 
 export type NavItem = { label: string; href: string };
 
+/** [opens, closes] in 24h format */
+export type Slot = [string, string];
+
 export type OpeningHours = {
   label: string;
   /** schema.org day names for JSON-LD */
   days: Array<"Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday">;
-  /** [opens, closes] in 24h format; empty = closed */
-  slots: Array<[string, string]>;
+  /** Empty = closed */
+  slots: Slot[];
 };
 
 export type TeamMember = {
@@ -84,7 +87,12 @@ export const site = {
     { label: "Samstag", days: ["Saturday"], slots: [["09:00", "16:00"]] },
     { label: "Sonntag", days: ["Sunday"], slots: [] },
   ] satisfies OpeningHours[],
-  /** Seasonal note, e.g. for 24./31. December. Shown only when enabled. */
+  /**
+   * Days with other hours, «month-day». The live status uses them; public holidays are closed anyway (src/lib/opening.ts).
+   * [PRÜFEN] Both days come from the old website, check every December. Closed on a day: [].
+   */
+  specialDays: { "12-24": [["09:00", "12:00"]], "12-31": [["09:00", "12:00"]] } as Record<string, Slot[]>,
+  /** Note under the table of hours, for the weeks before those days. Shown only when enabled. */
   hoursNote: { enabled: false, text: "24. und 31. Dezember: 09:00 bis 12:00 Uhr" },
 
   languages: ["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Portugiesisch"],

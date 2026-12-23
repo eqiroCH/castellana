@@ -23,7 +23,7 @@ export function Family() {
         <Cut
           name="team"
           alt="Das Team von Castellana, acht Personen nebeneinander, die vorderste hält Wachhund Leo auf dem Arm"
-          sizes="(min-width: 1360px) 1137px, (min-width: 768px) 84vw, 132vw"
+          sizes="(min-width: 1360px) 1137px, (min-width: 768px) 90vw, 132vw"
           className="crew-photo"
         />
       </Container>

@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+
+/** The chosen car. Lives as long as the page is open, so «Zurück» from a listing shows the car one came from. */
+let chosen: string | null = null;
 
 /**
  * Loads the other seven cars once the first one is there, so the change is instant. Until then they are `display: none`
@@ -8,6 +11,17 @@ import { useEffect, useRef } from "react";
  */
 export function StageWarmUp() {
   const ref = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const stage = ref.current?.parentElement;
+    if (!stage) return;
+    for (const input of stage.querySelectorAll<HTMLInputElement>(".pick-input")) if (input.value === chosen) input.checked = true;
+    const keep = (event: Event) => {
+      if (event.target instanceof HTMLInputElement) chosen = event.target.value;
+    };
+    stage.addEventListener("change", keep);
+    return () => stage.removeEventListener("change", keep);
+  }, []);
 
   useEffect(() => {
     const stage = ref.current?.parentElement;

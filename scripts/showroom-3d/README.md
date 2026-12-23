@@ -1,6 +1,6 @@
 # Showroom in 3D
 
-Digitaler Zwilling des Showrooms in Thalwil, gebaut nach den eigenen Fotos. Daraus stammen alle Bilder unter
+Digitaler Zwilling des Showrooms in Thalwil, gebaut nach den eigenen Fotos, dazu eine Wand aus Containern. Daraus stammen alle Bilder unter
 `public/images/studio/` und der Einfahrtsfilm unter `public/media/`. Blender läuft hier ohne Oberfläche als Python-Modul.
 
 ## Einrichten
@@ -30,7 +30,9 @@ Einzelne Schritte stehen in `render.sh`, die Argumente jeweils in der ersten Zei
 | `hero.py` | Kamera, Standplatz und Licht der Bühne, Querformat (`desk`) und Hochformat (`mob`) |
 | `drive.py`, `film.py`, `cut.py` | Fahrweg, Bilder und Lichtablauf der Einfahrt (72 Bilder, 2.4 s) |
 | `pathcheck.py` | Misst den Abstand zur Wand auf dem ganzen Fahrweg. Nach jeder Änderung am Fahrweg laufen lassen, dauert Sekunden |
-| `imp.py`, `stand.py`, `cloth.py`, `cover.py`, `closeup.py` | Seitenansicht mit sechs Lampen, Datenblatt-Ständer, Tuch, verhülltes Auto, Rad |
+| `stage.py` | Leere Bühne für die freigestellten Autos aus den Inseraten (`../bestand/`): gleiche Kamerahöhe und Brennweite wie die Handyfotos |
+| `yard.py`, `yard/` | Containerwand der Import-Sektion: ganze Wand, offener Container allein, geschlossene Tore als Kacheln. `yard/stencil.mjs` malt die Ziffern aus der Hausschrift |
+| `stand.py`, `cloth.py`, `cover.py`, `closeup.py` | Datenblatt-Ständer, Tuch, verhülltes Auto, Rad |
 | `mix.py`, `grade.py`, `pool.py`, `export_*.py` | Entrauschen, Mischen, Lichtfeld auf dem freien Platz, Farbe (AgX), PNG |
 
 Jede Lampe liegt in einer eigenen Lichtgruppe. Gerendert wird einmal, die Helligkeit wird danach gemischt.

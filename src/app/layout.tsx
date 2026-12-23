@@ -39,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de-CH" className={sans.variable} suppressHydrationWarning>
+    <html lang="de-CH" data-scroll-behavior="smooth" className={sans.variable} suppressHydrationWarning>
       <head>
         {/* Decides before first paint: drive-in film, hero variant, scroll scene, review markers. */}
         <script dangerouslySetInnerHTML={{ __html: headGate }} />

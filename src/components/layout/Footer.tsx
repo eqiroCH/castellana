@@ -77,7 +77,7 @@ export function Footer() {
           <p>
             © {year} {site.legal.company}, <span className="whitespace-nowrap">UID {site.legal.uid}</span>
           </p>
-          <ul className="flex flex-wrap items-center gap-x-7">
+          <ul className="flex flex-wrap items-center gap-x-7 md:shrink-0">
             {legalNavigation.map((entry) => (
               <li key={entry.href}>
                 <Link href={entry.href} className={item}>
