@@ -1,87 +1,38 @@
 import type { Metadata } from "next";
+import { getStock } from "@/content/vehicles";
 import { pageMetadata } from "@/lib/metadata";
-import { site } from "@/content/site";
-import { ButtonLink } from "@/components/ui/Button";
+import { ExitBar } from "@/components/sections/ExitBar";
+import { StockSearch } from "@/components/vehicles/StockSearch";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Heading } from "@/components/ui/Heading";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { AutoScoutWidget } from "@/components/vehicles/AutoScoutWidget";
+import { TextLink } from "@/components/ui/TextLink";
 
-const title = "Sportwagen & Luxusautos kaufen in Thalwil";
-const description = `Rund ${site.stock.cars} Premium-, Luxus- und Sportfahrzeuge live im Bestand: Porsche, Ferrari, Mercedes-AMG, Lamborghini und mehr – garantiert unfallfrei, ab MFK, mit Werksgarantie oder 12 Monaten Garantie.`;
+export const metadata: Metadata = pageMetadata({
+  title: "Sportwagen kaufen in Thalwil",
+  description: `${getStock().total} Fahrzeuge im Bestand: Porsche, Ferrari, Lamborghini, Aston Martin, Mercedes-AMG und mehr. Mit Fotos, Preisen und Leasingraten, direkt vom Händler am Zürichsee.`,
+  path: "/fahrzeuge/",
+});
 
-export const metadata: Metadata = pageMetadata({ title, description, path: "/fahrzeuge/" });
-
+/* No stock figure in the text: the search below shows the live one. */
 export default function FahrzeugePage() {
   return (
     <>
-      <section data-surface="light" className="tone-light pt-28 pb-10 md:pt-34 md:pb-12" aria-labelledby="page-title">
-        <Container>
-          <div className="flex flex-col gap-6 border-b border-line pb-8 lg:flex-row lg:items-end lg:justify-between lg:pb-10">
-            <div className="max-w-3xl">
-              <Eyebrow className="hero-fade">Fahrzeugbestand</Eyebrow>
-              <h1 id="page-title" className="hero-fade mt-4 font-display text-display-lg text-fg md:text-display-xl">
-                {site.stock.cars} Fahrzeuge in Thalwil.
-              </h1>
-              <p className="hero-fade mt-4 max-w-2xl text-lead text-muted">
-                {site.quality.statement}
-              </p>
-            </div>
-            <div className="hero-fade flex flex-wrap items-center gap-4">
-              <ButtonLink href="/kontakt/?anliegen=probefahrt" variant="outline" size="sm">
-                Probefahrt vereinbaren
-              </ButtonLink>
-            </div>
-          </div>
+      <StockSearch />
 
-          <AutoScoutWidget className="mt-8 md:mt-10" />
+      <section data-surface="light" aria-labelledby="eintausch-title" className="bg-concrete">
+        <Container className="grid gap-x-6 gap-y-5 py-14 lg:grid-cols-12 lg:items-baseline lg:py-20">
+          <h2 id="eintausch-title" className="display text-d3 lg:col-span-5">
+            Ihr altes Auto nehmen wir in Zahlung
+          </h2>
+          <p className="max-w-[36em] text-lead lg:col-span-4">Den Rest zahlen Sie bar, leasen oder finanzieren Sie. Wir rechnen Ihnen die Varianten durch.</p>
+          <TextLink href="/partner/" className="justify-self-start lg:col-span-3 lg:justify-self-end">
+            Leasing und Finanzierung
+          </TextLink>
         </Container>
       </section>
 
-      <Section tone="light" aria-label="Import und Finanzierung" className="border-t border-line">
-        <Container className="grid gap-10 md:grid-cols-2 md:gap-12">
-          <Reveal className="flex flex-col justify-between border-t border-line-strong pt-6">
-            <div>
-              <Eyebrow>Direktimport</Eyebrow>
-              <Heading size="sm" className="mt-3">
-                Wunschfahrzeug nicht im Bestand?
-              </Heading>
-              <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-                Wir beschaffen Ihr Wunschmodell aus der EU oder den USA – inklusive Preisvergleich, Transport,
-                Verzollung und MFK bis zur schlüsselfertigen Übergabe in Thalwil.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/kontakt/?anliegen=import" size="sm" icon="arrow">
-                Wunschfahrzeug anfragen
-              </ButtonLink>
-              <ButtonLink href="/import/" variant="link">
-                Ablauf ansehen
-              </ButtonLink>
-            </div>
-          </Reveal>
-
-          <Reveal delay={60} className="flex flex-col justify-between border-t border-line-strong pt-6">
-            <div>
-              <Eyebrow>Finanzierung & Eintausch</Eyebrow>
-              <Heading size="sm" className="mt-3">
-                Leasing, Finanzierung & Inzahlungnahme
-              </Heading>
-              <p className="mt-3 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-                Massgeschneiderte Offerten über Alphera Financial Services (BMW Group). Ihr bisheriges Fahrzeug nehmen
-                wir gerne in Zahlung.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <ButtonLink href="/partner/#finanzierung" variant="outline" size="sm" icon="arrow">
-                Konditionen & Beispiele
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
+      <ExitBar href="/kontakt/?anliegen=import" note="Marke, Modell und Wunschfarbe genügen. Wir suchen in der EU und den USA.">
+        Nicht dabei? Suchen lassen
+      </ExitBar>
     </>
   );
 }

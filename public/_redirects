@@ -1,6 +1,10 @@
 # Netlify: alte PHP-URLs von castellana.ch → neue Struktur (301).
 # Synchron halten mit "redirects" in vercel.json.
 
+# Ohne www: AutoScout24 erlaubt die eingebettete Suche nur auf castellana.ch, auf www bliebe sie leer.
+https://www.castellana.ch/*  https://castellana.ch/:splat  301!
+http://www.castellana.ch/*   https://castellana.ch/:splat  301!
+
 /index.php        /               301
 /about.php        /ueber-uns/     301
 /fahrzeuge.php    /fahrzeuge/     301

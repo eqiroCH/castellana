@@ -1,208 +1,83 @@
 /**
- * Single source of truth for every photo on the site.
+ * Every photo on the site. They all come from the client (assets/photos): the old castellana.ch and, for the cars, their own listings.
+ * No stock photos: cars that are not in the showroom do not belong on this page.
  *
- * - `source.type: "unsplash"` photos are downloaded on demand into `.cache/images`
- *   (git-ignored) by `scripts/optimize-images.mjs`; credits are generated into CREDITS.md.
- * - `source.type: "local"` photos are client originals kept in `assets/photos`.
+ * Each entry becomes public/images/opt/<slug>-<width>.webp plus a typed record in src/content/media.ts.
+ * Use the slug with <Photo media="…" />. Widths larger than the original are skipped.
  *
- * Every entry becomes `public/images/opt/<slug>-<width>.webp` plus a typed record in
- * `src/content/media.ts`. Use the slug with `<Photo media="…" />`.
- *
- * `crop.aspect` = width / height of the output. `crop.focusX/focusY` (0–1) is the point
- * that should stay in frame. Widths larger than the cropped source are skipped.
+ * `grade` evens out the light between photos taken in different years: white balance as RGB gain, then saturation.
+ * `crop` is [left, top, width, height] in pixels of the original. Nothing else is retouched.
  */
 
-const HERO = [640, 1280, 1920, 2560];
-const CARD = [480, 800, 1200];
-const PORTRAIT = [480, 800, 1200];
+/**
+ * The cars on the home page, by AutoScout24 number. Castellana photographs every car on the same spot in the showroom,
+ * so the crops only put them on one line and at one size (4:3). Never grade a listing photo: the paint has to be the real one.
+ *
+ * @type {Array<[id: string, alt: string, crop: [number, number, number, number]]>}
+ */
+const cars = [
+  ["21038651", "Weisser Porsche 911 GT3 Touring, schräg von vorn", [25, 23, 1178, 884]],
+  ["20799277", "Schwarzer Ferrari 488 GTB, schräg von vorn", [131, 123, 1063, 797]],
+  ["20973159", "Mattblauer Mercedes-AMG GT 63 S, schräg von vorn", [5, 0, 1275, 956]],
+  ["20964694", "Silberner Porsche 718 Cayman GT4 RS mit Heckflügel, schräg von vorn", [59, 9, 1221, 916]],
+  ["20546699", "Schwarzes Aston Martin V8 Vantage Cabriolet, offen, schräg von vorn", [40, 32, 1237, 928]],
+  ["11986512", "Silberner Ferrari 599 GTB, schräg von vorn", [0, 60, 1191, 893]],
+  ["20575836", "Oranger Porsche 911 E Targa von 1969, schräg von vorn", [19, 35, 1147, 861]],
+  ["20244590", "Mattschwarzer Lamborghini Urus Performante, schräg von vorn", [0, 0, 1280, 960]],
+];
 
-/** @type {Array<{
- *   slug: string;
- *   alt: string;
- *   widths: number[];
- *   crop?: { aspect: number; focusX?: number; focusY?: number };
- *   source:
- *     | { type: "unsplash"; id: string; photographer: string; handle: string }
- *     | { type: "local"; path: string };
- * }>} */
+/** @type {Array<{ slug: string; alt: string; widths: number[]; source: string; crop?: [number, number, number, number]; grade?: { gain?: [number, number, number]; saturation?: number } }>} */
 export const images = [
-  // ---------------------------------------------------------------- Unsplash
-  {
-    slug: "hero-911-gt3rs",
-    alt: "Roter Porsche 911 GT3 RS mit eingeschalteten Scheinwerfern in einer dunklen Halle",
-    widths: HERO,
-    source: { type: "unsplash", id: "8RBH1GD0VkI", photographer: "Moses Malik Roldan", handle: "mosesmroldan" },
-  },
-  {
-    slug: "hero-911-gt3rs-portrait",
-    alt: "Roter Porsche 911 GT3 RS mit eingeschalteten Scheinwerfern in einer dunklen Halle",
-    widths: [480, 800, 1080],
-    crop: { aspect: 3 / 4, focusX: 0.6, focusY: 0.5 },
-    source: { type: "unsplash", id: "8RBH1GD0VkI", photographer: "Moses Malik Roldan", handle: "mosesmroldan" },
-  },
-  {
-    slug: "porsche-lake",
-    alt: "Porsche 911 Cabriolet am Seeufer vor einer Bergkulisse",
-    widths: HERO,
-    source: { type: "unsplash", id: "jJxbx1nX0HY", photographer: "Marvin Meyer", handle: "marvelous" },
-  },
-  {
-    slug: "ferrari-front",
-    alt: "Roter Ferrari 488 in der Frontansicht vor einer dunklen Holzwand",
-    widths: HERO,
-    source: { type: "unsplash", id: "3akA0XDg1_g", photographer: "Matt Antonioli", handle: "antoniolio" },
-  },
-  {
-    slug: "porsche-gt3-rear",
-    alt: "Weisser Porsche 911 GT3 von hinten auf einer Allee",
-    widths: HERO,
-    source: { type: "unsplash", id: "9ydt_0e3gZQ", photographer: "Erik Fabian", handle: "fabianerik" },
-  },
-  {
-    slug: "porsche-gt3-rear-portrait",
-    alt: "Weisser Porsche 911 GT3 von hinten auf einer Allee",
-    widths: PORTRAIT,
-    crop: { aspect: 4 / 5, focusX: 0.5, focusY: 0.55 },
-    source: { type: "unsplash", id: "9ydt_0e3gZQ", photographer: "Erik Fabian", handle: "fabianerik" },
-  },
-  {
-    slug: "amg-gt-portrait",
-    alt: "Schwarzer Mercedes-AMG GT vor einer Betonwand",
-    widths: PORTRAIT,
-    crop: { aspect: 4 / 5, focusX: 0.5, focusY: 0.55 },
-    source: { type: "unsplash", id: "VH_oOHVhAdI", photographer: "Tim Vegas", handle: "tim_media" },
-  },
-  {
-    slug: "amg-gt-wide",
-    alt: "Schwarzer Mercedes-AMG GT vor einer Betonwand",
-    widths: HERO,
-    crop: { aspect: 16 / 9, focusX: 0.5, focusY: 0.6 },
-    source: { type: "unsplash", id: "VH_oOHVhAdI", photographer: "Tim Vegas", handle: "tim_media" },
-  },
-  {
-    slug: "porsche-cockpit-portrait",
-    alt: "Lenkrad mit Porsche-Wappen im abgedunkelten Cockpit",
-    widths: PORTRAIT,
-    crop: { aspect: 4 / 5, focusX: 0.45, focusY: 0.3 },
-    source: { type: "unsplash", id: "rDi5_0SO1OU", photographer: "Deniz Demirci", handle: "ddography" },
-  },
-  {
-    slug: "porsche-cockpit-wide",
-    alt: "Lenkrad mit Porsche-Wappen im abgedunkelten Cockpit",
-    widths: HERO,
-    crop: { aspect: 16 / 9, focusX: 0.5, focusY: 0.3 },
-    source: { type: "unsplash", id: "rDi5_0SO1OU", photographer: "Deniz Demirci", handle: "ddography" },
-  },
-  {
-    slug: "ferrari-wheel-wide",
-    alt: "Hinterrad eines roten Ferrari im Lichtkegel",
-    widths: HERO,
-    crop: { aspect: 16 / 9, focusX: 0.5, focusY: 0.5 },
-    source: { type: "unsplash", id: "bOfnYZZPg9U", photographer: "yokatan", handle: "yokatan" },
-  },
-  {
-    slug: "vehicle-mercedes-c63",
-    alt: "Schwarzer Mercedes-AMG C 63 mit Regentropfen (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.5, focusY: 0.42 },
-    source: { type: "unsplash", id: "i_igoT44PkA", photographer: "AltumCode", handle: "altumcode" },
-  },
-  {
-    slug: "vehicle-porsche-cayenne-coupe",
-    alt: "Schwarzer Porsche Cayenne Coupé von schräg hinten (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.45, focusY: 0.55 },
-    source: { type: "unsplash", id: "7CguI06KKNk", photographer: "Tim Meyer", handle: "timmeyer" },
-  },
-  {
-    slug: "vehicle-ferrari-california-t",
-    alt: "Schriftzug «California T» an einem Ferrari (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.45, focusY: 0.5 },
-    source: { type: "unsplash", id: "X-HJhkP6--k", photographer: "Adam Khan", handle: "adamkhan16" },
-  },
-  {
-    slug: "vehicle-porsche-911-gt3",
-    alt: "Schwarzer Porsche 911 GT3 in der Seitenansicht vor Boxentoren (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.5, focusY: 0.6 },
-    source: { type: "unsplash", id: "JUiftQpriyo", photographer: "Nejc Soklič", handle: "nejc_soklic" },
-  },
-  {
-    slug: "vehicle-lamborghini-urus",
-    alt: "Schwarzer Lamborghini Urus in einer Stadtstrasse (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.5, focusY: 0.55 },
-    source: { type: "unsplash", id: "qoZSYNBvIxg", photographer: "Samuel Hagger", handle: "samuel_hagger" },
-  },
-  {
-    slug: "vehicle-mercedes-g63",
-    alt: "Schwarzer Mercedes-AMG G 63 vor verschneiten Bergen (Symbolbild)",
-    widths: CARD,
-    crop: { aspect: 4 / 3, focusX: 0.55, focusY: 0.6 },
-    source: { type: "unsplash", id: "xZJ6uV5F4_k", photographer: "D Panyukov", handle: "dpanyukov" },
-  },
-
-  // ---------------------------------------------------------------- Client photos
-  {
-    slug: "fassade-schild",
-    alt: "Beleuchtetes Castellana-Schild mit rotem Quadrat an der Fassade in Thalwil",
-    widths: [640, 1170],
-    source: { type: "local", path: "assets/photos/fassade-schild.jpg" },
-  },
+  ...cars.map(([id, alt, crop]) => ({ slug: `auto-${id}`, alt, widths: [400, 600, 840], source: `assets/photos/bestand/${id}.jpg`, crop })),
   {
     slug: "showroom-nacht",
     alt: "Blick in den beleuchteten Castellana-Showroom bei Nacht",
     widths: [640, 1170],
-    source: { type: "local", path: "assets/photos/showroom-nacht.jpg" },
+    source: "assets/photos/showroom-nacht.jpg",
   },
   {
     slug: "team-gruppe",
     alt: "Das Team der Castellana Automobile AG mit Wachhund Leo im Showroom",
     widths: [640, 1170],
-    source: { type: "local", path: "assets/photos/team-gruppe.jpg" },
+    source: "assets/photos/team-gruppe.jpg",
   },
   {
     slug: "showroom-mclaren",
     alt: "Orangefarbener McLaren mit geöffneten Flügeltüren im Showroom",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/12-showroom.jpg" },
+    source: "assets/photos/showroom/12-showroom.jpg",
   },
   {
     slug: "showroom-aston-martin",
     alt: "Aston Martin Vantage im Showroom, dahinter McLaren und Ferrari",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/13-showroom.jpg" },
+    source: "assets/photos/showroom/13-showroom.jpg",
+    grade: { gain: [0.86, 0.985, 1.36], saturation: 0.9 }, // hall lamps: the grey floor was brown
   },
   {
     slug: "showroom-cockpit",
     alt: "Cockpit eines Porsche Cayenne mit Lederlenkrad",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/14-showroom.jpg" },
+    source: "assets/photos/showroom/14-showroom.jpg",
   },
   {
     slug: "showroom-lamborghini",
     alt: "Weisser Lamborghini Gallardo vor dem Castellana-Schriftzug",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/15-showroom.jpg" },
+    source: "assets/photos/showroom/15-showroom.jpg",
   },
   {
     slug: "showroom-detail",
     alt: "Rückleuchte und Lüftungsgitter eines Ferrari in Nahaufnahme",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/16-showroom.jpg" },
+    source: "assets/photos/showroom/16-showroom.jpg",
+    grade: { saturation: 0.82 },
   },
   {
     slug: "showroom-maserati",
     alt: "Zwei blaue Maserati GranCabrio im Showroom unter dem Castellana-Schriftzug",
     widths: [640, 1024],
-    source: { type: "local", path: "assets/photos/showroom/17-showroom.jpg" },
-  },
-  {
-    slug: "showroom-maserati-portrait",
-    alt: "Blauer Maserati GranCabrio im Castellana-Showroom",
-    widths: [546],
-    crop: { aspect: 4 / 5, focusX: 0.3, focusY: 0.5 },
-    source: { type: "local", path: "assets/photos/showroom/17-showroom.jpg" },
+    source: "assets/photos/showroom/17-showroom.jpg",
+    grade: { saturation: 0.88 },
   },
 ];

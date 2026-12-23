@@ -1,5 +1,5 @@
-# Netlify – statischer Export (next.config.ts: output "export") → ./out
-# Redirects: public/_redirects · Formulare: public/__forms.html · Details: DEPLOY.md
+# Netlify: statischer Export (next.config.ts: output "export") nach ./out
+# Redirects: public/_redirects, Formulare: public/__forms.html, Details: DEPLOY.md
 # Header synchron halten mit vercel.json.
 
 [build]
@@ -9,7 +9,7 @@
 [build.environment]
   NODE_VERSION = "22"
   # NEXT_PUBLIC_FORM_ENDPOINT / NEXT_PUBLIC_NEWSLETTER_ENDPOINT im Netlify-UI setzen
-  # (Site configuration → Environment variables), siehe .env.example.
+  # (Site configuration, Environment variables), siehe .env.example.
 
 [[headers]]
   for = "/*"
@@ -25,8 +25,13 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Optimierte Fotos (feste Dateinamen, daher ohne "immutable")
+# Fotos, 3D-Bilder und Film (feste Dateinamen, daher ohne "immutable")
 [[headers]]
-  for = "/images/opt/*"
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/media/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"

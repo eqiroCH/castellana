@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+stills/
+film_*/
+masters/
+*.npz
+*.exr
+/*.png
+/*.mp4
+yard/*.png

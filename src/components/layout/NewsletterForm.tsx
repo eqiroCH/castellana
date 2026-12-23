@@ -1,14 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { Todo } from "@/components/ui/Todo";
 
 const endpoint = process.env.NEXT_PUBLIC_NEWSLETTER_ENDPOINT;
 
 /**
- * Newsletter sign-up. POSTs JSON to NEXT_PUBLIC_NEWSLETTER_ENDPOINT when configured,
- * otherwise falls back to a pre-filled e-mail to info@castellana.ch.
+ * «Neu eingetroffen». POSTs JSON to NEXT_PUBLIC_NEWSLETTER_ENDPOINT when configured, otherwise opens a
+ * pre-filled e-mail to info@castellana.ch.
  */
 export function NewsletterForm() {
   const id = useId();
@@ -23,8 +25,8 @@ export function NewsletterForm() {
     if (!email) return;
 
     if (!endpoint) {
-      const subject = encodeURIComponent("Newsletter-Anmeldung");
-      const body = encodeURIComponent(`Bitte nehmen Sie mich in den Newsletter auf: ${email}`);
+      const subject = encodeURIComponent("Neu eingetroffen: Benachrichtigung");
+      const body = encodeURIComponent(`Bitte benachrichtigen Sie mich, wenn neue Fahrzeuge eintreffen: ${email}`);
       window.open(`${site.email.href}?subject=${subject}&body=${body}`, "_self");
       setStatus("done");
       return;
@@ -46,28 +48,36 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3" noValidate={false}>
-      <label htmlFor={`${id}-email`} className="block text-sm text-muted">
-        {site.newsletter.text}
+    <form onSubmit={onSubmit}>
+      <label htmlFor={`${id}-email`} className="mb-2 block text-small font-[560]">
+        E-Mail-Adresse
       </label>
-      <div className="flex border border-line-strong focus-within:border-fg">
+      <div className="grid gap-3 xs:grid-cols-[minmax(0,1fr)_auto] xs:gap-0">
         <input
           id={`${id}-email`}
           name="email"
           type="email"
           required
           autoComplete="email"
-          placeholder="E-Mail-Adresse"
-          className="min-h-12 w-full min-w-0 bg-transparent px-4 text-sm text-fg placeholder:text-subtle focus:outline-none"
+          placeholder="name@beispiel.ch"
+          aria-describedby={`${id}-privacy`}
+          className="field min-w-0"
         />
-        <Button type="submit" variant="ghost" size="sm" icon="arrow" className="shrink-0 px-4" disabled={status === "sending"}>
-          <span className="sr-only sm:not-sr-only">Anmelden</span>
+        <Button type="submit" variant="solid" disabled={status === "sending"}>
+          Benachrichtigen
         </Button>
       </div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <p role="status" aria-live="polite" className="min-h-5 text-xs text-muted">
-        {status === "done" && "Vielen Dank – wir halten Sie auf dem Laufenden."}
-        {status === "error" && "Das hat leider nicht geklappt. Bitte versuchen Sie es erneut."}
+      <p id={`${id}-privacy`} className="mt-3 text-small text-muted">
+        Nur für diese Benachrichtigung, jederzeit abbestellbar.{" "}
+        <Link href="/datenschutz/" className="link text-fg">
+          Datenschutzerklärung
+        </Link>
+      </p>
+      <Todo>Double Opt-in beim Versandanbieter einrichten</Todo>
+      <p role="status" aria-live="polite" className="mt-2 min-h-6 text-small">
+        {status === "done" && "Danke. Wir melden uns, sobald neue Fahrzeuge eintreffen."}
+        {status === "error" && "Das hat nicht geklappt. Bitte versuchen Sie es nochmals oder schreiben Sie an info@castellana.ch."}
       </p>
     </form>
   );

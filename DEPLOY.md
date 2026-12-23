@@ -1,4 +1,4 @@
-# Übergabe & Deployment – castellana.ch
+# Deployment castellana.ch
 
 Kurzanleitung für Eqiro. Die Website ist ein **statischer Export** (Next.js `output: "export"`):
 `npm run build` erzeugt den Ordner `out/`, der auf jedem statischen Hosting läuft. Vorbereitet sind
@@ -26,7 +26,7 @@ npm run build      # statischer Export nach ./out
    Netlify braucht eine statische Kopie). Felder dort synchron halten mit
    `src/components/forms/ContactForm.tsx`.
 3. *Forms → Form notifications → Email notification* an **info@castellana.ch** einrichten.
-   Der Betreff kommt aus dem Feld `subject` (z. B. «Probefahrt – Anfrage über castellana.ch von …»).
+   Der Betreff kommt aus dem Feld `subject` (z. B. «Probefahrt: Anfrage über castellana.ch von …»).
 4. Spam-Schutz: Honeypot-Feld `website` (clientseitig und von Netlify geprüft) plus Netlifys
    eingebauter Spamfilter.
 5. Redirects der alten PHP-URLs: `public/_redirects` (301).
@@ -34,7 +34,7 @@ npm run build      # statischer Export nach ./out
 ## 3. Deployment auf Vercel (Alternative)
 
 1. Repository in Vercel importieren (Framework: Next.js, wird erkannt). `vercel.json` enthält dieselben
-   Redirects und Header wie Netlify – **beide Dateien synchron halten**.
+   Redirects und Header wie Netlify, **beide Dateien synchron halten**.
 2. **Wichtig:** Netlify Forms gibt es auf Vercel nicht. `NEXT_PUBLIC_FORM_ENDPOINT` muss gesetzt
    sein (siehe 4.), sonst zeigt das Formular nach dem Absenden den Fehlerzustand mit E-Mail-Fallback.
 
@@ -56,54 +56,58 @@ wird beim Build eingesetzt). Vorlage: `.env.example`. Wird ein bestimmter Anbiet
 in der Datenschutzerklärung (`src/app/datenschutz/page.tsx`, Abschnitt «Kontaktformular») namentlich
 nennen.
 
-Newsletter (Footer): `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` (POST JSON `{ email, source }`); ohne Endpoint
-öffnet sich eine vorbereitete E-Mail.
+Anmeldung «Neu eingetroffen» (Footer): `NEXT_PUBLIC_NEWSLETTER_ENDPOINT` (POST JSON `{ email, source }`); ohne Endpoint
+öffnet sich eine vorbereitete E-Mail. Double Opt-in beim Anbieter einschalten.
 
 Vorbefüllen per Link: `/kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20GT3`
-(`anliegen`: `kaufinteresse`, `probefahrt`, `rueckruf`, `import`, `kommission`, `allgemein`).
-Auf anderen Seiten kann das Formular mit `<ContactForm defaultReason="kommission" />` eingebunden werden.
+(`anliegen`: `kaufinteresse`, `probefahrt`, `termin`, `rueckruf`, `import`, `kommission`, `finanzierung`, `allgemein`).
 
 ## 5. Inhalte pflegen
 
 | Was | Wo |
 | --- | --- |
 | Adresse, Telefon, Öffnungszeiten, Feiertagshinweis (`hoursNote`), Promo-Leiste, Team, Partner, FAQ | `src/content/site.ts` |
-| Kuratierte Fahrzeuge der Startseite | `src/content/vehicles.ts` |
+| Die acht Autos der Startseite (Daten, Foto, Nummer des Inserats) | `src/content/vehicles.ts`, Anleitung im Dateikopf |
+| Bestandszahl mit Stand-Datum (`stock`) | `src/content/site.ts` |
 | Texte einzelner Seiten | `src/content/*.ts` bzw. die jeweilige `src/app/<seite>/page.tsx` |
-| Fotos | `scripts/image-manifest.mjs` erfassen → `npm run images` (WebP nach `public/images/opt`, `CREDITS.md`, Bildnachweis im Impressum aktualisiert sich automatisch) |
-| Favicons & Social-Share-Bild | `npm run icons` (nach `npm run build`) |
+| Fotos | in `scripts/image-manifest.mjs` eintragen, dann `npm run images` |
+| Favicons und Vorschaubild | `npm run icons` |
 | Sitemap-Datum | `CONTENT_UPDATED` in `src/app/sitemap.ts` bei grösseren Textänderungen anpassen |
 
 ## 6. Domain & DNS (castellana.ch)
 
-- Im Hosting die Domains `castellana.ch` und `www.castellana.ch` hinzufügen; eine davon als primäre
-  Domain festlegen (die andere leitet automatisch weiter).
+- Im Hosting die Domains `castellana.ch` und `www.castellana.ch` hinzufügen und **`castellana.ch` (ohne www)
+  als primäre Domain** festlegen. Das ist Pflicht: AutoScout24 erlaubt die eingebettete Suche auf `/fahrzeuge/`
+  nur auf `castellana.ch`. Auf `www`, auf Vorschau-Adressen (`*.netlify.app`) und auf `localhost` bleibt sie leer,
+  dort zeigt die Seite einen Hinweis. Die Weiterleitung von `www` steht zusätzlich in `public/_redirects` und
+  `vercel.json`.
 - DNS beim bisherigen Registrar/Provider:
   - Netlify: `A  castellana.ch → 75.2.60.5`, `CNAME  www → <site>.netlify.app` (oder Netlify DNS nutzen)
   - Vercel: `A  castellana.ch → 76.76.21.21`, `CNAME  www → cname.vercel-dns.com`
   - Massgebend sind die Werte, die das Hosting-Dashboard beim Hinzufügen der Domain anzeigt.
-- **MX- und übrige E-Mail-Einträge (SPF, DKIM) nicht verändern** – info@castellana.ch muss
-  weiterlaufen.
+- **MX- und übrige E-Mail-Einträge (SPF, DKIM) nicht verändern**, info@castellana.ch muss weiterlaufen.
 - TTL einige Stunden vor der Umstellung senken. HTTPS-Zertifikat stellt das Hosting automatisch aus;
   «Force HTTPS» aktiv lassen (die Datenschutzerklärung nennt die verschlüsselte Verbindung).
 
 ## 7. Nach dem Go-live
 
 - Testanfrage über `/kontakt/` senden und Zustellung an info@castellana.ch prüfen.
-- Alte URLs prüfen, z. B. `curl -I https://castellana.ch/about.php` → `301` auf `/ueber-uns/`.
+- Alte URLs prüfen, z. B. `curl -I https://castellana.ch/about.php` → `301` auf `/ueber-uns/`,
+  und `curl -I https://www.castellana.ch/fahrzeuge/` → `301` auf die Adresse ohne www.
+- `/fahrzeuge/` öffnen: Die Suche muss nach wenigen Sekunden erscheinen. Dann `/fahrzeuge/?marke=ferrari` und ein
+  Auto von der Startseite.
 - Google Search Console: Domain bestätigen, `https://castellana.ch/sitemap.xml` einreichen.
 - Google-Unternehmensprofil: Website-Link auf `https://castellana.ch/` setzen.
 
 ## 8. Offene Punkte für die Kundin
 
-- **Fotoshooting:** eigene Fotos von Showroom, Lagerhalle, Team (aktuelle Teamfotos nur 180×249 px)
-  und Fahrzeugen, um Unsplash-Symbolbilder zu ersetzen.
+- **Fotoshooting:** eigene Fotos von Showroom, Halle und Team (aktuelle Porträts nur 180×249 px).
 - **Formular:** Empfängeradresse bestätigen; Netlify Forms oder Formspree festlegen (siehe 4.).
-- **AutoScout24:** prüfen, ob die HCI-Konfiguration `data-config-id="2054"` noch gilt und für die neue
-  Domain bzw. das neue Hosting freigeschaltet ist.
+- **AutoScout24:** Die HCI-Konfiguration `2054` läuft (geprüft am 23.12.2026) und ist auf `castellana.ch`
+  freigeschaltet. Offen ist der Bestandsexport oder die API für die Startseite.
 - **Google-Profil:** direkten Link zum Google-Unternehmensprofil bzw. zu den Bewertungen liefern
   (heute eine Google-Maps-Suche).
-- **Anfahrt:** Angaben auf `/kontakt/` bestätigen – Fussweg ab Bahnhof Thalwil rund 1,6 km bzw. gut
+- **Anfahrt:** Angaben auf `/kontakt/` bestätigen: Fussweg ab Bahnhof Thalwil rund 1,6 km bzw. gut
   20 Minuten (OpenStreetMap-Routing), Parkplätze direkt vor Ort.
 - **Impressum:** vertretungsberechtigte Person gemäss Handelsregister bestätigen (heute: Antonio
   Castellana, Geschäftsführer); MWST-Nummer ergänzen, falls gewünscht.

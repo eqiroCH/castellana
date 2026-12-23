@@ -1,122 +1,103 @@
 import type { Metadata } from "next";
+import { commissionComparison, commissionSteps } from "@/content/kommission";
 import { pageMetadata } from "@/lib/metadata";
-import { commissionArguments, commissionSteps } from "@/content/kommission";
-import { site } from "@/content/site";
+import { ExitBar } from "@/components/sections/ExitBar";
+import { Stage } from "@/components/sections/Stage";
+import { Steps } from "@/components/sections/Steps";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Heading } from "@/components/ui/Heading";
-import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { PageHero } from "@/components/sections/PageHero";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { SectionHeader } from "@/components/sections/SectionHeader";
+import { Render } from "@/components/ui/Render";
+import { Todo } from "@/components/ui/Todo";
 
-const title = "Auto auf Kommission verkaufen in Thalwil";
-const description =
-  "Kommissionsverkauf in Thalwil am Zürichsee: Wir verkaufen Ihr Fahrzeug professionell – mit Leasing, Garantie und Eintausch für Ihre Käuferschaft.";
+export const metadata: Metadata = pageMetadata({
+  title: "Auto in Kommission verkaufen",
+  description:
+    "Sie möchten Ihr Auto verkaufen? Castellana in Thalwil bereitet es auf, inseriert es, übernimmt Anrufe und Probefahrten und bietet Käufern Leasing, Garantie und Eintausch.",
+  path: "/kommission/",
+});
 
-export const metadata: Metadata = pageMetadata({ title, description, path: "/kommission/" });
-
-const offerHref = "/kontakt/?anliegen=kommission";
+const requestHref = "/kontakt/?anliegen=kommission";
 
 export default function KommissionPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Kommissionsverkauf"
+      <Stage
+        desk="desk-leer-nacht"
+        mob="mob-leer-nacht"
+        alt="3D-Visualisierung: leerer, beleuchteter Platz unter dem Castellana-Schild im Showroom"
         title={
           <>
-            Wir verkaufen Ihr Fahrzeug. <em>Von A bis Z.</em>
+            Dieser Platz <br />
+            ist frei für <br />
+            Ihr Auto.
           </>
         }
-        lead="Wie ein Immobilienbroker beim Hausverkauf übernehmen wir Aufbereitung, Vermarktung, Anfragen und Probefahrten – mit Leasing, Garantie und Eintausch, die ein Privatverkauf nicht bieten kann."
-        image="amg-gt-wide"
-        imagePosition="50% 62%"
-      >
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={offerHref} icon="arrow">
-            Fahrzeug anbieten
-          </ButtonLink>
-          <ButtonLink href="#ablauf" variant="outline">
-            Ablauf ansehen
-          </ButtonLink>
-        </div>
-      </PageHero>
+        lead="Wir verkaufen es in Ihrem Auftrag, im Showroom in Thalwil und auf AutoScout24."
+        actions={
+          <>
+            <ButtonLink href={requestHref} variant="brand" arrow>
+              Fahrzeug bewerten lassen
+            </ButtonLink>
+            <ButtonLink href="#ablauf" variant="outline" className="hero-second">
+              Ablauf ansehen
+            </ButtonLink>
+          </>
+        }
+      />
 
-      {/* Five arguments */}
-      <Section tone="light" aria-labelledby="vorteile-title">
-        <Container className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-12">
-          <Reveal className="lg:sticky lg:top-28 lg:col-span-5">
-            <Eyebrow>Vorteile gegenüber Privatverkauf</Eyebrow>
-            <Heading id="vorteile-title" className="mt-4 md:mt-5">
-              Fünf Gründe, <em>uns den Verkauf zu überlassen.</em>
-            </Heading>
-            <blockquote className="mt-8 border-t border-line pt-6 font-display text-2xl text-fg">
-              «{site.commission.quote.text}»
-              <footer className="mt-2 font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                — {site.commission.quote.author}
-              </footer>
-            </blockquote>
-          </Reveal>
-
-          <ol className="divide-y divide-line border-y border-line lg:col-span-6 lg:col-start-7">
-            {commissionArguments.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item.title}
-                delay={i * 50}
-                className="grid gap-2 py-6 sm:grid-cols-[3rem_1fr] sm:gap-5"
-              >
-                <span aria-hidden="true" className="font-display text-xl text-subtle tabular">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="font-display text-display-sm text-fg">{item.title}</h3>
-                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-muted">
-                    <strong className="font-medium text-fg">{item.lead}</strong> {item.text}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
-      {/* Process */}
-      <Section tone="light" id="ablauf" aria-labelledby="ablauf-title" className="border-t border-line">
+      <section data-surface="light" aria-labelledby="vergleich-title" className="py-section">
         <Container>
-          <SectionHeader
-            id="ablauf-title"
-            eyebrow="Ablauf"
-            title={
-              <>
-                Vom ersten Gespräch <em>bis zur Auszahlung.</em>
-              </>
-            }
-          />
-          <ProcessSteps steps={commissionSteps} className="mt-12 md:mt-14" />
+          <h2 id="vergleich-title" className="display max-w-[16em] text-d2">
+            Privat verkaufen oder über uns?
+          </h2>
+          <table className="mt-10 w-full border-collapse text-left max-sm:text-[1rem] max-[22.5rem]:text-small lg:mt-14">
+            <thead>
+              <tr className="align-bottom">
+                <td className="w-[43%] border-b border-fg sm:w-[40%] lg:w-[44%]" />
+                <th scope="col" className="w-[26%] border-b border-fg px-2 pb-4 max-[22.5rem]:px-1 font-[420] sm:w-[28%] sm:px-6">
+                  Privat
+                </th>
+                <th scope="col" className="border-b border-slate-line bg-slate px-3 pt-5 pb-4 max-[22.5rem]:px-2 font-[560] text-on-slate sm:px-6">
+                  <span className="mr-3 inline-block size-2.5 bg-brand max-sm:mb-2 max-sm:block" aria-hidden="true" />
+                  Castellana
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {commissionComparison.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row" className="border-b border-line py-5 pr-2 max-[22.5rem]:pr-1 font-[420] text-pretty hyphens-manual lg:text-lead">
+                    {row.label}
+                  </th>
+                  <td className="border-b border-line px-2 py-5 text-muted max-[22.5rem]:px-1 sm:px-6 lg:text-lead">{row.private}</td>
+                  <td className="display border-b border-slate-line bg-slate px-3 py-5 text-d4 max-[22.5rem]:px-2 text-on-slate sm:px-6 lg:text-d3">{row.us}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </Container>
-      </Section>
+      </section>
 
-      <CtaBand
-        id="kommission-cta-title"
-        eyebrow="Fahrzeug anbieten"
-        title={
-          <>
-            Bereit für den Verkauf? <em>Senden Sie uns die Eckdaten.</em>
-          </>
-        }
-        lead="Marke, Modell, Jahrgang und Kilometerstand genügen für eine erste Einschätzung."
-      >
-        <ButtonLink href={offerHref} icon="arrow">
-          Fahrzeug anbieten
-        </ButtonLink>
-        <ButtonLink href={site.phone.href} variant="outline" className="tabular">
-          {site.phone.display}
-        </ButtonLink>
-      </CtaBand>
+      <section id="ablauf" data-surface="light" aria-labelledby="ablauf-title" className="grid bg-concrete lg:grid-cols-2">
+        <Render
+          name="stand"
+          alt="3D-Visualisierung: Ständer mit einem unausgefüllten Datenblatt für «Ihr Auto», dahinter der leere Platz im Showroom"
+          sizes="(min-width: 1120px) 50vw, 100vw"
+          pictureClassName="block"
+          className="w-full object-cover max-lg:aspect-[4/5] sm:max-lg:aspect-[16/9] lg:sticky lg:top-0 lg:h-svh"
+        />
+        <div className="px-gutter py-section lg:pl-16 xl:pl-24 2xl:pr-[max(var(--spacing-gutter),calc((100vw-100rem)/2+var(--spacing-gutter)))]">
+          <h2 id="ablauf-title" className="display text-d2">
+            So läuft der Verkauf ab
+          </h2>
+          <Steps steps={commissionSteps} className="mt-10 lg:mt-14" />
+          <Todo>Ablauf der Bewertung, Mindestdauer, Kommissionssatz und Zeitpunkt der Auszahlung</Todo>
+        </div>
+      </section>
+
+      <ExitBar href={requestHref} note="Marke, Modell, Jahrgang und Kilometerstand genügen für den Anfang.">
+        Fahrzeug bewerten lassen
+      </ExitBar>
     </>
   );
 }

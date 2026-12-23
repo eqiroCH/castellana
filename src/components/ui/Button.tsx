@@ -1,101 +1,64 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { ArrowRight, ArrowUpRight } from "./Icons";
+import { ArrowRight } from "./Icons";
 
-type Variant = "primary" | "outline" | "ghost" | "link";
-type Size = "md" | "sm";
-
-const base =
-  "group/button inline-flex items-center justify-center gap-3 whitespace-nowrap font-sans font-semibold uppercase tracking-[0.16em] transition-[background-color,border-color,color] duration-300 ease-out-quart focus-visible:outline-2 focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50";
-
-const variants: Record<Variant, string> = {
-  // Automatically inverts via --btn-primary-* / --btn-secondary-* on [data-surface="dark"]
-  primary:
-    "bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] focus-visible:outline-fg",
-  outline:
-    "border border-[var(--btn-secondary-border)] bg-transparent text-[var(--btn-secondary-fg)] hover:border-[var(--btn-secondary-hover-bg)] hover:bg-[var(--btn-secondary-hover-bg)] hover:text-[var(--btn-secondary-hover-fg)]",
-  ghost: "text-fg hover:bg-fg/[0.07]",
-  link: "min-h-11 gap-2.5 px-0 text-fg underline-offset-[6px] decoration-1 hover:underline",
-};
-
-const sizes: Record<Size, string> = {
-  md: "min-h-13 px-7 text-[0.75rem]",
-  sm: "min-h-11 px-5 text-[0.6875rem]",
-};
-
-export function buttonClasses({ variant = "primary", size = "md", className }: { variant?: Variant; size?: Size; className?: string } = {}) {
-  return cn(base, variants[variant], variant !== "link" && sizes[size], variant === "link" && "text-[0.75rem]", className);
-}
+/**
+ * brand   the one red button per view (main CTA), the only one that may carry an arrow
+ * solid   inverted ink, tone-aware
+ * outline 1px frame, tone-aware
+ */
+type Variant = "brand" | "solid" | "outline";
 
 type CommonProps = {
   variant?: Variant;
-  size?: Size;
-  /** `arrow` (internal), `external` (↗) or none. Defaults: link → arrow, external href → external. */
-  icon?: "arrow" | "external" | "none";
+  size?: "md" | "sm";
+  arrow?: boolean;
   children: ReactNode;
   className?: string;
 };
 
-function ButtonIcon({ icon }: { icon: "arrow" | "external" | "none" }) {
-  if (icon === "none") return null;
-  const Icon = icon === "external" ? ArrowUpRight : ArrowRight;
+export function buttonClasses({ variant = "solid", size = "md", className }: Pick<CommonProps, "variant" | "size" | "className"> = {}) {
+  return cn("btn", `btn-${variant}`, size === "sm" && "btn-sm", className);
+}
+
+function Content({ arrow, children }: Pick<CommonProps, "arrow" | "children">) {
   return (
-    <Icon
-      className={cn(
-        "size-4 shrink-0 transition-transform duration-300 ease-out-quart",
-        icon === "arrow" ? "group-hover/button:translate-x-1" : "group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5",
-      )}
-    />
+    <>
+      <span>{children}</span>
+      {arrow && <ArrowRight className="btn-arrow size-4 shrink-0" />}
+    </>
   );
 }
 
 type ButtonLinkProps = CommonProps & Omit<ComponentPropsWithoutRef<"a">, "children" | "className"> & { href: string };
 
-/**
- * Link styled as a button. Internal paths use next/link; http(s) links open in a new tab;
- * tel:/mailto: stay plain anchors.
- */
-export function ButtonLink({ href, variant = "primary", size = "md", icon, children, className, ...props }: ButtonLinkProps) {
-  const isExternal = /^https?:\/\//.test(href);
-  const isInternal = href.startsWith("/") || href.startsWith("#");
-  const resolvedIcon = icon ?? (isExternal ? "external" : variant === "link" ? "arrow" : "none");
+/** Link styled as a button. Internal paths use next/link, http(s) links open in a new tab, #anchors, tel: and mailto: stay plain. */
+export function ButtonLink({ href, variant, size, arrow, children, className, ...props }: ButtonLinkProps) {
   const classes = buttonClasses({ variant, size, className });
-  const content = (
-    <>
-      <span>{children}</span>
-      <ButtonIcon icon={resolvedIcon} />
-    </>
-  );
-
-  if (isInternal) {
+  if (href.startsWith("/")) {
     return (
       <Link href={href} className={classes} {...props}>
-        {content}
+        <Content arrow={arrow}>{children}</Content>
       </Link>
     );
   }
+  const external = /^https?:\/\//.test(href);
   return (
-    <a
-      href={href}
-      className={classes}
-      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      {...props}
-    >
-      {content}
-      {isExternal && <span className="sr-only"> (öffnet in neuem Fenster)</span>}
+    <a href={href} className={classes} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...props}>
+      <Content arrow={arrow}>{children}</Content>
+      {external && <span className="sr-only"> (öffnet in neuem Fenster)</span>}
     </a>
   );
 }
 
 type ButtonProps = CommonProps & Omit<ComponentPropsWithoutRef<"button">, "children" | "className">;
 
-/** Native <button> with the same styles (forms, dialogs). */
-export function Button({ variant = "primary", size = "md", icon = "none", children, className, type = "button", ...props }: ButtonProps) {
+/** Native <button> with the same look (forms, dialogs). */
+export function Button({ variant, size, arrow, children, className, type = "button", ...props }: ButtonProps) {
   return (
     <button type={type} className={buttonClasses({ variant, size, className })} {...props}>
-      <span>{children}</span>
-      <ButtonIcon icon={icon} />
+      <Content arrow={arrow}>{children}</Content>
     </button>
   );
 }

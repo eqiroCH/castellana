@@ -1,16 +1,18 @@
 /**
  * Contact form model: reasons, per-reason copy, validation and the mailto fallback.
- * Framework-free so it can be shared by the form, tests and other pages
- * (e.g. /kommission/ can render <ContactForm defaultReason="kommission" />).
+ * Framework-free so it can be shared by the form and by tests. Labels are what the client reads in the e-mail,
+ * keep them in sync with public/__forms.html.
  */
 
 export const contactReasons = [
-  { key: "kaufinteresse", label: "Kaufinteresse" },
+  { key: "kaufinteresse", label: "Auto kaufen" },
   { key: "probefahrt", label: "Probefahrt" },
+  { key: "termin", label: "Showroom-Termin" },
   { key: "rueckruf", label: "Rückruf" },
-  { key: "import", label: "Import-Anfrage" },
-  { key: "kommission", label: "Fahrzeug verkaufen (Kommission)" },
-  { key: "allgemein", label: "Allgemein" },
+  { key: "import", label: "Import" },
+  { key: "kommission", label: "Auto verkaufen" },
+  { key: "finanzierung", label: "Leasing oder Finanzierung" },
+  { key: "allgemein", label: "Etwas anderes" },
 ] as const;
 
 export type ContactReason = (typeof contactReasons)[number]["key"];
@@ -23,56 +25,35 @@ export function reasonLabel(key: ContactReason): string {
   return contactReasons.find((r) => r.key === key)?.label ?? key;
 }
 
-export function reasonFromLabel(label: string): ContactReason {
-  return contactReasons.find((r) => r.label === label)?.key ?? "allgemein";
-}
+type ReasonCopy = { vehicleLabel: string; vehiclePlaceholder: string; messagePlaceholder: string; phoneRequired: boolean };
 
-/** Copy that adapts to the selected reason (labels stay visible, placeholders only hint). */
-export function reasonCopy(reason: ContactReason) {
-  switch (reason) {
-    case "probefahrt":
-      return {
-        vehicleLabel: "Fahrzeug oder Inserat-Link",
-        vehiclePlaceholder: "z. B. Porsche 911 GT3",
-        messagePlaceholder: "Wann würde es Ihnen passen? Nennen Sie uns gerne zwei, drei Wunschtermine.",
-        phoneRequired: false,
-      };
-    case "rueckruf":
-      return {
-        vehicleLabel: "Fahrzeug oder Inserat-Link",
-        vehiclePlaceholder: "Falls es um ein bestimmtes Fahrzeug geht",
-        messagePlaceholder: "Worum geht es, und wann erreichen wir Sie am besten?",
-        phoneRequired: true,
-      };
-    case "import":
-      return {
-        vehicleLabel: "Wunschfahrzeug",
-        vehiclePlaceholder: "Marke, Modell, Ausstattung",
-        messagePlaceholder: "Erzählen Sie uns von Ihrem Wunschfahrzeug – Budget, Farbe, Zeitrahmen.",
-        phoneRequired: false,
-      };
-    case "kommission":
-      return {
-        vehicleLabel: "Ihr Fahrzeug",
-        vehiclePlaceholder: "Marke, Modell, Jahrgang, Kilometerstand",
-        messagePlaceholder: "Zustand, Ausstattung, Servicehistorie, Preisvorstellung – alles, was uns hilft.",
-        phoneRequired: false,
-      };
-    case "kaufinteresse":
-      return {
-        vehicleLabel: "Fahrzeug oder Inserat-Link",
-        vehiclePlaceholder: "z. B. Porsche 911 GT3",
-        messagePlaceholder: "Was möchten Sie über das Fahrzeug wissen?",
-        phoneRequired: false,
-      };
-    default:
-      return {
-        vehicleLabel: "Fahrzeug oder Inserat-Link",
-        vehiclePlaceholder: "Falls es um ein bestimmtes Fahrzeug geht",
-        messagePlaceholder: "Wie können wir Ihnen helfen?",
-        phoneRequired: false,
-      };
-  }
+const defaultCopy: ReasonCopy = {
+  vehicleLabel: "Fahrzeug oder Link zum Inserat",
+  vehiclePlaceholder: "Zum Beispiel Porsche 911 GT3",
+  messagePlaceholder: "Was möchten Sie wissen?",
+  phoneRequired: false,
+};
+
+const copyByReason: Partial<Record<ContactReason, Partial<ReasonCopy>>> = {
+  probefahrt: { messagePlaceholder: "Wann passt es Ihnen? Am besten nennen Sie zwei oder drei Termine." },
+  termin: { messagePlaceholder: "Wann möchten Sie vorbeikommen? Am besten nennen Sie zwei oder drei Termine." },
+  rueckruf: { messagePlaceholder: "Worum geht es, und wann erreichen wir Sie am besten?", phoneRequired: true },
+  import: {
+    vehicleLabel: "Wunschauto",
+    vehiclePlaceholder: "Marke, Modell, Ausstattung",
+    messagePlaceholder: "Budget, Farbe, Zeitrahmen: Was ist Ihnen wichtig?",
+  },
+  kommission: {
+    vehicleLabel: "Ihr Auto",
+    vehiclePlaceholder: "Marke, Modell, Jahrgang, Kilometerstand",
+    messagePlaceholder: "Zustand, Ausstattung, Service und Ihre Preisvorstellung",
+  },
+  finanzierung: { messagePlaceholder: "Wie viel möchten Sie anzahlen, und über welche Laufzeit?" },
+};
+
+/** Labels and hints that adapt to the selected reason. */
+export function reasonCopy(reason: ContactReason): ReasonCopy {
+  return { ...defaultCopy, ...copyByReason[reason] };
 }
 
 export type ContactValues = {
@@ -83,7 +64,7 @@ export type ContactValues = {
   fahrzeug: string;
   nachricht: string;
   datenschutz: boolean;
-  /** Honeypot – must stay empty. */
+  /** Honeypot, must stay empty. */
   website: string;
 };
 
@@ -109,12 +90,12 @@ export function validateContact(values: ContactValues): ContactErrors {
   else if (name.length < 2) errors.name = "Bitte geben Sie Ihren vollständigen Namen an.";
 
   if (!email) errors.email = "Bitte geben Sie Ihre E-Mail-Adresse an.";
-  else if (!emailPattern.test(email)) errors.email = "Bitte prüfen Sie die E-Mail-Adresse – zum Beispiel name@beispiel.ch.";
+  else if (!emailPattern.test(email)) errors.email = "Bitte prüfen Sie die E-Mail-Adresse, zum Beispiel name@beispiel.ch.";
 
   const digits = phone.replace(/\D/g, "").length;
   if (!phone && phoneRequired) errors.telefon = "Für einen Rückruf benötigen wir Ihre Telefonnummer.";
   else if (phone && (!phonePattern.test(phone) || digits < 7 || digits > 15))
-    errors.telefon = "Bitte prüfen Sie die Telefonnummer – zum Beispiel +41 44 123 45 67.";
+    errors.telefon = "Bitte prüfen Sie die Telefonnummer, zum Beispiel +41 44 123 45 67.";
 
   if (!values.nachricht.trim()) errors.nachricht = "Bitte schreiben Sie uns kurz, worum es geht.";
 
@@ -126,7 +107,7 @@ export function validateContact(values: ContactValues): ContactErrors {
 /** Subject line used for e-mail notifications (endpoint, Netlify and mailto). */
 export function contactSubject(values: Pick<ContactValues, "anliegen" | "name">): string {
   const name = values.name.trim();
-  return `${reasonLabel(values.anliegen)} – Anfrage über castellana.ch${name ? ` von ${name}` : ""}`;
+  return `${reasonLabel(values.anliegen)}: Anfrage über castellana.ch${name ? ` von ${name}` : ""}`;
 }
 
 /** Flat, human-readable payload (labels instead of keys) for every transport. */

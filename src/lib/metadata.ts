@@ -6,13 +6,13 @@ const shareImage = {
   url: "/opengraph-image.jpg",
   width: 1200,
   height: 630,
-  alt: "Castellana Automobile AG – Automobile Leidenschaft seit 1983, Thalwil am Zürichsee",
+  alt: "Grüner Porsche 911 GT3 RS im Showroom der Castellana Automobile AG in Thalwil (3D-Visualisierung)",
 };
 
 /**
  * Per-page metadata incl. Open Graph/Twitter.
  *
- * Why: a page that sets its own `openGraph` replaces the layout's object completely —
+ * Why: a page that sets its own `openGraph` replaces the layout's object completely,
  * including the file-based share image. Without per-page `openGraph`, every sub-page
  * inherits the home page's og:title and og:url. This helper sets both correctly.
  *

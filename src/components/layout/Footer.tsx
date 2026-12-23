@@ -1,143 +1,99 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { addressLine, formatSlots, legalNavigation, navigation, site } from "@/content/site";
+import { addressLine, legalNavigation, navigation, site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { ArrowUpRight } from "@/components/ui/Icons";
-import { FooterWordmark } from "@/components/motion/FooterWordmark";
+import { Render } from "@/components/ui/Render";
 import { NewsletterForm } from "./NewsletterForm";
 
-const linkClass = "inline-flex min-h-9 items-center text-muted transition-colors hover:text-fg";
+const item = "link inline-flex min-h-11 items-center py-1.5 leading-snug decoration-transparent";
 
-function ColumnTitle({ children }: { children: ReactNode }) {
-  return <h2 className="mb-5 text-eyebrow font-semibold uppercase text-subtle">{children}</h2>;
-}
-
+/**
+ * The last car of the page is still under its cover: that is where «Neu eingetroffen» signs people up.
+ * Below: navigation and short contact. Address details and hours live in «Besuch» and on /kontakt/.
+ */
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer data-surface="dark" className="tone-dark border-t border-line" aria-labelledby="footer-title">
+    <footer data-surface="dark" aria-labelledby="footer-title" className="overflow-clip">
       <h2 id="footer-title" className="sr-only">
         Fusszeile
       </h2>
-      <Container className="grid gap-14 py-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-24">
-        {/* Brand */}
-        <div className="lg:col-span-4">
-          <Link href="/" className="group/logo inline-flex text-fg" aria-label="Castellana Automobile AG – zur Startseite">
+
+      <div className="footer-stage relative">
+        <Render
+          name="cover-desk"
+          mobile="cover-mob"
+          mobileMedia="(max-width: 1119px)"
+          alt="3D-Visualisierung: ein Sportwagen unter einem Abdecktuch im dunklen Showroom"
+          sizes="100vw"
+          className="aspect-[1170/900] w-full object-cover object-bottom sm:aspect-[2/1] lg:aspect-[2400/1000] lg:object-left"
+        />
+        <Container className="lg:absolute lg:inset-0 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6">
+          <div className="max-lg:-mt-2 md:max-lg:grid md:max-lg:grid-cols-[5fr_7fr] md:max-lg:gap-x-6 lg:col-span-5 lg:col-start-8">
+            <div className="mb-7">
+              <h3 className="display text-d3">Was neu eintrifft, erfahren Sie zuerst.</h3>
+              <p className="mt-4 max-w-[32em] text-fg">Wir schreiben Ihnen, sobald ein neues Fahrzeug im Showroom steht.</p>
+            </div>
+            <NewsletterForm />
+          </div>
+        </Container>
+      </div>
+
+      <Container className="mt-14 grid gap-x-6 gap-y-10 pb-12 md:mt-16 md:grid-cols-12 lg:mt-0 lg:pt-16 lg:pb-16">
+        <div className="md:col-span-5">
+          <Link href="/" className="-m-2 inline-flex min-h-11 items-center p-2" aria-label="Castellana Automobile AG, zur Startseite">
             <Logo className="h-5 w-auto" />
           </Link>
-          <p className="mt-8 max-w-xs font-display text-[1.75rem] leading-[1.15] tracking-tight text-fg">
-            Premium- und Sportwagen am Zürichsee. Persönlich seit {site.history.since}.
-          </p>
-          <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted">
-            Wir beraten Sie auf {site.languages.slice(0, -1).join(", ")} und {site.languages.at(-1)}.
-          </p>
+          <address className="mt-4 text-small not-italic">
+            <span className="block text-muted">{addressLine}</span>
+            <a href={site.phone.href} className={`${item} mr-6`}>
+              {site.phone.display}
+            </a>
+            <a href={site.email.href} className={item}>
+              {site.email.display}
+            </a>
+          </address>
         </div>
 
-        {/* Navigation */}
-        <nav aria-label="Fusszeilennavigation" className="lg:col-span-2">
-          <ColumnTitle>Navigation</ColumnTitle>
-          <ul className="space-y-0.5 text-sm">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={linkClass}>
-                  {item.label}
+        <nav aria-label="Fusszeilennavigation" className="md:col-span-7">
+          <ul className="grid grid-cols-2 items-start gap-x-6 text-small sm:grid-cols-3">
+            {navigation.map((entry) => (
+              <li key={entry.href}>
+                <Link href={entry.href} className={item}>
+                  {entry.href === "/partner/" ? "Partner und Finanzierung" : entry.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={site.links.autoscout} target="_blank" rel="noopener noreferrer" className={item}>
+                AutoScout24
+                <span className="sr-only"> (öffnet in neuem Fenster)</span>
+              </a>
+            </li>
           </ul>
         </nav>
 
-        {/* Contact + hours */}
-        <div className="lg:col-span-3">
-          <ColumnTitle>Kontakt</ColumnTitle>
-          <address className="space-y-0.5 text-sm not-italic">
-            <p className="text-fg">{site.name}</p>
-            <p className="text-muted">{addressLine}</p>
-            <p>
-              <a href={site.phone.href} className={`${linkClass} tabular`}>
-                {site.phone.display}
-              </a>
-            </p>
-            <p>
-              <a href={site.email.href} className={linkClass}>
-                {site.email.display}
-              </a>
-            </p>
-          </address>
-          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-sm tabular">
-            {site.hours.map((h) => (
-              <div key={h.label} className="contents">
-                <dt className="text-subtle">{h.label}</dt>
-                <dd className="text-muted">
-                  {h.slots.length === 0
-                    ? formatSlots(h.slots)
-                    : h.slots.map(([from, to]) => (
-                        <span key={from} className="block">
-                          {from} – {to}
-                        </span>
-                      ))}
-                </dd>
-              </div>
+        <div className="flex flex-col gap-x-10 gap-y-1 border-t border-line pt-4 text-small text-muted md:col-span-12 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {year} {site.legal.company}, <span className="whitespace-nowrap">UID {site.legal.uid}</span>
+          </p>
+          <ul className="flex flex-wrap items-center gap-x-7 md:shrink-0">
+            {legalNavigation.map((entry) => (
+              <li key={entry.href}>
+                <Link href={entry.href} className={item}>
+                  {entry.label}
+                </Link>
+              </li>
             ))}
-          </dl>
-          {site.hoursNote.enabled && <p className="mt-3 text-xs text-muted">{site.hoursNote.text}</p>}
-        </div>
-
-        {/* Newsletter + links */}
-        <div className="lg:col-span-3">
-          <ColumnTitle>Neu eingetroffen</ColumnTitle>
-          <NewsletterForm />
-          <ul className="mt-6 space-y-0.5 text-sm">
             <li>
-              <a href={site.links.autoscout} target="_blank" rel="noopener noreferrer" className={`${linkClass} gap-1.5`}>
-                Bestand auf AutoScout24 <ArrowUpRight className="size-3.5" />
-                <span className="sr-only">(öffnet in neuem Fenster)</span>
+              <a href={site.links.eqiro} target="_blank" rel="noopener noreferrer" className={item}>
+                Website: Eqiro
+                <span className="sr-only"> (öffnet in neuem Fenster)</span>
               </a>
-            </li>
-            <li>
-              <a href={site.links.googleMaps} target="_blank" rel="noopener noreferrer" className={`${linkClass} gap-1.5`}>
-                Google-Bewertungen ({site.rating.value} ★) <ArrowUpRight className="size-3.5" />
-                <span className="sr-only">(öffnet in neuem Fenster)</span>
-              </a>
-            </li>
-            <li>
-              <Link href="/partner/" className={linkClass}>
-                Partner & Finanzierung
-              </Link>
             </li>
           </ul>
         </div>
       </Container>
-
-      <div className="border-t border-line">
-        <Container className="flex flex-col gap-4 py-6 text-xs text-subtle md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {site.legal.company} · UID {site.legal.uid}
-          </p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1">
-            {legalNavigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="inline-flex min-h-9 items-center transition-colors hover:text-fg">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <a
-                href={site.links.eqiro}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-9 items-center transition-colors hover:text-fg"
-              >
-                Website: Eqiro
-              </a>
-            </li>
-          </ul>
-        </Container>
-      </div>
-
-      <FooterWordmark />
     </footer>
   );
 }

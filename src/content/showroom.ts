@@ -1,57 +1,30 @@
-/**
- * Page copy for /showroom/. Facts come from `site.ts` / BRIEF.md.
- */
 import type { MediaSlug } from "./media";
-import { site } from "./site";
 
-export type GalleryLayout = "feature" | "side" | "portrait" | "wide";
+/** Copy for /showroom. The photos are the client's own (Schützenstrasse 7, Thalwil). */
 
-export type GalleryPhoto = {
-  media: MediaSlug;
-  layout: GalleryLayout;
-  /** object-position for the cropped tile */
-  position?: string;
-  /** Overrides the default alt text from media.ts */
-  alt?: string;
-};
+export type ShowroomPhoto = { media: MediaSlug; alt: string };
 
-/** The client's own showroom photos (1024 px originals — tiles stay well below that width). */
-export const showroomPhotos: GalleryPhoto[] = [
-  { media: "showroom-lamborghini", layout: "feature", position: "50% 60%" },
-  { media: "showroom-mclaren", layout: "side", position: "62% 50%" },
-  { media: "showroom-detail", layout: "portrait", position: "28% 50%" },
-  { media: "showroom-cockpit", layout: "portrait", position: "48% 50%" },
-  { media: "showroom-aston-martin", layout: "portrait", position: "52% 50%" },
-  { media: "showroom-maserati", layout: "wide", position: "50% 55%" },
-];
-
-export const showroomExpectations = [
+/** Two mirrored rows: one large picture plus two small ones, all 3:2. */
+export const showroomRows: { large: ShowroomPhoto; small: [ShowroomPhoto, ShowroomPhoto] }[] = [
   {
-    title: "Showroom",
-    text: "Regelmässig neue Fahrzeuge, präsentiert mit viel Glanz – und genug Ruhe, um sie in Ihrem Tempo zu entdecken.",
+    large: { media: "showroom-lamborghini", alt: "Weisser Lamborghini Gallardo vor der weissen Wand mit dem Castellana-Schild" },
+    small: [
+      { media: "showroom-maserati", alt: "Zwei blaue Maserati GranCabrio im Showroom, darüber die Galerie mit den Büros" },
+      { media: "showroom-cockpit", alt: "Cockpit eines Porsche Cayenne mit schwarzem Lederlenkrad" },
+    ],
   },
   {
-    title: `Lagerhalle mit ${site.stock.warehouse}+ Fahrzeugen`,
-    text: `Direkt vor Ort warten über ${site.stock.warehouse} weitere aufbereitete Fahrzeuge. Gerne zeigen wir Ihnen auch Modelle, die gerade nicht im Showroom stehen.`,
-  },
-  {
-    title: "Beratung & Probefahrt",
-    text: "Wir nehmen uns Zeit für Ihre Fragen. Probefahrten vereinbaren Sie am einfachsten vorab – telefonisch oder über das Kontaktformular.",
+    large: { media: "showroom-mclaren", alt: "Oranger McLaren mit offenen Flügeltüren unter dem Leuchtschild «castellana.ch»" },
+    small: [
+      { media: "showroom-aston-martin", alt: "Aston Martin V8 Vantage S von hinten, dahinter ein oranger McLaren und ein roter Ferrari" },
+      { media: "showroom-detail", alt: "Rücklicht und Lüftungsgitter eines Ferrari aus der Nähe" },
+    ],
   },
 ];
 
-/**
- * Directions. Kept deliberately general — verified: Thalwil lies on the left shore of
- * Lake Zurich and has an S-Bahn station. No walking times or parking specifics until
- * confirmed by the client.
- */
-export const showroomDirections = [
-  {
-    title: "Mit dem Auto",
-    text: "Thalwil liegt am linken Zürichseeufer, rund 15 Autominuten von Zürich. Die Route öffnen Sie mit einem Klick in Google Maps oder Apple Karten.",
-  },
-  {
-    title: "Mit dem Zug",
-    text: "Mit der S-Bahn bis Bahnhof Thalwil – von dort sind es gut 20 Minuten zu Fuss oder wenige Minuten mit Bus oder Taxi.",
-  },
+/** Titles checked against the videos themselves (YouTube oEmbed, 20.11.2026), not taken from the old site. */
+export const videos: { id: string; title: string; text: string }[] = [
+  { id: "bVMyvLQfwQ8", title: "Rundgang durch den Showroom", text: "Unser Firmenporträt" },
+  { id: "NU1DGvBoPu0", title: "So laufen Import und Kommission", text: "Kurzfilm über unsere beiden Dienstleistungen" },
+  { id: "4r49EJO_irE", title: "Automobil Revue zu Besuch", text: "TV-Beitrag aus dem Jahr 2011" },
 ];

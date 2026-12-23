@@ -1,56 +1,58 @@
 /**
  * Single source of truth for all company facts (see BRIEF.md).
- * Never hard-code addresses, phone numbers, hours or figures in components —
+ * Never hard-code addresses, phone numbers, hours or figures in components,
  * import them from here.
  */
 
-export type NavItem = { label: string; href: string; description?: string };
+export type NavItem = { label: string; href: string };
+
+/** [opens, closes] in 24h format */
+export type Slot = [string, string];
 
 export type OpeningHours = {
   label: string;
   /** schema.org day names for JSON-LD */
   days: Array<"Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday">;
-  /** [opens, closes] in 24h format; empty = closed */
-  slots: Array<[string, string]>;
+  /** Empty = closed */
+  slots: Slot[];
 };
 
 export type TeamMember = {
   name: string;
   role: string;
-  /** ISO-like short codes as listed on the old site */
+  /** Short codes as listed on the old site */
   languages: string[];
-  /** Path under /public (180×249 px originals — display small) or null for a monogram. */
+  /** Path under /public. Originals are 180×249 px, so never show them larger than that. */
   photo: string | null;
 };
 
-export type Job = { title: string; pdf: string | null; note?: string };
+export type Job = { title: string; pdf: string | null };
 
 export type Partner = {
   name: string;
   role: string;
   address: string;
   phone: { display: string; href: string };
-  logo: string;
+  url?: string;
 };
 
 export type FaqItem = { question: string; answer: string };
-
-export type Video = { id: string; title: string };
 
 export const site = {
   name: "Castellana Automobile AG",
   shortName: "Castellana",
   domain: "castellana.ch",
   url: "https://castellana.ch",
-  claim: "Premium-, Luxus- und Sportfahrzeuge in Thalwil am Zürichsee.",
   description:
-    "Castellana Automobile AG in Thalwil: Premium-, Luxus- und Sportfahrzeuge von Porsche, Ferrari, Mercedes-AMG, Lamborghini und mehr. Rund 200 Fahrzeuge vor Ort, Direktimport und Kommissionsverkauf – persönlich beraten seit 1983.",
+    "Sportwagen von Porsche, Ferrari, Lamborghini, Aston Martin und Mercedes-AMG in Thalwil am Zürichsee. Dazu Direktimport aus der EU und den USA, Verkauf in Kommission und Leasing. Familie Castellana, seit 1983.",
+  /** Headline of the home page, also printed on the share image (`npm run icons`) */
+  shareHeadline: "Ihr nächster Sportwagen steht schon in Thalwil.",
   legal: {
     company: "Castellana Automobile AG",
     form: "Aktiengesellschaft",
     seat: "Thalwil ZH",
     uid: "CHE-201.688.026",
-    commercialRegister: "Handelsregister des Kantons Zürich, CH-020.3.044.756-1",
+    commercialRegister: { office: "Handelsregister des Kantons Zürich", number: "CH-020.3.044.756-1" },
   },
   history: {
     /** Antonio Castellana has been in the car business since */
@@ -75,7 +77,7 @@ export const site = {
 
   hours: [
     {
-      label: "Montag – Freitag",
+      label: "Montag bis Freitag",
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       slots: [
         ["08:00", "12:00"],
@@ -85,10 +87,15 @@ export const site = {
     { label: "Samstag", days: ["Saturday"], slots: [["09:00", "16:00"]] },
     { label: "Sonntag", days: ["Sunday"], slots: [] },
   ] satisfies OpeningHours[],
-  /** Seasonal note, e.g. for 24./31. December. Shown only when enabled. */
-  hoursNote: { enabled: false, text: "24. und 31. Dezember: 09:00 – 12:00 Uhr" },
+  /**
+   * Days with other hours, «month-day». The live status uses them; public holidays are closed anyway (src/lib/opening.ts).
+   * [PRÜFEN] Both days come from the old website, check every December. Closed on a day: [].
+   */
+  specialDays: { "12-24": [["09:00", "12:00"]], "12-31": [["09:00", "12:00"]] } as Record<string, Slot[]>,
+  /** Note under the table of hours, for the weeks before those days. Shown only when enabled. */
+  hoursNote: { enabled: false, text: "24. und 31. Dezember: 09:00 bis 12:00 Uhr" },
 
-  languages: ["Deutsch", "English", "Español", "Français", "Italiano", "Português"],
+  languages: ["Deutsch", "Englisch", "Spanisch", "Französisch", "Italienisch", "Portugiesisch"],
 
   links: {
     autoscout: "https://www.autoscout24.ch/de/s/seller-60849",
@@ -104,131 +111,78 @@ export const site = {
   autoscoutWidget: {
     configId: "2054",
     language: "de",
-    entryPoint: "search",
     script: "https://www.autoscout24.ch/assets/hci/v2/hci.current.js",
+    /** The only host AutoScout24 lets us embed the search on: no www, no preview address, no localhost. */
+    host: "castellana.ch",
   },
 
-  rating: { value: 4.6, count: 391, source: "Google" },
+  /** Google rating. Not pulled live yet, therefore always shown with its date. */
+  rating: { value: 4.6, count: 391, source: "Google", asOf: "19.11.2026" },
 
   stock: {
-    /** Live count on AutoScout24 (19.11.2026) */
+    /** Live count on AutoScout24. Read it through `getStock()` (src/content/vehicles.ts), never hard-code it. */
     cars: 175,
-    campers: 2,
-    /** Vehicles on site incl. warehouse */
-    onSite: 200,
-    warehouse: 100,
-    priceRange: "CHF 40’000 bis 250’000+",
-    brands: [
-      "Porsche",
-      "Ferrari",
-      "Mercedes-AMG",
-      "Lamborghini",
-      "Audi RS",
-      "BMW M",
-      "Range Rover",
-      "Bentley",
-      "Maserati",
-    ],
-  },
-
-  stats: [
-    { value: "175", label: "Fahrzeuge im Bestand" },
-    { value: "40+", label: "Jahre Erfahrung, seit 1983" },
-    { value: "4.6", suffix: "★", label: "Google · 391 Bewertungen" },
-    { value: "6", label: "Sprachen im Betrieb" },
-  ],
-
-  quality: {
-    statement:
-      "Alle unsere Fahrzeuge sind garantiert unfallfrei, enthalten Werksgarantie oder ein Garantiepaket von 12 Monaten, sind ab MFK und servicegepflegt.",
-    items: [
-      { title: "Garantiert unfallfrei", text: "Jedes Fahrzeug wird vor dem Verkauf geprüft – ohne Kompromisse." },
-      { title: "Werksgarantie oder 12 Monate", text: "Werksgarantie oder ein Garantiepaket von 12 Monaten inklusive." },
-      { title: "Ab MFK", text: "Frisch vorgeführt und bereit für die Schweizer Strasse." },
-      { title: "Servicegepflegt", text: "Lückenlos gewartet und sorgfältig aufbereitet." },
-    ],
-  },
-
-  quote: {
-    text: "Bei uns sind Sie nicht ein Kunde, sondern ein Freund.",
-    author: "Antonio Castellana",
-    role: "Inhaber, seit 1983 in der Autobranche",
-  },
-
-  about:
-    "Die Castellana Automobile AG ist seit über 30 Jahren in der Automobilbranche tätig und auf Fahrzeuge im Premiumbereich spezialisiert. Kerngeschäft ist der Direktimport von Top-Fahrzeugen zu Top-Preisen; vor Ort präsentieren wir rund 200 Fahrzeuge. Unser ganzes Wissen und unsere langjährige Erfahrung setzen wir für die langfristige Zufriedenheit unserer Kundinnen und Kunden ein.",
-
-  showroom:
-    "Unser Showroom in Thalwil vermittelt eine heimische und einzigartige Atmosphäre. Luxuriöse Fahrzeuge, höchste Technik und viel Glanz wecken Emotionen – und sorgen nebst dem freundschaftlichen Kundenkontakt dafür, dass Sie sich bei uns wohlfühlen. Regelmässig stehen neue Fahrzeuge zur Auswahl, in einer weiteren Lagerhalle vor Ort über 100 weitere aufbereitete Fahrzeuge.",
-
-  importSteps: [
-    { title: "Dokumente", text: "Wir organisieren alle Dokumente für einen reibungslosen Import." },
-    { title: "Transport & Verzollung", text: "Wir organisieren den Transport bis in die Schweiz – inklusive Verzollung." },
-    { title: "MFK-Kontrolle", text: "Das Fahrzeug wird vorgeführt und auf Sie zugelassen." },
-    { title: "Übergabe", text: "Wir garantieren Ihnen eine schlüsselfertige Übergabe." },
-  ],
-
-
-  commission: {
-    quote: { text: "Wir übernehmen für Sie die Abwicklung von A bis Z.", author: "Antonio Castellana" },
+    asOf: "23.12.2026",
+    /** Prepared cars in the hall next to the showroom, «über 100» on the old site. [PRÜFEN] part of the total? */
+    hall: 100,
   },
 
   team: [
-    { name: "Antonio Castellana", role: "Geschäftsführer und Inhaber, seit 1983 in der Autobranche", languages: ["DE", "EN", "FR", "IT", "ES"], photo: "/images/team/8-antonio-castellana.jpg" },
-    { name: "Nino Castellana", role: "Stv. Geschäftsführer / Verkaufsberater, BSc Betriebsökonomie", languages: ["DE", "EN", "FR", "IT"], photo: "/images/team/11-nino-castellana.jpg" },
+    { name: "Antonio Castellana", role: "Geschäftsführer und Inhaber", languages: ["DE", "EN", "FR", "IT", "ES"], photo: "/images/team/8-antonio-castellana.jpg" },
+    { name: "Nino Castellana", role: "Stv. Geschäftsführer und Verkaufsberater, BSc Betriebsökonomie", languages: ["DE", "EN", "FR", "IT"], photo: "/images/team/11-nino-castellana.jpg" },
     { name: "Myrta Castellana", role: "Buchhaltung", languages: ["DE", "EN", "FR", "IT"], photo: "/images/team/9-myrta-castellana.jpg" },
-    { name: "Laura Castellana", role: "Marketing, MA Publizistik & Kommunikationswissenschaft", languages: ["DE", "EN", "FR", "IT", "RU", "ES"], photo: "/images/team/25-laura-castellana.png" },
+    { name: "Laura Castellana", role: "Marketing, MA Publizistik und Kommunikationswissenschaft", languages: ["DE", "EN", "FR", "IT", "RU", "ES"], photo: "/images/team/25-laura-castellana.png" },
     { name: "Giuseppe Catania", role: "Verkaufsberater", languages: ["DE", "FR", "IT"], photo: "/images/team/52-giuseppe-catania.jpg" },
-    { name: "Victor Olivier", role: "Verkaufsberater & Kaufm. Angestellter", languages: ["DE", "EN", "FR"], photo: null },
-    { name: "Kevin Laubi", role: "Assistent Buchhaltung & Geschäftsleitung", languages: ["DE", "EN"], photo: null },
+    { name: "Victor Olivier", role: "Verkaufsberater und kaufmännischer Angestellter", languages: ["DE", "EN", "FR"], photo: null },
+    { name: "Kevin Laubi", role: "Assistent Buchhaltung und Geschäftsleitung", languages: ["DE", "EN"], photo: null },
     { name: "Manuel Bianco", role: "Fahrzeugaufbereiter", languages: ["DE", "IT"], photo: null },
     { name: "Jacopo Grazioli", role: "Fahrzeugaufbereiter", languages: ["DE", "IT"], photo: null },
-    { name: "Andrea Chilelli", role: "Automechaniker / Allrounder", languages: ["DE", "IT"], photo: null },
-    { name: "Leo", role: "Wachhund – Welpen-Spielgruppe Langnau am Albis, Ausbildung zum Wachhund", languages: [], photo: "/images/team/14-leo.png" },
+    { name: "Andrea Chilelli", role: "Automechaniker und Allrounder", languages: ["DE", "IT"], photo: null },
   ] satisfies TeamMember[],
+
+  /** The dog. 123×136 px cut-out. */
+  dog: { name: "Leo", photo: { src: "/images/team/14-leo.png", width: 123, height: 136 } },
 
   jobs: [
     { title: "Automobilmechatroniker/in", pdf: "/pdf/Automobilmechatroniker.pdf" },
     { title: "Fahrzeugaufbereiter/in", pdf: "/pdf/Fahrzeugaufbereiter.pdf" },
-    { title: "Automobil-Verkaufsassistent/in", pdf: null, note: "Bewerbung bitte per E-Mail an info@castellana.ch" },
+    { title: "Automobil-Verkaufsassistent/in", pdf: null },
   ] satisfies Job[],
 
   partners: [
-    { name: "Mercedes-Benz Automobile AG", role: "Markenvertretung", address: "Seestrasse 153, 8712 Stäfa", phone: { display: "+41 44 928 13 13", href: "tel:+41449281313" }, logo: "/images/partners/1-mercedes-benz-automobile-ag.jpg" },
-    { name: "The RE/MAX Collection", role: "Immobilien", address: "Seestrasse 142, 8806 Bäch", phone: { display: "+41 79 531 76 30", href: "tel:+41795317630" }, logo: "/images/partners/6-the-re-max-collection.png" },
-    { name: "Alphera Financial Services", role: "Leasing & Finanzierung (BMW Group)", address: "Industriestrasse 20, 8157 Dielsdorf", phone: { display: "+41 58 269 66 66", href: "tel:+41582696666" }, logo: "/images/partners/2-alphera-financial-services.jpg" },
-    { name: "SEESICHT Media AG", role: "Medien & Kommunikation", address: "Böhnirainstrasse 14, 8800 Thalwil", phone: { display: "+41 44 721 91 55", href: "tel:+41447219155" }, logo: "/images/partners/3-seesicht-media-ag.jpg" },
+    { name: "Mercedes-Benz Automobile AG", role: "Markenvertretung", address: "Seestrasse 153, 8712 Stäfa", phone: { display: "+41 44 928 13 13", href: "tel:+41449281313" } },
+    { name: "The RE/MAX Collection", role: "Immobilien", address: "Seestrasse 142, 8806 Bäch", phone: { display: "+41 79 531 76 30", href: "tel:+41795317630" } },
+    { name: "Alphera Financial Services", role: "Leasing und Finanzierung (BMW Group)", address: "Industriestrasse 20, 8157 Dielsdorf", phone: { display: "+41 58 269 66 66", href: "tel:+41582696666" } },
+    { name: "SEESICHT Media AG", role: "Medien und Kommunikation", address: "Böhnirainstrasse 14, 8800 Thalwil", phone: { display: "+41 44 721 91 55", href: "tel:+41447219155" } },
   ] satisfies Partner[],
-
-  videos: [
-    { id: "4r49EJO_irE", title: "Castellana in der Automobil Revue" },
-    { id: "NU1DGvBoPu0", title: "Autoimport & Kommissionsverkauf erklärt" },
-    { id: "bVMyvLQfwQ8", title: "Castellana Automobile – Firmenporträt" },
-  ] satisfies Video[],
-
-  newsletter: {
-    text: "Erhalten Sie als Erste/r Informationen über neu eingetroffene Fahrzeuge.",
-  },
 
   /** Promo bar above the header. Keep disabled unless a campaign is running. */
   promo: {
     enabled: false,
     text: "Leasing-Aktion: Konditionen auf Anfrage",
     href: "/kontakt/",
-    linkLabel: "Mehr erfahren",
+    linkLabel: "Konditionen anfragen",
   },
-
 } as const;
 
-/** Primary navigation (header, mobile menu, footer). Trailing slashes match `trailingSlash: true`. */
+/** Header + mobile menu. «Fahrzeuge» is rendered as the primary item; Showroom and Kontakt are merged, Partner lives in the footer. */
+export const primaryNavigation: NavItem[] = [
+  { label: "Fahrzeuge", href: "/fahrzeuge/" },
+  { label: "Import", href: "/import/" },
+  { label: "Kommission", href: "/kommission/" },
+  { label: "Über uns", href: "/ueber-uns/" },
+  { label: "Showroom & Kontakt", href: "/kontakt/" },
+];
+
+/** Full list (footer, sitemap). Trailing slashes match `trailingSlash: true`. */
 export const navigation: NavItem[] = [
-  { label: "Fahrzeuge", href: "/fahrzeuge/", description: "Über 175 Fahrzeuge im Bestand" },
-  { label: "Über uns", href: "/ueber-uns/", description: "Familienbetrieb seit 1983" },
-  { label: "Showroom", href: "/showroom/", description: "Klein aber fein, in Thalwil" },
-  { label: "Import", href: "/import/", description: "Direktimport aus EU und USA" },
-  { label: "Kommission", href: "/kommission/", description: "Wir verkaufen Ihr Fahrzeug" },
-  { label: "Partner", href: "/partner/", description: "Finanzierung, Leasing & mehr" },
-  { label: "Kontakt", href: "/kontakt/", description: "Beratung & Probefahrt" },
+  { label: "Fahrzeuge", href: "/fahrzeuge/" },
+  { label: "Über uns", href: "/ueber-uns/" },
+  { label: "Showroom", href: "/showroom/" },
+  { label: "Import", href: "/import/" },
+  { label: "Kommission", href: "/kommission/" },
+  { label: "Partner", href: "/partner/" },
+  { label: "Kontakt", href: "/kontakt/" },
 ];
 
 export const legalNavigation: NavItem[] = [
@@ -238,9 +192,3 @@ export const legalNavigation: NavItem[] = [
 
 /** «Schützenstrasse 7, 8800 Thalwil» */
 export const addressLine = `${site.address.street}, ${site.address.zip} ${site.address.city}`;
-
-/** «08:00 – 12:00 · 13:30 – 18:30» or «Geschlossen» */
-export function formatSlots(slots: ReadonlyArray<readonly [string, string]>): string {
-  if (slots.length === 0) return "Geschlossen";
-  return slots.map(([from, to]) => `${from} – ${to}`).join(" · ");
-}
