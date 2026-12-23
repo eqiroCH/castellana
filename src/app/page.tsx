@@ -3,8 +3,6 @@ import { Hero } from "@/components/hero/Hero";
 import { Stock } from "@/components/home/Stock";
 import { Import } from "@/components/home/Import";
 import { Commission } from "@/components/home/Commission";
-import { Finance } from "@/components/home/Finance";
-import { Showroom } from "@/components/home/Showroom";
 import { Family } from "@/components/home/Family";
 import { Visit } from "@/components/home/Visit";
 
@@ -20,8 +18,6 @@ export default function HomePage() {
       <Stock />
       <Import />
       <Commission />
-      <Finance />
-      <Showroom />
       <Family />
       <Visit />
     </>

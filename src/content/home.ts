@@ -1,6 +1,6 @@
 /** Copy that belongs to the home page only. Facts come from site.ts. */
 
-/** The six steps of an import, in order. One lamp each in the import scene, same list on /import. */
+/** The six steps of an import, in order: one container each on the home page. */
 export const importSteps = [
   { title: "Preisvergleich", text: "Wir stellen Angebote aus der EU und den USA dem Schweizer Preis gegenüber, bevor Sie sich entscheiden." },
   { title: "Einkauf", text: "Stimmt der Preis, kaufen wir das Fahrzeug für Sie ein." },

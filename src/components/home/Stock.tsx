@@ -1,64 +1,13 @@
 import Link from "next/link";
-import { brands, getLatestVehicles, getStock, leasingNotice, stockHref, vehicleHref, type Vehicle } from "@/content/vehicles";
+import { brands, getLatestVehicles, getStock, leasingNotice, stockHref } from "@/content/vehicles";
 import { ExitBar } from "@/components/sections/ExitBar";
 import { Container } from "@/components/ui/Container";
-import { Photo } from "@/components/ui/Photo";
+import { TextLink } from "@/components/ui/TextLink";
 import { Todo } from "@/components/ui/Todo";
-import { formatChf, formatKm, formatNumber } from "@/lib/format";
 import { numberWordCapital } from "@/lib/words";
+import { StockStage } from "./StockStage";
 
-/*
- * Bestand: a series, not a card kit. Castellana photographs every car on the same spot, in the room of the hero, so the photos
- * stand next to each other without a gap like bays of one building. Data and photos come from src/content/vehicles.ts.
- */
-
-function Bay({ vehicle }: { vehicle: Vehicle }) {
-  const { id, make, model, firstRegistration, mileageKm, powerPs, priceChf, leasingChf, arrivedAt, photo } = vehicle;
-  return (
-    <li className="bay">
-      {photo ? (
-        <Photo media={photo} sizes="(min-width: 1600px) 400px, (min-width: 900px) 25vw, 50vw" className="aspect-[4/3] w-full object-cover" />
-      ) : (
-        <div className="aspect-[4/3] w-full bg-concrete" />
-      )}
-      <div className="bay-data">
-        <h3>
-          <Link href={vehicleHref(id)} className="bay-link block">
-            <span className="block text-small text-muted">{make}</span> <span className="display block text-d4">{model}</span>
-          </Link>
-        </h3>
-        <dl className="mt-3 flex flex-wrap gap-x-4 text-small tabular">
-          <div>
-            <dt className="sr-only">Erstzulassung</dt>
-            <dd>{firstRegistration ?? "Jahrgang auf Anfrage"}</dd>
-          </div>
-          {mileageKm != null && (
-            <div>
-              <dt className="sr-only">Kilometerstand</dt>
-              <dd>{formatKm(mileageKm)}</dd>
-            </div>
-          )}
-          {powerPs != null && (
-            <div>
-              <dt className="sr-only">Leistung</dt>
-              <dd>{formatNumber(powerPs)} PS</dd>
-            </div>
-          )}
-        </dl>
-        <p className="bay-price display mt-4 whitespace-nowrap tabular">{priceChf != null ? formatChf(priceChf) : "Auf Anfrage"}</p>
-        <p className="mt-1 text-small text-muted">
-          {leasingChf != null && <>Leasing {formatChf(leasingChf)} pro Monat*</>}
-          {arrivedAt && (
-            <span className="block">
-              Eingetroffen am <time dateTime={arrivedAt}>{new Date(arrivedAt).toLocaleDateString("de-CH")}</time>
-            </span>
-          )}
-        </p>
-      </div>
-    </li>
-  );
-}
-
+/** Bestand: one car in the light, eight to choose from, then terms, brands and the red way out to the whole stock. */
 export function Stock() {
   const { total, asOf, byBrand } = getStock();
   const vehicles = getLatestVehicles(8);
@@ -66,56 +15,57 @@ export function Stock() {
   const dated = vehicles.length > 0 && vehicles.every((v) => v.arrivedAt);
 
   return (
-    <section id="bestand" data-surface="light" aria-labelledby="bestand-title" className="pt-section">
-      <Container>
-        <div className="grid gap-x-6 gap-y-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="bestand-title" className="display text-d1 lg:col-span-8">
-            {dated ? "Neu eingetroffen." : `${numberWordCapital(vehicles.length)} von ${total} Autos.`}
-          </h2>
-          <p className="text-lead lg:col-span-4">
-            Alle am selben Platz fotografiert, bei uns im Showroom. Das Auto auf dem Bild ist das Auto, das Sie kaufen.
-          </p>
-        </div>
+    <section id="bestand" data-surface="light" aria-labelledby="bestand-title">
+      <StockStage
+        vehicles={vehicles}
+        head={
+          <Container className="grid gap-x-6 gap-y-5 lg:grid-cols-12 lg:items-end">
+            <h2 id="bestand-title" className="display text-d1 lg:col-span-8">
+              {dated ? "Neu eingetroffen." : `${numberWordCapital(vehicles.length)} von ${total} Autos.`}
+            </h2>
+            <p className="text-lead lg:col-span-4">Jedes Bild zeigt genau das Auto, das Sie kaufen: Foto aus dem Inserat, nur der Raum dahinter ist 3D.</p>
+          </Container>
+        }
+      />
 
-        <nav aria-label="Bestand nach Marke" className="mt-10 mb-8 lg:mt-14 lg:mb-10">
-          <ul className="grid grid-cols-2 gap-x-6 border-t border-line sm:grid-cols-3 lg:flex lg:gap-x-11 lg:border-0">
-            {brands.map((b) => (
-              <li key={b.slug} className="border-b border-line lg:border-0">
-                <Link href={stockHref(b.slug)} className="brand-link flex min-h-12 items-center font-[520] xs:text-d4">
-                  <span className="brand-label">{b.label}</span>
-                  {byBrand?.[b.slug] != null && <span className="ml-3 font-[420] text-muted tabular max-lg:ml-auto">{byBrand[b.slug]}</span>}
-                </Link>
-              </li>
-            ))}
-            <li className="border-b border-line lg:hidden">
-              <Link href={stockHref()} className="brand-link flex min-h-12 items-center text-muted xs:text-d4">
-                <span className="brand-label">Alle Marken</span>
-              </Link>
-            </li>
-          </ul>
-          {(!byBrand || !dated) && <Todo>Anzahl pro Marke und Eingangsdatum aus dem Bestandsfeed</Todo>}
-        </nav>
-      </Container>
-
-      <ul className="bays">
-        {vehicles.map((v) => (
-          <Bay key={v.id} vehicle={v} />
-        ))}
-      </ul>
-
-      <Container className="grid gap-x-6 gap-y-8 pt-10 pb-section lg:grid-cols-12 lg:pt-16">
+      <Container className="grid gap-x-6 gap-y-14 pt-14 pb-20 lg:grid-cols-12 lg:pt-24 lg:pb-28">
         <div className="lg:col-span-7 lg:pr-12">
-          <p className="text-lead">
-            Unfallfrei, servicegepflegt, ab MFK und mit Garantie, entweder ab Werk oder als Paket über 12 Monate: Das ist bei uns die Regel. Ausnahmen stehen im
-            Inserat. Aufbereitet wird jedes Auto bei uns im Haus.
-          </p>
-          <Todo>4 von 176 Inseraten sind nicht ab MFK, 23 ohne Garantie: Häkchen vergessen oder echte Ausnahmen?</Todo>
+          <p className="display max-w-none text-d3">Unfallfrei, servicegepflegt, ab MFK und mit Garantie: Das ist bei uns die Regel. Ausnahmen stehen im Inserat.</p>
+          <p className="mt-6 text-lead text-muted">Die Garantie läuft ab Werk oder als Paket über 12 Monate. Aufbereitet wird jedes Auto bei uns im Haus.</p>
+          <Todo>Am 22.12.2026 waren 4 von 176 Inseraten nicht ab MFK und 23 ohne Garantie: Häkchen vergessen oder echte Ausnahmen?</Todo>
         </div>
-        <div className="lg:col-span-4 lg:col-start-9">
-          {hasLeasing && <p className="text-small text-muted">* {leasingNotice}</p>}
+        <div id="finanzierung" className="lg:col-span-4 lg:col-start-9">
+          <h3 className="text-d4 font-[560]">Leasing, Finanzierung, Eintausch</h3>
+          <p className="mt-3">
+            Wir rechnen Ihnen die Rate durch, bevor Sie sich entscheiden. Leasing läuft zum Beispiel über Alphera Financial Services, Ihr bisheriges Auto nehmen wir
+            in Zahlung.
+          </p>
+          <TextLink href="/partner/" className="mt-1">
+            Partner ansehen
+          </TextLink>
+          {hasLeasing && <p className="mt-6 text-small text-muted">* {leasingNotice}</p>}
           <p className="mt-3 text-small text-muted">Bestand und Preise: Stand {asOf}.</p>
         </div>
       </Container>
+
+      <nav aria-label="Bestand nach Marke" className="border-t border-line">
+        <Container>
+          <ul className="brands">
+            {brands.map((b) => (
+              <li key={b.slug}>
+                <Link href={stockHref(b.slug)} className="brand-link display text-d4">
+                  <span className="brand-label">{b.label}</span>
+                  <span className="ml-auto font-[420] text-muted tabular lg:ml-3">
+                    {byBrand[b.slug]}
+                    <span className="sr-only"> Fahrzeuge</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {!dated && <Todo className="mb-6">Zahlen und Eingangsdatum täglich aus dem Bestandsfeed statt von Hand</Todo>}
+        </Container>
+      </nav>
 
       <ExitBar href={stockHref()}>Alle {total} Fahrzeuge ansehen</ExitBar>
     </section>

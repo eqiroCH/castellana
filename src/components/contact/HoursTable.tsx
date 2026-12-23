@@ -13,7 +13,7 @@ export function HoursTable({ className }: { className?: string }) {
               <th scope="row" className="py-3 pr-4 text-left font-[420]">
                 {h.label}
               </th>
-              <td className="py-3 text-right tabular">
+              <td className="py-3 text-right whitespace-nowrap tabular">
                 {h.slots.length === 0
                   ? "geschlossen"
                   : h.slots.map(([from, to]) => (

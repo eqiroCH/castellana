@@ -2,6 +2,24 @@
 // 3D visualisations of the Thalwil showroom (scripts/showroom-3d), not photographs.
 
 export const renders = {
+  "bay-desk": {
+    "width": 3600,
+    "height": 1350,
+    "widths": [
+      1600,
+      2400,
+      3600
+    ]
+  },
+  "bay-mob": {
+    "width": 1800,
+    "height": 1350,
+    "widths": [
+      980,
+      1460,
+      1800
+    ]
+  },
   "cover-desk": {
     "width": 2400,
     "height": 1000,
@@ -145,60 +163,6 @@ export const renders = {
       2560
     ]
   },
-  "import-1": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
-  "import-2": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
-  "import-3": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
-  "import-4": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
-  "import-5": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
-  "import-6": {
-    "width": 2560,
-    "height": 1024,
-    "widths": [
-      1280,
-      1920,
-      2560
-    ]
-  },
   "mob-castellana-rot-nacht": {
     "width": 1170,
     "height": 1620,
@@ -325,6 +289,46 @@ export const renders = {
     "widths": [
       960,
       1920
+    ]
+  },
+  "yard": {
+    "width": 3600,
+    "height": 1800,
+    "widths": [
+      1600,
+      2400,
+      3600
+    ]
+  },
+  "yard-aus": {
+    "width": 3600,
+    "height": 1800,
+    "widths": [
+      1400
+    ]
+  },
+  "yard-box": {
+    "width": 1200,
+    "height": 1448,
+    "widths": [
+      780,
+      1200
+    ]
+  },
+  "yard-box-aus": {
+    "width": 1200,
+    "height": 1448,
+    "widths": [
+      720
+    ]
+  },
+  "yard-hero": {
+    "width": 2402,
+    "height": 959,
+    "widths": [
+      1200,
+      1800,
+      2400
     ]
   }
 } as const;

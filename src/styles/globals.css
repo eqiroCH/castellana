@@ -16,8 +16,10 @@
 
   --c-slate: #15191b;
   --c-slate-2: #1f2528;
+  --c-slate-3: #3b444a;
   --c-on-slate: #eff1f1;
   --c-on-slate-muted: #a4adb2;
+  --c-on-slate-soft: #d0d5d7; /* small print on a dark picture, where the ground is not even */
   --c-slate-line: #343c40;
   --c-slate-line-strong: #7c868c;
 
@@ -376,6 +378,7 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -774,122 +777,324 @@ html:not([data-review]) [data-todo] {
 }
 
 /* ==========================================================================
-   Bestand: eight bays of the same room, photo over data, no gaps. The parts of a row share their lines (subgrid), so the
-   prices of four cars stand on one line. Hover: the data turns to slate like a shutter, the red square marks the car.
+   Bestand: one spot in the light, eight real cars to choose from. --u is one unit of the stage picture (2400 x 900, see
+   scripts/showroom-3d/stage.py), so room, car and its mirror image always scale together. Below 1120px everything stands
+   in one column: headline, car, choice, data sheet. Above, headline and data sheet stand on the dark wall next to the car.
    ========================================================================== */
 
-.bays {
-  --bay-pad: var(--spacing-gutter);
+.lot {
+  --u: min(100vw / 960, 1px);
+  --lot-x: 50%; /* middle of the car */
+}
+.lot-head,
+.lot-room {
+  background: var(--c-slate);
+  color: var(--c-on-slate);
+}
+.lot-head {
+  --tone-fg: var(--c-on-slate);
+  position: relative;
+  padding-top: var(--spacing-section);
+}
+/* The wall gets dark towards the top, there the headline stands on it. */
+.lot-head > * {
+  position: relative;
+  z-index: 1;
+}
+.lot-room {
+  position: relative;
+  overflow: clip;
+  height: calc(900 * var(--u));
+  margin-top: calc(-240 * var(--u));
+}
+.lot-plate,
+.lot-car {
+  position: absolute;
+  bottom: 0;
+  max-width: none;
+}
+.lot-plate {
+  left: calc(var(--lot-x) - 600 * var(--u));
+  width: calc(1200 * var(--u));
+  height: calc(900 * var(--u));
+}
+.lot-car {
+  left: calc(var(--lot-x) - 540 * var(--u));
+  width: calc(1080 * var(--u));
+  height: calc(630 * var(--u));
+}
+.lot-car img {
+  width: 100%;
+  height: 100%;
+}
+/* A listing without cut-out keeps its photo as it is. */
+.lot-car .lot-plain {
+  position: absolute;
+  left: 15%;
+  bottom: calc(94 * var(--u));
+  width: 70%;
+  height: auto;
+}
+
+/* The choice. Selected: the tile takes the grey of the stage floor, light enough for a black car, and the red square. */
+.picks {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: var(--container-site);
   margin-inline: auto;
 }
-.bay {
+.pick {
   position: relative;
-  isolation: isolate;
   display: grid;
-  grid-row: span 5;
-  grid-template-rows: subgrid;
+  align-content: start;
+  padding: 0.625rem 0.375rem 0.75rem;
+  cursor: pointer;
+  box-shadow:
+    inset -1px 0 0 var(--tone-line),
+    inset 0 -1px 0 var(--tone-line);
+  transition: background-color 200ms var(--ease-out);
 }
-.bay::before {
-  content: "";
+.pick-input {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  background: var(--c-slate);
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 220ms var(--ease-out);
+  opacity: 0;
+  cursor: pointer;
 }
-.bay-data {
-  grid-row: 2 / span 4;
-  display: grid;
-  grid-template-rows: subgrid;
-  padding: 1.125rem 0.75rem 2.25rem var(--bay-pad);
+.pick-car {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 970 / 570;
 }
-/* The line between two bays belongs to the data only, the photos stay seamless. */
-.bay:not(:nth-child(2n + 1)) .bay-data {
-  box-shadow: inset 1px 0 0 var(--tone-line);
-}
-.bay-price {
-  font-size: clamp(1rem, 5vw, 1.375rem);
-  line-height: 1.2;
-  letter-spacing: -0.028em;
-}
-/* No top and left: the square stays where the name starts, moved into the margin. */
-.bay-link::before {
+.pick::after {
   content: "";
   position: absolute;
-  margin-top: 0.375rem;
-  margin-left: max(-1.625rem, 0.25rem - var(--bay-pad));
-  width: 0.75rem;
-  height: 0.75rem;
+  left: 0.5rem;
+  top: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
   background: var(--c-brand);
   transform: scale(0);
   transition: transform 200ms var(--ease-out);
 }
-.bay-link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-@media (min-width: 37.5rem) {
-  .bay-data {
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
-  }
-  .bay-price {
-    font-size: 1.75rem;
-  }
-}
-@media (min-width: 56.25rem) {
-  .bays {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .bay-data {
-    padding-right: 1rem;
-  }
-  .bay-price {
-    font-size: clamp(1.1875rem, 1.95vw, 2rem);
-  }
-  .bay:not(:nth-child(4n + 1)) .bay-data {
-    box-shadow: inset 1px 0 0 var(--tone-line);
-  }
-}
-.bay-link:focus-visible {
-  outline: none;
-}
-.bay:has(.bay-link:focus-visible) {
+.pick:has(:checked) {
   --tone-fg: var(--c-on-slate);
-  --tone-muted: var(--c-on-slate-muted);
-  outline: 3px solid var(--c-slate);
-  outline-offset: 0;
-  z-index: 1;
+  --tone-muted: var(--c-on-slate-soft);
+  --tone-line: transparent;
+  background: var(--c-slate-3);
   color: var(--tone-fg);
 }
-.bay:has(.bay-link:focus-visible)::before {
-  clip-path: inset(0);
-}
-.bay:has(.bay-link:focus-visible) .bay-link::before {
+.pick:has(:checked)::after {
   transform: none;
 }
+.pick:has(:focus-visible) {
+  z-index: 1;
+  outline: 3px solid var(--c-brand);
+  outline-offset: -3px;
+}
 @media (hover: hover) {
-  .bay:hover {
-    --tone-fg: var(--c-on-slate);
-    --tone-muted: var(--c-on-slate-muted);
-    color: var(--tone-fg);
+  .pick:not(:has(:checked)):hover {
+    background: var(--c-concrete);
   }
-  .bay:hover::before {
-    clip-path: inset(0);
+}
+.pick-data {
+  display: grid;
+}
+@media (max-width: 39.99rem) {
+  /* On phones the data sheet right below shows the numbers, the tile only the car. */
+  .pick-data {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  .bay:hover .bay-link::before {
-    transform: none;
+}
+@media (min-width: 40rem) {
+  .pick {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+  .pick::after {
+    left: 1rem;
+    top: 1rem;
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+  .pick-name {
+    margin-top: 0.875rem;
+    min-height: 4.05em;
+    line-height: 1.35;
+  }
+  /* Same lines in every tile, so the numbers can be compared across. */
+  @supports (grid-template-rows: subgrid) {
+    .pick {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+    .pick-data {
+      display: contents;
+    }
+    .pick-name {
+      min-height: 0;
+    }
+  }
+  .pick-facts {
+    display: grid;
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .pick-price {
+    margin-top: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .pick-rate {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--tone-muted);
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
 
-/* Brand names above the series: the red square pushes in from the left. */
+/* The data sheets lie on top of each other, so the tallest one sets the height and nothing jumps. */
+.sheets {
+  display: grid;
+  padding: 2rem var(--spacing-gutter) 0;
+}
+.sheet {
+  grid-area: 1 / 1;
+}
+.sheet-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 2.25rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+@media (min-width: 40rem) and (max-width: 69.99rem) {
+  .sheet {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .sheet > div,
+  .sheet > .sheet-price {
+    break-before: avoid;
+  }
+  .sheet > .sheet-price {
+    break-before: column;
+  }
+}
+
+/* Which car is in the light: the order of cars, tiles and sheets is the same. */
+.lot-car {
+  display: none;
+}
+.lot[data-warm] .lot-car {
+  display: block;
+}
+.lot-car,
+.sheet {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-out),
+    visibility 0s 240ms;
+}
+.lot:has(.pick:nth-child(1) :checked) :is(.lot-car, .sheet):nth-child(1),
+.lot:has(.pick:nth-child(2) :checked) :is(.lot-car, .sheet):nth-child(2),
+.lot:has(.pick:nth-child(3) :checked) :is(.lot-car, .sheet):nth-child(3),
+.lot:has(.pick:nth-child(4) :checked) :is(.lot-car, .sheet):nth-child(4),
+.lot:has(.pick:nth-child(5) :checked) :is(.lot-car, .sheet):nth-child(5),
+.lot:has(.pick:nth-child(6) :checked) :is(.lot-car, .sheet):nth-child(6),
+.lot:has(.pick:nth-child(7) :checked) :is(.lot-car, .sheet):nth-child(7),
+.lot:has(.pick:nth-child(8) :checked) :is(.lot-car, .sheet):nth-child(8) {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@supports not selector(:has(*)) {
+  .lot-car:first-child,
+  .sheet:first-child {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (min-width: 70rem) {
+  .lot {
+    --u: min(100vw / 1500, 1.06px);
+    --lot-inset: max(var(--spacing-gutter), (100vw - var(--container-site)) / 2 + var(--spacing-gutter));
+    --lot-x: calc(var(--lot-inset) - 1.75rem + 455 * var(--u));
+    display: grid;
+    grid-template-rows: auto auto;
+  }
+  .lot-room,
+  .lot-head,
+  .sheets {
+    grid-area: 1 / 1;
+  }
+  .lot-room {
+    height: 100%;
+    min-height: calc(900 * var(--u));
+  }
+  .lot-plate {
+    left: calc(var(--lot-x) - 1000 * var(--u));
+    width: calc(2400 * var(--u));
+  }
+  .lot-head {
+    z-index: 1;
+    align-self: start;
+    background: none;
+  }
+  .lot-room {
+    margin-top: 0;
+  }
+  .sheets {
+    --tone-fg: var(--c-on-slate);
+    --tone-bg: var(--c-slate);
+    --tone-muted: var(--c-on-slate-soft);
+    --tone-line-strong: var(--c-slate-line-strong);
+    z-index: 1;
+    align-self: end;
+    justify-self: end;
+    align-items: end;
+    width: calc((100% - 2 * var(--lot-inset) - 16.5rem) / 3 + 4.5rem);
+    margin-right: var(--lot-inset);
+    padding: 0 0 calc(76 * var(--u));
+    color: var(--tone-fg);
+  }
+  .picks {
+    grid-row: 2;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    width: 100%;
+  }
+  .pick {
+    padding-inline: 0.75rem;
+  }
+  .pick-name {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Brand names: the red square pushes in from the left. */
+.brands {
+  display: grid;
+  padding-block: 0.5rem;
+}
 .brand-link {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+}
+.brands li + li {
+  border-top: 1px solid var(--tone-line);
 }
 .brand-link::before {
   content: "";
@@ -904,11 +1109,18 @@ html:not([data-review]) [data-todo] {
 .brand-label {
   transition: transform 200ms var(--ease-out);
 }
-/* One line of names on desktop: underlined, so they read as links. On phones they are rows with lines. */
 @media (min-width: 70rem) {
   .brand-label {
     text-decoration: underline 1px var(--tone-line-strong);
     text-underline-offset: 0.32em;
+  }
+  .brands {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 2rem;
+  }
+  .brands li + li {
+    border-top: 0;
   }
 }
 @media (hover: hover) {
@@ -998,176 +1210,390 @@ html:not([data-review]) [data-todo] {
 }
 
 /* ==========================================================================
-   Import: six steps, six lamps (src/components/home/ImportScene.tsx).
-   Base state = everything lit, nothing pinned. html[data-live] (script runs, motion welcome) turns it into a scene.
+   Import: six steps on six containers (src/components/home/Import.tsx). --y is one unit of the wall picture (2400 x 1200,
+   see scripts/showroom-3d/yard.py): a container is 480 wide and 500.7 high, the ground line lies on 1080. The scale makes
+   the painted figures start exactly on the left text edge of the page.
    ========================================================================== */
 
-.import-picture {
-  position: relative;
-  overflow: hidden;
+.yard {
+  overflow-x: clip;
 }
-.lamps {
-  position: relative;
-  aspect-ratio: 2560 / 1024;
+.yard-head {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: var(--spacing-section) 2.5rem;
 }
-.lamp {
+.yard-plate {
   display: none;
+}
+.yard-plate img,
+.yard-box img {
+  width: 100%;
+  height: auto;
+}
+.yard-lit {
   position: absolute;
   inset: 0;
 }
-.lamp:last-child {
-  display: block;
+.yard[data-light="aus"] .yard-lit {
+  opacity: 0;
 }
-.lamp img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 100%;
+.yard[data-light="an"] .yard-lit {
+  animation: yard-light 700ms linear;
 }
-.import-steps {
-  display: grid;
-  gap: 2.5rem 1.5rem;
-  padding-block: 2rem 5rem;
-}
-.import-step {
-  position: relative;
-}
-.import-mark {
-  display: block;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-bottom: 0.875rem;
-  background: var(--c-brand);
-}
-@media (min-width: 640px) {
-  .import-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* A tube starts: one short blink, then on. */
+@keyframes yard-light {
+  0% {
+    opacity: 0;
   }
-}
-@media (min-width: 70rem) {
-  .import-steps {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+  8% {
+    opacity: 0.75;
+  }
+  18%,
+  46% {
+    opacity: 0.12;
+  }
+  58%,
+  100% {
+    opacity: 1;
   }
 }
 
-html[data-live] .lamp {
-  display: block;
-  opacity: 0;
-  transition: opacity 420ms var(--ease-out);
+/* The tower. The skin is the closed end of a container, the slices keep its rails and corners in shape. */
+.yard-steps {
+  display: grid;
+  row-gap: 3px;
+  width: min(100%, 32rem);
+  margin-inline: auto;
 }
-html[data-live] .import-scene[data-step="0"] .lamp:nth-child(-n + 1),
-html[data-live] .import-scene[data-step="1"] .lamp:nth-child(-n + 2),
-html[data-live] .import-scene[data-step="2"] .lamp:nth-child(-n + 3),
-html[data-live] .import-scene[data-step="3"] .lamp:nth-child(-n + 4),
-html[data-live] .import-scene[data-step="4"] .lamp:nth-child(-n + 5),
-html[data-live] .import-scene[data-step="5"] .lamp {
-  opacity: 1;
+.yard-step {
+  position: relative;
 }
-html[data-live] .import-step {
-  color: var(--tone-muted);
+.yard-step:not(:last-child) {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  min-height: 11.75rem;
+  margin-inline: 1.24%;
+  padding: 1rem 0.5rem 1.25rem 0;
+  border: solid transparent;
+  border-width: 1.8rem 1.6rem;
+  border-image: var(--skin) 88 78 fill / 1.8rem 1.6rem stretch;
 }
-html[data-live] .import-mark {
-  transform: scale(0);
-  transition: transform 220ms var(--ease-out);
+.yard-step[data-skin="a"] {
+  --skin: url("/images/studio/skin-a.webp");
 }
-html[data-live] .import-scene[data-step="0"] .import-step:nth-child(-n + 1),
-html[data-live] .import-scene[data-step="1"] .import-step:nth-child(-n + 2),
-html[data-live] .import-scene[data-step="2"] .import-step:nth-child(-n + 3),
-html[data-live] .import-scene[data-step="3"] .import-step:nth-child(-n + 4),
-html[data-live] .import-scene[data-step="4"] .import-step:nth-child(-n + 5),
-html[data-live] .import-scene[data-step="5"] .import-step {
-  color: var(--tone-fg);
+.yard-step[data-skin="b"] {
+  --skin: url("/images/studio/skin-b.webp");
 }
-html[data-live] .import-scene[data-step="0"] .import-step:nth-child(1) .import-mark,
-html[data-live] .import-scene[data-step="1"] .import-step:nth-child(2) .import-mark,
-html[data-live] .import-scene[data-step="2"] .import-step:nth-child(3) .import-mark,
-html[data-live] .import-scene[data-step="3"] .import-step:nth-child(4) .import-mark,
-html[data-live] .import-scene[data-step="4"] .import-step:nth-child(5) .import-mark,
-html[data-live] .import-scene[data-step="5"] .import-step:nth-child(6) .import-mark {
-  transform: none;
+.yard-step[data-skin="c"] {
+  --skin: url("/images/studio/skin-c.webp");
+}
+.yard-figure {
+  grid-area: 1 / 1;
+  font-size: 7rem;
+  line-height: 0.72;
+  font-weight: 600;
+  color: var(--c-on-slate-soft);
+}
+.yard-text {
+  grid-area: 1 / 2;
+  max-width: 24rem;
+}
+/* Painted on: the figure is cut out of the same sheet in white (skin-w), its folds line up with those of the tile. The
+   box spans the tile between the two posts, 1014 of the 1170 px of the skin, and shows its middle strip only. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .yard-step:not(:last-child) .yard-figure {
+    grid-column: 1 / -1;
+    margin: -1rem -0.5rem -1.25rem 0;
+    padding: 1rem 0 1.25rem 0.25rem;
+    background: url("/images/studio/skin-w.webp") 50% 50% / 115.385% 330%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.yard-step:last-child {
+  --edge: calc(1.24% + 1.85rem);
+  display: grid;
+  grid-template-columns: calc(var(--edge) + 5.75rem) minmax(0, 1fr);
+  padding-bottom: 2.5rem;
+}
+.yard-step:last-child .yard-figure {
+  grid-area: 2 / 1;
+  padding-left: var(--edge);
+}
+.yard-step:last-child .yard-text {
+  grid-area: 2 / 2;
+  padding-right: var(--spacing-gutter);
+}
+.yard-box {
+  position: relative;
+  grid-area: 1 / 1 / auto / -1;
+}
+.yard-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 0 var(--spacing-gutter) var(--spacing-section);
+}
+
+/* Tablets, phones held sideways: the tower on the right, headline and lead stay beside it. */
+@media (min-width: 48rem) and (max-width: 69.99rem) {
+  .yard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26rem;
+    column-gap: 2.5rem;
+    padding-block: var(--spacing-section);
+    padding-right: var(--spacing-gutter);
+  }
+  .yard-head {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    padding-block: 0;
+    padding-right: 0;
+  }
+  .yard-head h2 {
+    font-size: var(--text-d2);
+  }
+  .yard-foot {
+    padding: 0;
+  }
+}
+
+@media (min-width: 70rem) {
+  .yard {
+    container-type: inline-size;
+  }
+  .yard-wall {
+    --y: calc((min(100vw, var(--container-site)) - 2 * var(--spacing-gutter)) / 1300);
+    position: relative;
+  }
+  @supports (width: 1cqw) {
+    .yard-wall {
+      --y: calc((min(100cqw, var(--container-site)) - 2 * var(--spacing-gutter)) / 1300);
+    }
+  }
+  .yard-plate {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: calc(2400 * var(--y));
+    margin-left: calc(-1200 * var(--y));
+  }
+  .yard-steps {
+    grid-template-columns: repeat(3, calc(480 * var(--y)));
+    grid-template-rows: calc(500.7 * var(--y)) calc(500.7 * var(--y)) auto;
+    justify-content: center;
+    row-gap: 0;
+    width: auto;
+    margin-inline: calc(50% - 720 * var(--y));
+    padding-top: calc(81.4 * var(--y));
+  }
+  .yard-step:not(:last-child) {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: calc(256 * var(--y)) calc(48 * var(--y)) 0 calc(69.7 * var(--y));
+    border: 0;
+  }
+  .yard-step:not(:last-child) .yard-figure,
+  .yard-box {
+    display: none;
+  }
+  .yard-text h3 {
+    font-size: calc(33 * var(--y));
+  }
+  .yard-text p {
+    font-size: max(1.0625rem, 19.5 * var(--y));
+    line-height: 1.45;
+  }
+  .yard-step:last-child {
+    grid-area: 3 / 3;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: calc(24 * var(--y));
+    padding: calc(108 * var(--y)) calc(40 * var(--y)) 6rem calc(69.7 * var(--y));
+  }
+  .yard-step:last-child .yard-figure {
+    padding: 0;
+    font-size: calc(222 * var(--y));
+  }
+  .yard-step:last-child .yard-text {
+    padding: 0;
+  }
+  .yard-foot {
+    position: absolute;
+    left: calc(50% - 650.3 * var(--y));
+    top: calc((1082.8 + 108) * var(--y));
+    padding: 0;
+  }
+}
+
+/* ==========================================================================
+   Kommission: a room in two colours, white wall and slate floor, and a real car in it (943 x 531, tyres on y = 442).
+   The joint of wall and floor lies behind the car, 80 px above the tyres, as in the photo it comes from.
+   ========================================================================== */
+
+.sell {
+  --car: 100vw;
+  overflow-x: clip;
+}
+.sell-wall {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--spacing-section);
+}
+.sell-car {
+  width: var(--car);
+  margin: 2rem calc(50% - var(--car) / 2) calc(var(--car) * -0.179);
+}
+.sell-floor {
+  padding: calc(var(--car) * 0.0848 + 2.75rem) 0 3.5rem;
+}
+.sell-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+  align-items: end;
+}
+.sell-fahrzeug,
+.sell-submit {
+  grid-column: 1 / -1;
+}
+.sell-submit {
+  margin-top: 0.5rem;
+}
+@media (min-width: 48rem) {
+  .sell {
+    --car: min(100vw - 2rem, 943px);
+  }
+  .sell-form {
+    grid-template-columns: 5fr 2fr 2fr auto;
+  }
+  .sell-fahrzeug,
+  .sell-submit {
+    grid-column: auto;
+  }
+  .sell-submit {
+    margin-top: 0;
+  }
 }
 @media (min-width: 70rem) {
-  html[data-live] .import-scene {
-    height: calc(100svh + 6 * 36svh);
+  .sell {
+    --car: min(61vw, 943px);
   }
-  html[data-live] .import-pin {
-    position: sticky;
-    top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 100svh;
-    min-height: 36rem;
+  .sell-wall {
+    padding-bottom: 4.5rem;
   }
-  html[data-live] .lamps {
-    aspect-ratio: auto;
-    height: min(100svh - 14.5rem, 44vw);
-    min-height: 21rem;
+  .sell-text h2 {
+    max-width: 10em;
   }
-  html[data-live] .import-steps {
-    min-height: 13rem;
-    padding-block: 0.5rem 0;
+  .sell-text p {
+    max-width: min(26rem, 100% - var(--car) - 1.5rem);
   }
-}
-@media (max-width: 69.99rem) {
-  html[data-live] .import-pin {
-    display: contents;
-  }
-  html[data-live] .import-picture {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    overflow: visible;
-    overflow-x: clip;
-    background: var(--c-slate);
-  }
-  /* The steps fade out below the picture instead of being cut off. */
-  html[data-live] .import-picture::after {
-    content: "";
+  .sell-car {
     position: absolute;
-    inset: 100% 0 auto;
-    height: 2.5rem;
-    background: linear-gradient(var(--c-slate) 15%, transparent);
-    pointer-events: none;
+    right: var(--spacing-gutter);
+    bottom: 0;
+    margin: 0;
+    transform: translateY(31.8%);
   }
-  html[data-live] .lamps {
-    --h: max(clamp(17rem, 46svh, 30rem), 40vw); /* 2.5 : 1, so never narrower than the window */
-    height: var(--h);
-    width: calc(var(--h) * 2.5);
-    transform: translate3d(calc(var(--pan, 0) * (var(--view, 100vw) - 100%)), 0, 0);
-  }
-  html[data-live] .import-steps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding-block: 2.5rem 0;
-  }
-  html[data-live] .import-step {
-    min-height: 30svh;
+  .sell-floor {
+    padding: calc(var(--car) * 0.0848 + 4.5rem) 0 4.5rem;
   }
 }
-/* Phone held sideways: the car on the left, the steps pass by on the right. */
-@media (max-width: 69.99rem) and (max-height: 30rem) and (orientation: landscape) {
-  html[data-live] .import-pin {
-    display: grid;
-    grid-template-columns: 58vw minmax(0, 1fr);
+/* From here on the headline reaches the open engine cover: lower the car. */
+@media (min-width: 92rem) {
+  .sell-wall {
+    padding-bottom: 7.5rem;
   }
-  html[data-live] .import-picture {
-    --view: 58vw;
-    align-self: start;
+}
+
+/* ==========================================================================
+   Familie: the team stands behind the counter. The photo is cut off at the waist, the edge of the counter covers that.
+   ========================================================================== */
+
+.crew {
+  overflow-x: clip;
+  background: var(--c-concrete);
+}
+.crew-wall {
+  padding-top: var(--spacing-section);
+}
+/* Phones: larger than the window, so the faces stay faces. Runs out of the picture on the left. */
+.crew-photo {
+  display: block;
+  width: 132vw;
+  max-width: none;
+  height: auto;
+  margin: 2.25rem 0 0 calc(-32vw - var(--spacing-gutter));
+}
+.crew-counter {
+  position: relative;
+  padding-block: 2.75rem var(--spacing-section);
+  border-top: 1px solid var(--c-line-strong);
+  background: var(--c-wall);
+}
+.crew-rating {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem;
+}
+.crew-stars {
+  font-size: clamp(5rem, 10.5vw, 10rem);
+  line-height: 0.76;
+  letter-spacing: -0.05em;
+}
+@media (min-width: 48rem) {
+  .crew-photo {
+    width: min(100%, 1137px);
+    margin: 2.5rem 0 0 auto;
   }
-  html[data-live] .import-picture::after {
-    inset: 0 0 0 auto;
-    width: 5rem;
-    height: auto;
-    background: linear-gradient(90deg, transparent, var(--c-slate));
+  .crew-counter {
+    padding-top: 4rem;
   }
-  html[data-live] .lamps {
-    --h: calc(100svh - 3rem);
+  .crew-rating {
+    align-items: start;
   }
-  html[data-live] .import-steps {
-    padding: 4.5rem var(--spacing-gutter) 0 1.5rem;
+}
+
+/* ==========================================================================
+   Besuch: the hall at night. `lighten` lifts the black of the photo to exactly the slate of the section, so there is no
+   edge to see; only the asphalt at the bottom and the two cars at the sides need a fade.
+   ========================================================================== */
+
+.visit-photo {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1170px);
+  height: clamp(19rem, 37.69vw, 441px);
+  margin: 0 auto 2.5rem;
+  background: var(--c-slate);
+}
+.visit-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+}
+.visit-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--c-slate), transparent 18%);
+}
+@media (min-width: 73.125rem) {
+  .visit-photo::after {
+    background:
+      linear-gradient(to top, var(--c-slate), transparent 18%),
+      linear-gradient(to right, var(--c-slate), transparent 12%, transparent 88%, var(--c-slate));
   }
-  html[data-live] .import-step {
-    min-height: 62svh;
+}
+@media (min-width: 70rem) {
+  .visit-photo {
+    margin-bottom: 4rem;
   }
 }

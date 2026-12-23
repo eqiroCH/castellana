@@ -9,7 +9,8 @@ import { site } from "./site";
  * Components read everything through `getStock()` / `getLatestVehicles()`, so the feed can be swapped without touching the UI.
  *
  * To replace a car: take the number from its listing, save the first photo as assets/photos/bestand/<id>.jpg, add it to
- * scripts/image-manifest.mjs and run `npm run images`.
+ * scripts/image-manifest.mjs and run `npm run images`. That is enough, the car then stands on the stage in its photo.
+ * To stand it in the 3D room like the others, cut it out as well: scripts/bestand/README.md, then `npm run autos`.
  *
  * [PRÜFEN] Feed-Anbindung (AutoScout24-Export oder API): Fotos, Eingangsdatum, Zählung pro Marke und Farbe.
  */
@@ -21,15 +22,17 @@ export type Brand = {
   label: string;
   /** Filter in the address of the AutoScout24 search */
   search: string;
+  /** Hits of that filter on `site.stock.asOf`, counted by hand like the total */
+  count: number;
 };
 
 export const brands: readonly Brand[] = [
-  { slug: "porsche", label: "Porsche", search: "makeKey=porsche" },
-  { slug: "ferrari", label: "Ferrari", search: "makeKey=ferrari" },
-  { slug: "lamborghini", label: "Lamborghini", search: "makeKey=lamborghini" },
-  { slug: "aston-martin", label: "Aston Martin", search: "makeKey=aston-martin" },
+  { slug: "porsche", label: "Porsche", search: "makeKey=porsche", count: 28 },
+  { slug: "ferrari", label: "Ferrari", search: "makeKey=ferrari", count: 4 },
+  { slug: "lamborghini", label: "Lamborghini", search: "makeKey=lamborghini", count: 2 },
+  { slug: "aston-martin", label: "Aston Martin", search: "makeKey=aston-martin", count: 2 },
   // AutoScout24 lists AMG under Mercedes-Benz, with «AMG» in the version name.
-  { slug: "mercedes-amg", label: "Mercedes-AMG", search: "makeKey=mercedes-benz&versionFullName=AMG" },
+  { slug: "mercedes-amg", label: "Mercedes-AMG", search: "makeKey=mercedes-benz&versionFullName=AMG", count: 21 },
 ];
 
 export type ColourSlug = "gruen" | "rot" | "schwarz" | "silber" | "weiss" | "blau";
@@ -188,12 +191,12 @@ const listings: Vehicle[] = [
 export type Stock = {
   total: number;
   asOf: string;
-  /** Count per brand from the feed. `null` while the feed does not deliver it. */
-  byBrand: Partial<Record<BrandSlug, number>> | null;
+  byBrand: Record<BrandSlug, number>;
 };
 
 export function getStock(): Stock {
-  return { total: site.stock.cars, asOf: site.stock.asOf, byBrand: null };
+  const byBrand = Object.fromEntries(brands.map((b) => [b.slug, b.count])) as Record<BrandSlug, number>;
+  return { total: site.stock.cars, asOf: site.stock.asOf, byBrand };
 }
 
 /** Newest arrivals first (listings without date keep their order), max. `limit`. */

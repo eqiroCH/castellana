@@ -22,15 +22,39 @@ mkdirSync(out, { recursive: true });
 /** Widths per picture family. The first pattern that matches wins. */
 const families = [
   { test: /^mob-/, widths: [780, 1170] },
+  { test: /^bay-desk/, widths: [1600, 2400, 3600] },
+  { test: /^bay-mob/, widths: [980, 1460, 1800] },
   { test: /^desk-/, widths: [1280, 1920, 2560] },
-  { test: /^import-/, widths: [1280, 1920, 2560] },
+  { test: /^yard-box-aus/, widths: [720] },
+  { test: /^yard-box/, widths: [780, 1200] },
+  { test: /^yard-aus/, widths: [1400] },
+  { test: /^yard-hero/, widths: [1200, 1800, 2400] },
+  { test: /^yard/, widths: [1600, 2400, 3600] },
   { test: /^cover-mob/, widths: [780, 1170] },
   { test: /^cover-desk/, widths: [1280, 1920, 2400] },
   { test: /^stand/, widths: [780, 1440] },
   { test: /.*/, widths: [960, 1920] },
 ];
 
-const files = readdirSync(src).filter((f) => f.endsWith(".png")).sort();
+// Closed container ends: only the corners, the rails and a strip of the sheet are kept, CSS stretches the strip (border-image).
+const isSkin = (f) => /^skin-\w+\.png$/.test(f);
+for (const file of readdirSync(src).filter(isSkin)) {
+  const path = join(src, file);
+  const { width, height } = await sharp(path).metadata();
+  const edge = 130;
+  const strip = async (top, h) => sharp(path).extract({ left: 0, top, width, height: h }).toBuffer();
+  const parts = [
+    { input: await strip(0, edge), left: 0, top: 0 },
+    { input: await strip(Math.round(height / 2) - 60, 120), left: 0, top: edge },
+    { input: await strip(height - edge, edge), left: 0, top: edge + 120 },
+  ];
+  await sharp({ create: { width, height: 2 * edge + 120, channels: 3, background: "#15191b" } })
+    .composite(parts)
+    .webp({ quality: 80, effort: 5, smartSubsample: true })
+    .toFile(join(out, file.replace(".png", ".webp")));
+}
+
+const files = readdirSync(src).filter((f) => f.endsWith(".png") && !isSkin(f)).sort();
 const jobs = [];
 const meta = {};
 for (const file of files) {
@@ -56,7 +80,7 @@ for (let i = 0; i < jobs.length; i += 2) await Promise.all(jobs.slice(i, i + 2).
 let previous = {};
 if (existsSync(manifestPath)) {
   const m = readFileSync(manifestPath, "utf8").match(/export const renders = (\{[\s\S]*\}) as const/);
-  if (m) previous = JSON.parse(m[1]);
+  if (m) previous = Object.fromEntries(Object.entries(JSON.parse(m[1])).filter(([name, r]) => existsSync(join(out, `${name}-${r.widths[0]}.webp`))));
 }
 const merged = Object.fromEntries(Object.entries({ ...previous, ...meta }).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(

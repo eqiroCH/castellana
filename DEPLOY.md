@@ -103,7 +103,7 @@ Vorbefüllen per Link: `/kontakt/?anliegen=probefahrt&fahrzeug=Porsche%20911%20G
 
 - **Fotoshooting:** eigene Fotos von Showroom, Halle und Team (aktuelle Porträts nur 180×249 px).
 - **Formular:** Empfängeradresse bestätigen; Netlify Forms oder Formspree festlegen (siehe 4.).
-- **AutoScout24:** Die HCI-Konfiguration `2054` läuft (geprüft am 22.12.2026) und ist auf `castellana.ch`
+- **AutoScout24:** Die HCI-Konfiguration `2054` läuft (geprüft am 23.12.2026) und ist auf `castellana.ch`
   freigeschaltet. Offen ist der Bestandsexport oder die API für die Startseite.
 - **Google-Profil:** direkten Link zum Google-Unternehmensprofil bzw. zu den Bewertungen liefern
   (heute eine Google-Maps-Suche).

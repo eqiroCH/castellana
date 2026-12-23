@@ -1,6 +1,6 @@
 import { site } from "@/content/site";
 import { Container } from "@/components/ui/Container";
-import { Photo } from "@/components/ui/Photo";
+import { Cut } from "@/components/ui/Cut";
 import { TextLink } from "@/components/ui/TextLink";
 import { Todo } from "@/components/ui/Todo";
 
@@ -11,71 +11,73 @@ import { Todo } from "@/components/ui/Todo";
 type Review = { text: string; author: string; date: string; url: string };
 const reviews: Review[] = [];
 
+/** The team stands behind the counter. On the counter: history, languages and what other customers say. */
 export function Family() {
   const { rating, history } = site;
   return (
-    <section id="familie" data-surface="light" aria-labelledby="familie-title" className="bg-concrete py-section">
-      <Container className="grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
-        <h2 id="familie-title" className="display text-d2 lg:col-span-5">
+    <section id="familie" data-surface="light" aria-labelledby="familie-title" className="crew">
+      <Container className="crew-wall">
+        <h2 id="familie-title" className="display text-d1">
           Familie Castellana verkauft seit {history.since} Autos.
         </h2>
-
-        <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-          <figure>
-            <div className="max-sm:-mx-gutter">
-              <Photo media="team-gruppe" sizes="(min-width: 1600px) 860px, (min-width: 1120px) 53vw, (min-width: 640px) 90vw, 100vw" className="aspect-[1170/441] w-full object-cover" />
-            </div>
-            <figcaption className="mt-3 text-small text-muted">Das Team im Showroom, vorne Wachhund Leo.</figcaption>
-            <Todo kind="bild">Aktuelles Foto der Familie im Showroom, mind. 2400 px breit</Todo>
-          </figure>
-          <div className="mt-10 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-5 sm:gap-x-6 lg:mt-14">
-            <p className="display text-[clamp(5rem,10.5vw,11rem)] leading-[0.76] tracking-[-0.05em] sm:row-span-2">{rating.value.toFixed(1)}</p>
-            <div className="leading-snug max-sm:-mb-1">
+        <Cut
+          name="team"
+          alt="Das Team von Castellana, acht Personen nebeneinander, die vorderste hält Wachhund Leo auf dem Arm"
+          sizes="(min-width: 1360px) 1137px, (min-width: 768px) 84vw, 132vw"
+          className="crew-photo"
+        />
+      </Container>
+      <div className="crew-counter">
+        <Container className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-6">
+          <div className="md:max-lg:row-span-2 lg:col-span-4 lg:pr-6">
+            <p>
+              Antonio Castellana ist seit {history.since} in der Autobranche, {history.incorporated} wurde aus der Einzelfirma die Castellana Automobile AG. Heute arbeiten Nino,
+              Myrta und Laura Castellana mit ihm im Betrieb.
+            </p>
+            <TextLink href="/ueber-uns/" className="mt-3">
+              Das ganze Team
+            </TextLink>
+            <Todo kind="bild">Aktuelles Teamfoto, mind. 2400 px breit; Geschichte freigeben</Todo>
+          </div>
+          <p className="text-lead lg:col-span-3 lg:col-start-5 lg:pr-4">
+            Verhandelt wird in Ihrer Sprache: auf Deutsch, Englisch, Spanisch, Französisch, Italienisch oder Portugiesisch.
+          </p>
+          <div className="crew-rating lg:col-span-5 lg:col-start-8">
+            <p className="display crew-stars">{rating.value.toFixed(1)}</p>
+            <div>
               <p className="max-w-[12em] text-lead">
                 von 5 Sternen aus {rating.count} <span className="min-[22.5rem]:whitespace-nowrap">Google-Bewertungen</span>
               </p>
               <p className="mt-1 text-small text-muted">Stand {rating.asOf}</p>
+              <TextLink href={site.links.googleMaps} className="mt-1">
+                Bewertungen lesen
+              </TextLink>
             </div>
-            <TextLink href={site.links.googleMaps} className="justify-self-start max-sm:col-span-2 max-sm:mt-4 sm:-mb-2">
-              Bewertungen auf Google lesen
-            </TextLink>
           </div>
-        </div>
 
-        <div className="prose text-lead lg:col-span-5 lg:pr-6">
-          <p>
-            Antonio Castellana ist seit {history.since} in der Autobranche, {history.incorporated} wurde aus der Einzelfirma die Castellana Automobile AG. Heute arbeiten Nino, Myrta und Laura
-            Castellana mit ihm im Betrieb.
-          </p>
-          <p>Verhandelt wird in Ihrer Sprache: auf Deutsch, Englisch, Spanisch, Französisch, Italienisch oder Portugiesisch.</p>
-          <Todo>Geschichte freigeben; wer führt den Betrieb heute?</Todo>
-          <TextLink href="/ueber-uns/" className="mt-4">
-            Das ganze Team
-          </TextLink>
-        </div>
-
-        {reviews.length > 0 ? (
-          <ul className="grid gap-x-6 gap-y-10 lg:col-span-12 lg:grid-cols-3">
-            {reviews.map((r) => (
-              <li key={r.url} className="border-t border-line-strong pt-5">
-                <blockquote>
-                  <p>«{r.text}»</p>
-                </blockquote>
-                <p className="mt-3 text-small text-muted">
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
-                    {r.author}
-                  </a>
-                  , {r.date}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div data-todo="pruefen" className="lg:col-span-12">
-            <Todo>2 bis 3 echte Google-Rezensionen, wörtlich, mit Vorname, Initiale, Datum und Link</Todo>
-          </div>
-        )}
-      </Container>
+          {reviews.length > 0 ? (
+            <ul className="grid gap-x-6 gap-y-10 md:col-span-2 lg:col-span-12 lg:grid-cols-3">
+              {reviews.map((r) => (
+                <li key={r.url} className="border-t border-line-strong pt-5">
+                  <blockquote>
+                    <p>«{r.text}»</p>
+                  </blockquote>
+                  <p className="mt-3 text-small text-muted">
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="link">
+                      {r.author}
+                    </a>
+                    , {r.date}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div data-todo="pruefen" className="md:col-span-2 lg:col-span-12">
+              <Todo>2 bis 3 echte Google-Rezensionen, wörtlich, mit Vorname, Initiale, Datum und Link</Todo>
+            </div>
+          )}
+        </Container>
+      </div>
     </section>
   );
 }

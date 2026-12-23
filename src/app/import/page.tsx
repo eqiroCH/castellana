@@ -28,15 +28,16 @@ export default function ImportPage() {
     <>
       <JsonLd data={faqPageJsonLd(importFaq)} />
 
-      {/* All six lamps are on: the car of the import scene has arrived. */}
+      {/* The lower row of the container wall from the home page: the sixth one stands open, the car has arrived. */}
       <section data-surface="dark" data-hero-surface="dark" aria-labelledby="page-title" className="overflow-clip pt-16 lg:pt-0">
         <Render
-          name="import-6"
-          alt="3D-Visualisierung: grüner Porsche 911 GT3 RS von der Seite, unter sechs Lampen im Showroom"
+          name="yard-hero"
+          mobile="yard-box"
+          alt="3D-Visualisierung: roter Container mit offenen Türen zwischen grauen, darin ein silbergrauer Porsche 911 GT3 RS mit Licht an"
           sizes="100vw"
           priority
           pictureClassName="ceiling"
-          className="aspect-[5/2] w-full object-cover object-bottom lg:aspect-auto lg:h-[min(max(56svh,31vw),40vw,70svh)]"
+          className="aspect-[6/5] w-full object-cover object-bottom md:aspect-[5/2] lg:max-h-[72svh] lg:object-[50%_82%]"
         />
         <Container className="grid gap-x-6 gap-y-7 pt-4 pb-16 lg:grid-cols-12 lg:items-end lg:pb-24">
           <h1 id="page-title" className="display text-d1 lg:col-span-7">

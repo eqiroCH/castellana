@@ -113,8 +113,8 @@ export const site = {
 
   stock: {
     /** Live count on AutoScout24. Read it through `getStock()` (src/content/vehicles.ts), never hard-code it. */
-    cars: 176,
-    asOf: "22.12.2026",
+    cars: 175,
+    asOf: "23.12.2026",
     /** Prepared cars in the hall next to the showroom, «über 100» on the old site. [PRÜFEN] part of the total? */
     hall: 100,
   },
