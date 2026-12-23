@@ -23,7 +23,7 @@ export function Stock() {
             <h2 id="bestand-title" className="display text-d1 lg:col-span-8">
               {dated ? "Neu eingetroffen." : `${numberWordCapital(vehicles.length)} von ${total} Autos.`}
             </h2>
-            <p className="text-lead lg:col-span-4">Jedes Bild zeigt genau das Auto, das Sie kaufen: Foto aus dem Inserat, nur der Raum dahinter ist 3D.</p>
+            <p className="text-lead text-balance lg:col-span-4">Jedes Bild zeigt genau das Auto, das Sie kaufen: Foto aus dem Inserat, nur der Raum dahinter ist 3D.</p>
           </Container>
         }
       />

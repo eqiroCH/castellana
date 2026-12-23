@@ -638,6 +638,16 @@ dialog.menu-dialog::backdrop {
   transition: opacity 400ms var(--ease-out);
 }
 
+/* At night the floor runs out into the slate of the stock section: hero and stage are one room. By day it stays an edge. */
+html:not([data-hero="a"]) .stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 17%;
+  background: linear-gradient(to top, var(--c-slate), rgb(21 25 27 / 0.7) 26%, rgb(21 25 27 / 0.3) 60%, transparent);
+  pointer-events: none;
+}
+
 /* First visit of a session: the film plays in the dark room, the finished picture waits above it and takes over
    when the car has stopped (last frame = same picture). States: play (loading) > running > done. */
 html[data-intro="play"] .stage-still,
@@ -1041,13 +1051,16 @@ html:not([data-review]) [data-todo] {
   .sheets {
     grid-area: 1 / 1;
   }
+  /* Below 1300px the picture alone is too low for the sentence at the top and the data sheet at the bottom. */
   .lot-room {
     height: 100%;
-    min-height: calc(900 * var(--u));
+    min-height: max(calc(900 * var(--u)), 48.5rem);
   }
+  /* The spot belongs to the car: towards the data sheet the light falls off, so no bright joint runs behind the type. */
   .lot-plate {
     left: calc(var(--lot-x) - 1000 * var(--u));
     width: calc(2400 * var(--u));
+    mask-image: linear-gradient(to right, #000 50%, rgb(0 0 0 / 0.42) 65%);
   }
   .lot-head {
     z-index: 1;

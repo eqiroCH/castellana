@@ -95,6 +95,7 @@ Das Auto fährt in den echten Showroom ein, das Licht folgt. Quelle: Kundenwunsc
 | Nur echte Fotos im Bestand | echtes Auto aus dem Inserat vor gerendertem Raum | Inseratfotos haben unruhige Hintergründe; das Auto bleibt unverändert, der Satz daneben sagt es |
 | Text nie auf Bild | Hero, Bestand und Import haben Text im Bild | Flächen dafür freigehalten, Kontrast am Bild gemessen, nie über dem Auto |
 | Bewegung 150 bis 250 ms | Licht im Container 700 ms, einmal | zwei kurze Aufleuchter wie bei einer Röhre, unter der Grenze von drei Blitzen pro Sekunde |
+| Keine Verläufe | nur als Bildrand: Startbild unten, Containerwand, Halle bei Nacht, Wand hinter dem Menü | Der Raum hört im Dunkeln auf statt an einer Schnittkante. Nie als Fläche oder Dekoration |
 | Kein reines Weiss | weisses Band hinter der AutoScout24-Suche | der fremde Rahmen ist weiss, auf Grau sähe er eingeklebt aus |
 | Archivo | Castellana Sans | siehe Typografie |
 | [PRÜFEN] sichtbar | Marker nur mit `?pruefen=1` | Seite bleibt vorzeigbar, die Liste steht in UEBERGABE.md |
